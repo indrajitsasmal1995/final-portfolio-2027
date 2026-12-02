@@ -1770,6 +1770,20 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 .js #side-projects .side-media img { transform: scale(calc(1 + var(--k, 0) * .1)); transition: none; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .js #side-projects .side-media img { transform: none; } }
 </style>
+<style>
+/* About: four figures from the case studies, between the story and the Experience list */
+.about-impact { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 58ch; }
+.about-impact__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin: 22px 0 0; padding: 0; list-style: none; }
+.about-impact__list li { display: grid; gap: 8px; align-content: start; }
+.about-impact__num { font: 500 clamp(36px, 3.2vw, 48px)/1 var(--sans); letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.about-impact__txt { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 28ch; text-wrap: pretty; }
+.about-impact__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.about-impact__wide { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 14px; }
+.about-impact__wide .about-impact__txt { max-width: none; }
+.about-impact__doms { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.about-impact__doms li { padding: 7px 11px; border-radius: 4px; background: var(--chip, rgba(var(--ink-rgb), .07)); font-size: 13px; line-height: 1; color: var(--ink); }
+@media (max-width: 560px) { .about-impact__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
 </head>
 <body>
   <div class="top-fade" aria-hidden="true"></div>
@@ -1980,7 +1994,17 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
             <p data-lift>AI is part of how I design every day. I use it to explore ideas, check feasibility, and build working prototypes and front ends faster.</p>
             <p data-lift>I’m a computer science graduate who found my place in design. I enjoy learning new tools and working with people who see problems differently.</p>
           </div>
-          <div class="about-exp" data-lift>
+          <div class="about-impact" data-lift>
+        <h3 class="about-exp__label">In numbers</h3>
+        <ul class="about-impact__list">
+          <li><span class="about-impact__num">5+</span><span class="about-impact__txt">years of experience</span></li>
+          <li><span class="about-impact__num">4+</span><span class="about-impact__txt">projects owned end to end</span></li>
+          <li><span class="about-impact__num">10+</span><span class="about-impact__txt">global teams worked with</span></li>
+          <li class="about-impact__wide"><span class="about-impact__num">6</span><span class="about-impact__txt">domains explored</span>
+            <ul class="about-impact__doms"><li>Agentic AI</li><li>Manufacturing</li><li>Logistics</li><li>Insurance</li><li>Healthcare</li><li>EdTech</li></ul></li>
+        </ul>
+      </div>
+      <div class="about-exp" data-lift>
             <h3 class="about-exp__label">Experience</h3>
             <ol class="about-exp__list">
               <li><span class="about-exp__co">LeewayHertz</span><span class="about-exp__role">Senior UI/UX Designer</span><span class="about-exp__when">Apr 2026 – Present</span></li>
