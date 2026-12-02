@@ -1660,6 +1660,10 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 }
 @media (max-width: 600px) { .ca-rule { display: none; } }   /* on a phone the row wraps, so the rule would dangle at a line end */
 </style>
+<style>
+/* the intro: each sentence on its own line, and each balanced on its own so none ends on a lone word */
+.intro-line { display: block; text-wrap: balance; }
+</style>
 </head>
 <body>
   <div class="top-fade" aria-hidden="true"></div>
@@ -1717,7 +1721,7 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
     </div>
 
     <section class="intro" id="about" aria-label="About Indrajit">
-      <p class="intro-copy" data-fill="edge">With a foundation in engineering, I bring problem-solving, systems thinking, and analytical skills into the world of product design. My approach blends technical precision with creativity to craft solutions that are functional, intuitive, and user-centered. My goal is to design products that not only work seamlessly but also create meaningful experiences.</p>
+      <p class="intro-copy" data-fill="edge"><span class="intro-line">With a foundation in engineering, I bring problem-solving, systems thinking, and analytical skills into the world of product design.</span><span class="intro-line">My approach blends technical precision with creativity to craft solutions that are functional, intuitive, and user-centered.</span><span class="intro-line">My goal is to design products that not only work seamlessly but also create meaningful experiences.</span></p>
     </section>
 
     <section class="stakes" id="clients" aria-labelledby="stakes-title">
