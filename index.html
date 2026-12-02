@@ -1660,6 +1660,100 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 }
 @media (max-width: 600px) { .ca-rule { display: none; } }   /* on a phone the row wraps, so the rule would dangle at a line end */
 </style>
+<style>
+/* About: a portrait beside the story. The portrait frame opens from a small inset as it comes into view
+   and the picture inside drifts a little against the scroll; the words rise in with the page's own lift. */
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+.about-media { position: sticky; top: 112px; margin: 0; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--tint);
+  clip-path: inset(9% 9% 9% 9% round 18px); transition: clip-path 1.3s var(--ease); }
+.about-media.is-shown { clip-path: inset(0 0 0 0 round 18px); }
+.about-media > * { position: absolute; inset: -13% 0; transform: translate3d(0, var(--drift, 0px), 0) scale(1.04); will-change: transform; }
+.about-media img { width: 100%; height: 100%; object-fit: cover; }
+.about-ph { display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--muted);
+  background: radial-gradient(120% 90% at 30% 20%, rgba(var(--ink-rgb), .07), transparent 60%), var(--tint); }
+.about-ph svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; opacity: .7; }
+.about-ph span { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.about-lead { margin-top: 28px; font: 500 clamp(24px, 2.4vw, 34px)/1.25 var(--sans); letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
+.about-text { margin-top: 24px; display: grid; gap: 16px; max-width: 60ch; }
+.about-text p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 40px; border-top: 1px solid var(--line); }
+.about-facts div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.about-facts dt { font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.about-facts dd { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-media { position: relative; top: 0; max-width: 420px; aspect-ratio: 1 / 1; }
+}
+@media (max-width: 560px) { .about-facts { grid-template-columns: 1fr; } }
+
+/* Kind words: three LinkedIn recommendations as quiet cards */
+.recs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: var(--head-gap, 64px); }
+.rec { display: flex; flex-direction: column; gap: 22px; padding: 28px; border-radius: 16px; background: var(--case-bg, var(--tint)); transition: background-color .4s var(--ease); }
+.rec-mark { width: 28px; height: 21px; fill: var(--ink); opacity: .22; }
+.rec-text { margin: 0; flex: 1; }
+.rec-text p { font-size: 16px; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
+.rec-by { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.rec-avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: rgba(var(--ink-rgb), .1); font: 600 14px/1 var(--sans); color: var(--ink); }
+.rec-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.rec-who { display: grid; gap: 2px; min-width: 0; }
+.rec-name { font: 600 15px/1.3 var(--sans); color: var(--ink); }
+.rec-role { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.rec-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font: 500 13.5px/1 var(--sans); color: var(--muted); transition: color .3s var(--ease); }
+.rec-link svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate .4s var(--ease); }
+@media (hover: hover) {
+  .rec:hover { background: var(--case-bg-hover, rgba(var(--ink-rgb), .06)); }
+  .rec-link:hover, .rec-name:hover { color: var(--ink); }
+  .rec-link:hover svg { translate: 2px -2px; }
+}
+@media (max-width: 1000px) { .recs-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .about-media { clip-path: none; transition: none; } .about-media > * { transform: none; } }
+</style>
+<style>
+/* About, as plain facts: short paragraphs in the text colour, then the design roles as a list */
+.about-text { margin-top: 28px; gap: 18px; max-width: 58ch; }
+.about-text p { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; color: var(--ink); }
+.about-exp { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 58ch; }
+.about-exp__label { font: 500 14px/1.4 var(--sans); color: var(--muted); }
+.about-exp__list { display: grid; gap: 22px; margin: 22px 0 0; padding: 0; list-style: none; }
+.about-exp__list li { display: grid; gap: 4px; }
+.about-exp__co { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.about-exp__role { font: 600 17px/1.35 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.about-exp__when { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.about #about-title { position: static; }   /* an older About layout pinned this heading; the new one scrolls normally */
+</style>
+<style>
+/* the portrait fills its frame, framed on the face */
+.about-media img { top: -13%; bottom: auto; height: 126%; object-position: 49% 38%; }
+.about-media { background: var(--tint); }
+</style>
+<style>
+/* About v3: the title sits above the photo; the photo is a little smaller, black and white at rest,
+   and on hover it resolves from coarse pixels into colour */
+.about-head { margin-bottom: var(--head-gap, 64px); }
+.about-head #about-title { margin: 0; }
+.about-grid { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); }
+.about-text { margin-top: 0; }
+.about-media img { filter: grayscale(1); transition: filter .9s var(--ease); }
+.about-media.is-colour img { filter: grayscale(0); }
+.about-pix { top: -13%; bottom: auto; width: 100%; height: 126%; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.about-pix.is-on { opacity: 1; }
+.about-pix { transition: none; }
+.about-media.is-pix img { transition: none; }   /* the squares do the change, so the filter swaps at once underneath */
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-media { max-width: 320px; } }
+</style>
+<style>
+/* Kind words: the relationship line is gone; each byline ends with the person's LinkedIn */
+.rec-who { flex: 1; }
+.rec-in { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--muted); transition: color .3s var(--ease), background-color .3s var(--ease); }
+.rec-in svg { width: 18px; height: 18px; fill: currentColor; }
+@media (hover: hover) { .rec-in:hover { color: var(--ink); background: rgba(var(--ink-rgb), .08); } }
+</style>
+<style>
+/* Kind words: one link beside the subtitle opens the full recommendations on LinkedIn */
+.work-head > .recs-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; max-width: none; width: 100%; justify-self: stretch; }
+.recs-view { align-self: baseline; margin-left: auto; font-size: 14px; }
+@media (max-width: 600px) { .recs-view { margin-left: 0; } }
+</style>
 </head>
 <body>
   <div class="top-fade" aria-hidden="true"></div>
@@ -1716,7 +1810,7 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
     </section>
     </div>
 
-    <section class="intro" id="about" aria-label="About Indrajit">
+    <section class="intro" id="intro" aria-label="Introduction">
       <p class="intro-copy" data-fill="edge">With a foundation in engineering, I bring problem-solving, systems thinking, and analytical skills into the world of product design. My approach blends technical precision with creativity to craft solutions that are functional, intuitive, and user-centered. My goal is to design products that not only work seamlessly but also create meaningful experiences.</p>
     </section>
 
@@ -1857,6 +1951,73 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 
 
 
+
+    <section class="sec about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-head">
+        <h2 class="display h-xl" id="about-title" data-lift>About</h2>
+      </div>
+      <div class="wrap about-grid">
+        <figure class="about-media" data-about-media>
+          <img srcset="assets/about/portrait-640w.webp 640w, assets/about/portrait-960w.webp 960w" sizes="(max-width: 900px) 320px, 330px" src="assets/about/portrait-960w.webp" width="960" height="958" loading="lazy" decoding="async" alt="Indrajit crouching on the grass by a lake, smiling at the camera, with green hills and a blue sky behind him">
+          <canvas class="about-pix" aria-hidden="true"></canvas>
+        </figure>
+        <div class="about-body">
+          <div class="about-text">
+                <p data-lift>I’m a Product Designer with 5+ years of experience designing enterprise SaaS and AI products. I like taking complex, data-heavy workflows and turning them into clear, simple experiences people can rely on every day.</p>
+            <p data-lift>I’ve worked across AI copilots, agent governance, admin consoles, finance operations and design systems, working closely with product managers, analysts and engineers from early discovery to developer handoff.</p>
+            <p data-lift>AI is part of how I design every day. I use it to explore ideas, check feasibility, and build working prototypes and front ends faster.</p>
+            <p data-lift>I’m a computer science graduate who found my place in design. I enjoy learning new tools and working with people who see problems differently.</p>
+          </div>
+          <div class="about-exp" data-lift>
+            <h3 class="about-exp__label">Experience</h3>
+            <ol class="about-exp__list">
+              <li><span class="about-exp__co">LeewayHertz</span><span class="about-exp__role">Senior UI/UX Designer</span><span class="about-exp__when">Apr 2026 – Present</span></li>
+              <li><span class="about-exp__co">LeewayHertz</span><span class="about-exp__role">UI/UX Designer</span><span class="about-exp__when">May 2021 – Mar 2026</span></li>
+              <li><span class="about-exp__co">Self-employed</span><span class="about-exp__role">Freelance Product Designer</span><span class="about-exp__when">2020 – 2021</span></li>
+          <li><span class="about-exp__co">Tech Mahindra</span><span class="about-exp__role">Support Engineer</span><span class="about-exp__when">2017 – 2020</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec recs" id="recommendations" aria-labelledby="recs-title">
+      <div class="wrap">
+        <div class="work-head">
+          <h2 class="display h-xl" id="recs-title" data-lift>Kind words</h2>
+          <p class="sec-sub recs-sub" data-lift>Recommendations from people I’ve worked with <a class="rec-link recs-view" href="https://www.linkedin.com/in/indrajit-sasmal/details/recommendations/" target="_blank" rel="noopener noreferrer">View on LinkedIn <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9"/></svg></a></p>
+        </div>
+        <div class="recs-grid">
+          <article class="rec" data-lift>
+            <svg class="rec-mark" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M0 24V14C0 6 4.6 1.4 12.2 0l1.4 3.4C9.2 5 7.4 7.8 7.2 11.6H13V24H0Zm19 0V14c0-8 4.6-12.6 12.2-14L32 3.4C28 5 26.2 7.8 26 11.6h5.8V24H19Z"/></svg>
+            <blockquote class="rec-text"><p>I have been working with Indrajit for over five years, and it has been great to see his growth, not just as a designer but also as a team member. … His ability to use AI in the software development process and independently handle both end-to-end design and front-end tasks is a great example of how he keeps learning and evolving.</p></blockquote>
+            <footer class="rec-by">
+              <span class="rec-avatar" aria-hidden="true"><img src="assets/recs/kapil-saxena.jpg" width="100" height="100" alt="" loading="lazy" decoding="async"></span>
+              <span class="rec-who"><a class="rec-name" href="https://www.linkedin.com/in/kapilsaxena/" target="_blank" rel="noopener noreferrer">Kapil Saxena</a><span class="rec-role">Chief Design Officer, LeewayHertz</span></span>
+              <a class="rec-in" href="https://www.linkedin.com/in/kapilsaxena/" target="_blank" rel="noopener noreferrer" aria-label="Kapil Saxena on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            </footer>
+          </article>
+          <article class="rec" data-lift>
+            <svg class="rec-mark" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M0 24V14C0 6 4.6 1.4 12.2 0l1.4 3.4C9.2 5 7.4 7.8 7.2 11.6H13V24H0Zm19 0V14c0-8 4.6-12.6 12.2-14L32 3.4C28 5 26.2 7.8 26 11.6h5.8V24H19Z"/></svg>
+            <blockquote class="rec-text"><p>Indrajit is a talented UI/UX designer with a great eye for detail and creativity. He consistently delivers intuitive, visually appealing designs and has a strong understanding of user experience. He is collaborative, proactive, and a great team player. Highly recommended!</p></blockquote>
+            <footer class="rec-by">
+              <span class="rec-avatar" aria-hidden="true"><img src="assets/recs/anurag-kumar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="rec-who"><a class="rec-name" href="https://www.linkedin.com/in/anurag-kumar-061865154/" target="_blank" rel="noopener noreferrer">Anurag Kumar</a><span class="rec-role">GenAI, AI and LLM Lead</span></span>
+              <a class="rec-in" href="https://www.linkedin.com/in/anurag-kumar-061865154/" target="_blank" rel="noopener noreferrer" aria-label="Anurag Kumar on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            </footer>
+          </article>
+          <article class="rec" data-lift>
+            <svg class="rec-mark" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M0 24V14C0 6 4.6 1.4 12.2 0l1.4 3.4C9.2 5 7.4 7.8 7.2 11.6H13V24H0Zm19 0V14c0-8 4.6-12.6 12.2-14L32 3.4C28 5 26.2 7.8 26 11.6h5.8V24H19Z"/></svg>
+            <blockquote class="rec-text"><p>He has been associated with ZBrain since its early stages and has played a significant role in shaping the product’s overall design and user experience. … His contribution has been instrumental in translating complex product requirements and ideas into intuitive, well-structured, and user-friendly designs.</p></blockquote>
+            <footer class="rec-by">
+              <span class="rec-avatar" aria-hidden="true"><img src="assets/recs/deepak-tomar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+              <span class="rec-who"><a class="rec-name" href="https://www.linkedin.com/in/deepaktomar243/" target="_blank" rel="noopener noreferrer">Deepak Tomar</a><span class="rec-role">Sr. Technical Architect, ZBrain</span></span>
+              <a class="rec-in" href="https://www.linkedin.com/in/deepaktomar243/" target="_blank" rel="noopener noreferrer" aria-label="Deepak Tomar on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
 
         <section class="sec contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
@@ -2507,6 +2668,71 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
       addEventListener('load', fit);
       let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
       fit();
+    })();
+
+    // About: the portrait frame opens as it comes into view, and its picture drifts gently against the scroll
+    (() => {
+      const media = document.querySelector('[data-about-media]'); if (!media) return;
+      if (reduced) { media.classList.add('is-shown'); return; }
+      new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { media.classList.add('is-shown'); o.disconnect(); } }),
+        { rootMargin: '0px 0px -15% 0px' }).observe(media);
+      let q = false;
+      const drift = () => { q = false; const r = media.getBoundingClientRect(), vh = innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // -1 leaving at the top, 1 entering at the bottom
+        media.style.setProperty('--drift', (-p * 44).toFixed(1) + 'px'); };   // parallax: the photo moves slower than the page
+      addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(drift); } }, { passive: true });
+      drift();
+    })();
+
+    // About: the photo rests in black and white. On hover it turns to colour square by square, every square
+    // the same size and in a random order; on leaving it goes back to black and white the same way.
+    // Touch screens have no hover, so there it plays once, to colour, as the photo comes into view.
+    (() => {
+      const media = document.querySelector('[data-about-media]'); if (!media) return;
+      const img = media.querySelector('img'), cv = media.querySelector('.about-pix'), ctx = cv && cv.getContext('2d');
+      if (reduced || !ctx) { media.classList.add('is-colour'); return; }
+      media.classList.add('is-pix');
+      const SQ = 30, DUR = 380;                      // square size in CSS px, and how long a full change takes
+      const colour = document.createElement('canvas'), grey = document.createElement('canvas');
+      let built = '', squares = [], raf = 0, toColour = false;
+      const build = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const cw = Math.round(cv.clientWidth * dpr), ch = Math.round(cv.clientHeight * dpr), key = cw + 'x' + ch;
+        if (key === built) return; built = key;
+        [cv, colour, grey].forEach(c => { c.width = cw; c.height = ch; });
+        const iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(cw / iw, ch / ih), dw = iw * k, dh = ih * k;
+        const cc = colour.getContext('2d'); cc.drawImage(img, (cw - dw) * .49, (ch - dh) * .38, dw, dh);   // same crop as object-position 49% 38%
+        const d = cc.getImageData(0, 0, cw, ch), px = d.data;
+        for (let n = 0; n < px.length; n += 4) { const y = px[n] * .2126 + px[n + 1] * .7152 + px[n + 2] * .0722; px[n] = px[n + 1] = px[n + 2] = y; }
+        grey.getContext('2d').putImageData(d, 0, 0);
+        const s = SQ * dpr; squares = [];
+        for (let y = 0; y < ch; y += s) for (let x = 0; x < cw; x += s) squares.push([x, y, Math.min(s, cw - x), Math.min(s, ch - y)]);
+      };
+      const run = (want) => {
+        if (want === toColour) return; toColour = want;
+        if (!img.complete || !img.naturalWidth) { media.classList.toggle('is-colour', want); return; }
+        build(); cancelAnimationFrame(raf);
+        if (!cv.classList.contains('is-on')) { ctx.drawImage(want ? grey : colour, 0, 0); cv.classList.add('is-on'); }
+        const src = want ? colour : grey, order = squares.slice();
+        for (let n = order.length - 1; n > 0; n--) { const m = Math.random() * (n + 1) | 0; [order[n], order[m]] = [order[m], order[n]]; }
+        let done = 0; const t0 = performance.now();
+        const step = (now) => {
+          const upto = Math.min(order.length, Math.round(order.length * (now - t0) / DUR));
+          for (; done < upto; done++) { const [x, y, w, h] = order[done]; ctx.drawImage(src, x, y, w, h, x, y, w, h); }
+          if (done < order.length) { raf = requestAnimationFrame(step); return; }
+          media.classList.toggle('is-colour', want); cv.classList.remove('is-on');
+        };
+        raf = requestAnimationFrame(step);
+      };
+      addEventListener('resize', () => { built = ''; });
+      if (matchMedia('(hover: hover)').matches) {
+        media.addEventListener('pointerenter', () => run(true));
+        media.addEventListener('pointerleave', () => run(false));
+      } else {
+        new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => run(true), 400); o.disconnect(); } }),
+          { threshold: .6 }).observe(media);
+      }
     })();
 
     // Closing button: the orange heart of its gradient eases after the pointer; a click copies the email
