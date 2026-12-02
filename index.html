@@ -1754,6 +1754,17 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 .recs-view { align-self: baseline; margin-left: auto; font-size: 14px; }
 @media (max-width: 600px) { .recs-view { margin-left: 0; } }
 </style>
+<style>
+/* Tighter corners on the About photo and the recommendation cards, matching the project images */
+.about-media { border-radius: 6px; clip-path: inset(9% 9% 9% 9% round 6px); }
+.about-media.is-shown { clip-path: inset(0 0 0 0 round 6px); }
+.rec { border-radius: 6px; }
+/* Experience: company and role on the left, the dates on the right, level with the role */
+.about-exp__list li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; }
+.about-exp__co { grid-column: 1; grid-row: 1; }
+.about-exp__role { grid-column: 1; grid-row: 2; }
+.about-exp__when { grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap; }
+</style>
 </head>
 <body>
   <div class="top-fade" aria-hidden="true"></div>
@@ -1809,10 +1820,6 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 
     </section>
     </div>
-
-    <section class="intro" id="intro" aria-label="Introduction">
-      <p class="intro-copy" data-fill="edge">With a foundation in engineering, I bring problem-solving, systems thinking, and analytical skills into the world of product design. My approach blends technical precision with creativity to craft solutions that are functional, intuitive, and user-centered. My goal is to design products that not only work seamlessly but also create meaningful experiences.</p>
-    </section>
 
     <section class="stakes" id="clients" aria-labelledby="stakes-title">
       <div class="wrap stakes-head">
@@ -1963,8 +1970,8 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
         </figure>
         <div class="about-body">
           <div class="about-text">
-                <p data-lift>I’m a Product Designer with 5+ years of experience designing enterprise SaaS and AI products. I like taking complex, data-heavy workflows and turning them into clear, simple experiences people can rely on every day.</p>
-            <p data-lift>I’ve worked across AI copilots, agent governance, admin consoles, finance operations and design systems, working closely with product managers, analysts and engineers from early discovery to developer handoff.</p>
+                <p data-lift>I’m a Product Designer with 5+ years of experience. I mostly work on enterprise SaaS for complex workflows, and AI products that are governed, reliable and explainable enough to trust for teams around the globe.</p>
+            <p data-lift>My projects span AI copilots, agent governance, admin consoles, data-dense interfaces and design systems. I partner with product managers, analysts and engineers from early discovery to developer handoff.</p>
             <p data-lift>AI is part of how I design every day. I use it to explore ideas, check feasibility, and build working prototypes and front ends faster.</p>
             <p data-lift>I’m a computer science graduate who found my place in design. I enjoy learning new tools and working with people who see problems differently.</p>
           </div>
@@ -1994,7 +2001,6 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
             <footer class="rec-by">
               <span class="rec-avatar" aria-hidden="true"><img src="assets/recs/kapil-saxena.jpg" width="100" height="100" alt="" loading="lazy" decoding="async"></span>
               <span class="rec-who"><a class="rec-name" href="https://www.linkedin.com/in/kapilsaxena/" target="_blank" rel="noopener noreferrer">Kapil Saxena</a><span class="rec-role">Chief Design Officer, LeewayHertz</span></span>
-              <a class="rec-in" href="https://www.linkedin.com/in/kapilsaxena/" target="_blank" rel="noopener noreferrer" aria-label="Kapil Saxena on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
             </footer>
           </article>
           <article class="rec" data-lift>
@@ -2003,7 +2009,6 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
             <footer class="rec-by">
               <span class="rec-avatar" aria-hidden="true"><img src="assets/recs/anurag-kumar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
               <span class="rec-who"><a class="rec-name" href="https://www.linkedin.com/in/anurag-kumar-061865154/" target="_blank" rel="noopener noreferrer">Anurag Kumar</a><span class="rec-role">GenAI, AI and LLM Lead</span></span>
-              <a class="rec-in" href="https://www.linkedin.com/in/anurag-kumar-061865154/" target="_blank" rel="noopener noreferrer" aria-label="Anurag Kumar on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
             </footer>
           </article>
           <article class="rec" data-lift>
@@ -2012,7 +2017,6 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
             <footer class="rec-by">
               <span class="rec-avatar" aria-hidden="true"><img src="assets/recs/deepak-tomar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
               <span class="rec-who"><a class="rec-name" href="https://www.linkedin.com/in/deepaktomar243/" target="_blank" rel="noopener noreferrer">Deepak Tomar</a><span class="rec-role">Sr. Technical Architect, ZBrain</span></span>
-              <a class="rec-in" href="https://www.linkedin.com/in/deepaktomar243/" target="_blank" rel="noopener noreferrer" aria-label="Deepak Tomar on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
             </footer>
           </article>
         </div>
