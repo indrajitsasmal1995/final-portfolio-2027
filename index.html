@@ -213,7 +213,7 @@
     }
     .pill::before {
       content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink);
-      transform: translateY(101%); border-radius: inherit; transition: transform .45s var(--ease);
+      transform: translateY(calc(100% + 4px)); border-radius: inherit; transition: transform .45s var(--ease);   /* parked well clear: at 101% a row of it showed on retina */
     }
     .pill:hover { color: var(--bg); }
     .pill:hover::before { transform: none; }
@@ -1642,7 +1642,9 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 /* Hover: an ink fill rises from the bottom behind the label, the outline buttons turn solid, the button lifts a touch,
    and each icon answers: the arrow slips up and right, the copy squares nudge, the logos grow slightly. */
 .ca-btn::before, .ca-ico::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: var(--ink); transform: translateY(101%); transition: transform .45s var(--ease); }
+  background: var(--ink); transform: translateY(calc(100% + 4px)); transition: transform .45s var(--ease); }
+/* the fill waits 4px below the button: parked at 101% (under half a pixel past the edge), one row of it showed as a
+   light line along the bottom of Resume, LinkedIn and Dribbble on his retina screen (his ask, 2026-12-03) */
 .ca-btn--fill::before { background: rgba(var(--bg-rgb, 255, 255, 255), .14); }
 @media (hover: hover) {
   .ca-btn:hover, .ca-ico:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .45); }
@@ -1940,8 +1942,9 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
 /* phones: every date under its role, so the rows read the same whatever the title length */
 @media (max-width: 600px) { .xp__roles li { flex-direction: column; align-items: flex-start; } }
 
-/* The section headings (Selected Work, AI Stuff, A bit about me, Kind words, Let's talk) are back at the type
-   scale's 68px down to 40px on phones (his ask, 2026-12-03); the 48px / 32px cut that went live with c43a75a is gone. */
+/* The section headings (Selected Work, AI Stuff, A bit about me, Kind words, Let's talk): the type scale's sizes
+   (40px on phones, 4.7vw between) capped at 56px, not 68 (his ask, 2026-12-03; 48px / 32px was too small). */
+.h-xl, .h-xl.rule-head { font-size: clamp(40px, 4.7vw, 56px); }
 
 /* Draft: the 3D head is clipped to its pill below and at the sides, so the shoulders end on the
    pill's rounded bottom, while the head and cap still rise out of it above. The clip sits on a still
