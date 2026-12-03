@@ -21,6 +21,7 @@
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
   var go = function () {
     if (moved) return;
+    if (window.__trk && window.__trk.to(id)) return;
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
@@ -1087,8 +1088,8 @@
     /* the 3D head in the first line: a turntable of the avatar, 7 turns by 3 looks, picking the frame
        that faces the pointer. It stands in the line like a letter, a little taller than the caps. */
     .hm-head { position: relative; width: 1.16em; height: .74em; margin: 0 .06em; top: .02em; }
-    .hm-head i { position: absolute; left: 50%; bottom: -.16em; width: 1.3em; height: 1.3em; margin-left: -.65em;
-      background: url("assets/hero/head-sprite.webp?v=2") 50% 50% / 700% 300% no-repeat;
+    .hm-head i { position: absolute; left: 50%; bottom: -.16em; width: 1.5em; height: 1.5em; margin-left: -.75em;   /* the t-shirt bust needs a larger box for the head to read at the old size */
+      background: url("assets/hero/head-sprite.webp?v=3") 50% 50% / 700% 300% no-repeat;
       filter: drop-shadow(0 .05em .08em rgba(0, 0, 0, .35)); transition: transform .5s var(--ease); }
     /* on hover the turning head hands over to one of six expressions, picked at random each time;
        both share one box so the swap is a clean cut. The head grows in its own wrapper, so the pill stays put */
@@ -1784,6 +1785,142 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 .about-impact__doms li { padding: 7px 11px; border-radius: 4px; background: var(--chip, rgba(var(--ink-rgb), .07)); font-size: 13px; line-height: 1; color: var(--ink); }
 @media (max-width: 560px) { .about-impact__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
+<style id="trk-css">
+/* Draft: Selected Work as a pinned sideways track.
+   Only on wide windows with motion on (html.trk, set by #trk-js). Everywhere else the
+   rows render exactly as on the live homepage; .trk-win then stands in for .wrap. */
+.trk-win { max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.trk-lens { display: none; }
+.trk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* room between the hero's logo strip and the pinned section */
+html.trk #work { padding-block: clamp(64px, 10vh, 128px) 0; }
+html.trk .trk-run { height: var(--trk-run); }
+html.trk .trk-pin { position: sticky; top: 0; height: var(--trk-vh); box-sizing: border-box; overflow: clip;
+  display: flex; flex-direction: column; justify-content: center; padding-block: var(--trk-pad-t) var(--trk-pad-b); }
+/* the heading sits over the middle card, centred */
+html.trk .trk-pin > .wrap { width: var(--trk-w); max-width: none; margin-inline: auto; padding-inline: 0; }
+#work .work-head { justify-items: center; text-align: center; }
+html.trk .trk-win { position: relative; max-width: none; margin: var(--trk-gap) 0 0; padding: 0; }
+html.trk .trk-win .projs { display: flex; gap: var(--trk-gutter); width: max-content; margin: 0 0 0 calc(50% - var(--trk-w) / 2); will-change: transform; }
+
+/* the slide is the motion here, so the cards skip the page's rise-in */
+html.trk .trk-win .proj[data-lift] { opacity: 1; transform: none; transition: none; }
+
+/* each card: the picture on top, the caption under it */
+html.trk .trk-win .proj { flex: none; width: var(--trk-w); display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; border: 0; }
+html.trk .trk-win .proj__img { order: -1; width: 100%; height: auto; aspect-ratio: 1.65; }
+/* the caption on two columns that share the half line:
+   number, title and tag pills on the left; year and status, the line and the link on the right.
+   The pills sit straight under the title, and the link straight under the line: the line's
+   extra height goes to the empty third row, and the pills' extra height to the flexible last row. */
+html.trk .trk-win .proj__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "num meta" "title desc" "tags desc" "tags link"; grid-template-rows: auto auto auto 1fr;
+  gap: 0 clamp(32px, 4vw, 64px); align-items: start; padding-top: 22px; opacity: var(--cap, 1); }
+html.trk .trk-win :is(.proj__body, .proj__foot) { display: contents; }
+html.trk .trk-win .proj__num { grid-area: num; line-height: 12px; }
+html.trk .trk-win .proj__meta { grid-area: meta; margin: 0; line-height: 12px; }
+html.trk .trk-win .proj__title { grid-area: title; margin-top: 14px; }
+html.trk .trk-win .proj__desc { grid-area: desc; margin-top: 14px; max-width: 46ch; }
+html.trk .trk-win .proj__link { grid-area: link; justify-self: start; margin-top: 18px; }
+html.trk .trk-win .proj__tags { grid-area: tags; align-self: start; margin-top: 20px; flex-wrap: nowrap; }
+html.trk .trk-win .proj__tags li { white-space: nowrap; }
+/* a row too long for the half column (narrower windows): the pills take a full-width line under the caption */
+html.trk.trk-tags-full .trk-win .proj__text { grid-template-areas: "num meta" "title desc" "title link" "tags tags";
+  grid-template-rows: auto auto 1fr auto; }
+
+/* the glass at each edge: the picture bends (Chromium only, set by #trk-js) and blurs as it leaves */
+/* The panes never reach past the window: Chrome has nothing behind them out there, so the blur and
+   the bend would pull black in (unseen on dark, a grey smudge on light). #trk-js trims the top
+   (--trk-lt) and bottom (--trk-lb) while the section scrolls in and out, and the bend's map and
+   outline shift up by the same amount so the picture stays put. */
+html.trk .trk-lens { display: block; position: absolute; z-index: 3; pointer-events: none; overflow: clip;
+  top: calc(var(--trk-ih) * -.3 + var(--trk-lt, 0px)); width: var(--trk-peek);
+  height: calc(var(--trk-lh, var(--trk-ih) * 1.6) - var(--trk-lt, 0px) - var(--trk-lb, 0px)); }
+html.trk .trk-lens.is-gone { visibility: hidden; }
+html.trk .trk-lens[data-side="left"] { left: 0; --to: to left; }
+html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
+.trk-lens > * { position: absolute; inset: 0; }
+.trk-lens > b { mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+  mask-size: 100% var(--trk-lh, 100%), 100% 100%; -webkit-mask-size: 100% var(--trk-lh, 100%), 100% 100%;
+  mask-position: 0 calc(var(--trk-lt, 0px) * -1), 0 0; -webkit-mask-position: 0 calc(var(--trk-lt, 0px) * -1), 0 0;
+  mask-composite: intersect; -webkit-mask-composite: source-in; }
+.trk-lens > i:nth-of-type(1) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(var(--to), transparent 18%, #000 42%); mask-image: linear-gradient(var(--to), transparent 18%, #000 42%); }
+.trk-lens > i:nth-of-type(2) { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(var(--to), transparent 42%, #000 70%); mask-image: linear-gradient(var(--to), transparent 42%, #000 70%); }
+.trk-lens > i:nth-of-type(3) { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(var(--to), transparent 70%, #000 100%); mask-image: linear-gradient(var(--to), transparent 70%, #000 100%); }
+
+/* Draft: the client logos scroll slowly along the bottom of the hero. Each logo gets an equal
+   slot, an eighth of the strip, so eight are in view at a time; the fades at the edges are
+   narrower than one slot. Each logo's height (--sh, px at 1920 wide) is set for equal visual
+   weight and scales with the strip down to 78%. At 1100px and below the slots get too narrow
+   for the wide wordmarks, so the logos keep their natural widths with even padding instead.
+   The strip sits in the hero's own column under the stage. Still for reduced motion. */
+.hero-logos { position: relative; z-index: 1; overflow: hidden; container-type: inline-size; --slot: calc(100cqw / 8);
+  padding-block: 8px clamp(28px, 4.4vh, 52px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  opacity: 0; transition: opacity 1s var(--ease) 1.1s; }
+.is-in .hero-logos { opacity: 1; }
+.hero-logos__track { display: flex; width: max-content; animation: hero-logos 60s linear infinite; }
+.hero-logos__set { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.hero-logos__set li { flex: none; display: flex; align-items: center; justify-content: center; width: var(--slot); }
+.hero-logos img { display: block; width: auto; max-width: calc(var(--slot) - 40px); object-fit: contain; opacity: .5;
+  height: clamp(calc(var(--sh, 26) * .78px), calc(var(--sh, 26) * 100cqw / 1905), calc(var(--sh, 26) * 1px)); }
+:root[data-theme="light"] .hero-logos img { filter: invert(1); opacity: .55; }
+@keyframes hero-logos { to { transform: translateX(-50%); } }
+@media (max-width: 1100px) {
+  .hero-logos__set li { width: auto; padding-inline: clamp(22px, 3.2vw, 34px); }
+  .hero-logos img { height: calc(var(--sh, 26) * .78px); max-width: none; }
+}
+@media (max-width: 760px) {
+  .hero-logos img { height: calc(var(--sh, 26) * .72px); }
+  .hero-logos__track { animation-duration: 36s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-logos { opacity: 1; transition: none; -webkit-mask-image: none; mask-image: none; }
+  .hero-logos__track { width: auto; animation: none; justify-content: center; }
+  .hero-logos__set { flex-wrap: wrap; justify-content: center; row-gap: 24px; padding: 0 var(--pad); }
+  .hero-logos__set li { width: auto; padding-inline: 24px; }
+  .hero-logos__set[aria-hidden] { display: none; }
+}
+
+/* Draft: Experience grouped by company. One tile per company, the roles held there listed
+   under its name with their dates, and a hairline between companies. The tile sits level with
+   the company name; the outline keeps the white LeewayHertz tile from melting into the light theme. */
+.xp { margin: 10px 0 0; padding: 0; list-style: none; }
+.xp > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; padding-block: 24px; }
+.xp > li + li { border-top: 1px solid var(--line); }
+.xp > li:last-child { padding-bottom: 0; }
+.xp__logo { display: block; width: 40px; height: 40px; margin-top: 2px; border-radius: 10px;
+  outline: 1px solid var(--line); outline-offset: -1px; }
+.xp__name { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.xp__roles { display: grid; gap: 12px; margin: 6px 0 0; padding: 0; list-style: none; }
+.xp__roles li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 24px; row-gap: 2px; }
+.xp__role { font: 600 17px/1.35 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.xp__when { font-size: 14px; line-height: 1.4; color: var(--muted); white-space: nowrap; }
+/* phones: every date under its role, so the rows read the same whatever the title length */
+@media (max-width: 600px) { .xp__roles li { flex-direction: column; align-items: flex-start; } }
+
+/* Draft: smaller section headings (Selected Work, AI Stuff, About, Kind words, Let's talk):
+   48px on wide screens down to 32px on phones, from 68px and 40px. */
+.h-xl, .h-xl.rule-head { font-size: clamp(32px, 3.4vw, 48px); }
+
+/* Draft: the 3D head is clipped to its pill below and at the sides, so the shoulders end on the
+   pill's rounded bottom, while the head and cap still rise out of it above. The clip sits on a still
+   layer (.hm-clip, the head's own box) outside the wrapper that grows and leans after the pointer,
+   so the head moves freely inside it and the cut always lands on the pill's edge. */
+.hm-clip { position: absolute; inset: 0; z-index: 1; clip-path: inset(-2em calc(50% - .73em) .04em round 0 0 .28em .28em); }
+
+/* Draft: the content sits closer under the heading in AI Stuff, About and Kind words alike:
+   48px on wide screens, from 96px (Selected Work keeps its own pinned spacing) */
+:root { --head-gap-tight: clamp(32px, 3.4vw, 48px); }
+#side-projects .side-grid { margin-top: var(--head-gap-tight); }
+#about .about-head { margin-bottom: var(--head-gap-tight); }
+#recommendations .recs-grid { margin-top: var(--head-gap-tight); }
+</style>
 </head>
 <body>
   <div class="top-fade" aria-hidden="true"></div>
@@ -1826,7 +1963,7 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
         <div class="hero-grid">
         <h1 class="hero-title" id="hero-title" aria-label="Product designer with builder instinct">
           <span class="lines" aria-hidden="true">
-          <span class="mask l1"><span><span class="hw">Product</span> <span class="hm hm-head" data-cursor-hide><span class="hm-bob"><i></i><b class="hm-emo"></b></span><span class="hm-hello" data-e="&#x1F44B;" data-t="Hello!"></span></span> designer</span></span>
+          <span class="mask l1"><span><span class="hw">Product</span> <span class="hm hm-head" data-cursor-hide><span class="hm-clip"><span class="hm-bob"><i></i><b class="hm-emo"></b></span></span><span class="hm-hello" data-e="&#x1F44B;" data-t="Hello!"></span></span> designer</span></span>
           <span class="mask l2"><span>with <span class="hw">builder</span></span></span>
           <span class="mask l3"><span><span class="hm hm-folder" role="button"><svg class="fd-back" viewBox="0 0 320 210" preserveAspectRatio="none" aria-hidden="true"><path d="M10 10Q10 0 20 0H100Q106 0 110 4L126 20H290Q300 20 300 30V200H10Z"/></svg><span class="fd-papers"><img srcset="assets/dhs/banner-laptop-800w.webp 800w, assets/dhs/banner-laptop-1400w.webp 1400w, assets/dhs/banner-laptop.webp?v=2 1572w" sizes="(max-width: 900px) 100vw, 146px" src="assets/dhs/banner-laptop.webp?v=2" alt=""><img srcset="assets/hero/banner-cashapp-800w.webp 800w, assets/hero/banner-cashapp-1400w.webp 1400w, assets/hero/banner-cashapp.webp?v=3 1672w" sizes="(max-width: 900px) 100vw, 144px" src="assets/hero/banner-cashapp.webp?v=3" alt=""><img srcset="assets/cecopilot/banner-devices-800w.webp 800w, assets/cecopilot/banner-devices-1400w.webp 1400w, assets/cecopilot/banner-devices.webp?v=1 1760w" sizes="(max-width: 900px) 100vw, 147px" src="assets/cecopilot/banner-devices.webp?v=1" alt=""><img src="assets/hero/banner-zbrain.webp?v=2" alt=""></span><svg class="fd-front" viewBox="0 0 320 210" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3fb"/><stop offset=".5" stop-color="#5bb8f7"/><stop offset="1" stop-color="#3a9cf0"/></linearGradient></defs><path d="M0 82Q0 72 10 72H148Q153 72 157 68L171 54Q175 50 181 50H310Q320 50 319 60L309 198Q308 210 297 210H23Q12 210 11 198Z" fill="url(#fdg)"/><path d="M10 73.5H148Q153 73.5 157 69.5L171 55.5Q175 51.5 181 51.5H310" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/></svg></span><em>instinct</em></span></span>
           </span>
@@ -1837,113 +1974,105 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 
       </div>
 
+        <div class="hero-logos" role="region" aria-label="Clients I’ve designed for">
+          <div class="hero-logos__track">
+          <ul class="hero-logos__set"><li><img style="--sh:27" src="assets/brands/fresenius-white.svg" alt="Fresenius Medical Care"></li><li><img style="--sh:27" src="assets/brands/applied-materials-white.svg" alt="Applied Materials"></li><li><img style="--sh:33" src="assets/brands/americold-white.png" width="416" height="128" alt="Americold"></li><li><img style="--sh:25" src="assets/brands/hpe-white.svg" alt="Hewlett Packard Enterprise"></li><li><img style="--sh:22" src="assets/brands/safeguard-logo.svg" alt="Safe-Guard Products International"></li><li><img style="--sh:19" src="assets/brands/hackett-group-white.svg" alt="The Hackett Group"></li><li><img style="--sh:30" src="assets/brands/rackspace-white.svg" alt="Rackspace Technology"></li><li><img style="--sh:27" src="assets/brands/scrut-white.svg" alt="Scrut Automation"></li><li><img style="--sh:35" src="assets/brands/gettr-white.svg" alt="GETTR"></li><li><img style="--sh:46" src="assets/brands/xinfin-white.png" width="487" height="484" alt="XinFin"></li></ul>
+          <ul class="hero-logos__set" aria-hidden="true"><li><img style="--sh:27" src="assets/brands/fresenius-white.svg" alt=""></li><li><img style="--sh:27" src="assets/brands/applied-materials-white.svg" alt=""></li><li><img style="--sh:33" src="assets/brands/americold-white.png" width="416" height="128" alt=""></li><li><img style="--sh:25" src="assets/brands/hpe-white.svg" alt=""></li><li><img style="--sh:22" src="assets/brands/safeguard-logo.svg" alt=""></li><li><img style="--sh:19" src="assets/brands/hackett-group-white.svg" alt=""></li><li><img style="--sh:30" src="assets/brands/rackspace-white.svg" alt=""></li><li><img style="--sh:27" src="assets/brands/scrut-white.svg" alt=""></li><li><img style="--sh:35" src="assets/brands/gettr-white.svg" alt=""></li><li><img style="--sh:46" src="assets/brands/xinfin-white.png" width="487" height="484" alt=""></li></ul>
+          </div>
+        </div>
     </section>
     </div>
 
-    <section class="stakes" id="clients" aria-labelledby="stakes-title">
-      <div class="wrap stakes-head">
-        <h2 class="display h-xl" id="stakes-title" data-lift>Shipped for</h2>
-        <p class="stakes-copy" data-lift>Enterprise teams who live in data-heavy software, where every screen carries a business decision.</p>
-      </div>
-      <div class="wrap">
-      <ul class="stakes-grid" aria-label="Clients I’ve designed for">
-          <li data-reveal><img src="assets/brands/fresenius-white.svg" alt="Fresenius Medical Care" style="--h:25px" loading="lazy"><span class="stakes-role">Three finance portals</span><span class="stakes-meta">2026</span></li>
-          <li data-reveal><img src="assets/brands/applied-materials-white.svg" alt="Applied Materials" style="--h:24px" loading="lazy"><span class="stakes-role">Troubleshooting copilot</span><span class="stakes-meta">2026</span></li>
-          <li data-reveal><img src="assets/brands/americold-white.png" width="416" height="128" alt="Americold" style="--h:31px" loading="lazy"><span class="stakes-role">Five connected portals</span><span class="stakes-meta">2025</span></li>
-          <li data-reveal><img src="assets/brands/hpe-white.svg" alt="Hewlett Packard Enterprise" style="--h:17px" loading="lazy"><span class="stakes-role">IC agreements search chatbot</span><span class="stakes-meta">2024</span></li>
-          <li data-reveal><img src="assets/brands/safeguard-logo.svg" alt="Safe-Guard Products International" style="--h:23px" loading="lazy"><span class="stakes-role">AI claim assessment tool</span><span class="stakes-meta">2024</span></li>
-          <li data-reveal><img src="assets/brands/hackett-group-white.svg" alt="The Hackett Group" style="--h:22px;--w:72%" loading="lazy"><span class="stakes-role">Website redesign</span><span class="stakes-meta">2024</span></li>
-          <li data-reveal><img src="assets/brands/rackspace-white.svg" alt="Rackspace Technology" style="--h:24px" loading="lazy"><span class="stakes-role">Knowledge-base chatbot</span><span class="stakes-meta">2024</span></li>
-          <li data-reveal><img src="assets/brands/scrut-white.svg" alt="Scrut Automation" style="--h:27px" loading="lazy"><span class="stakes-role">Web and mobile apps</span><span class="stakes-meta">2023</span></li>
-          <li data-reveal><img src="assets/brands/gettr-white.svg" alt="GETTR" style="--h:26px" loading="lazy"><span class="stakes-role">GETTR Pay</span><span class="stakes-meta">2022</span></li>
-          <li data-reveal><img src="assets/brands/xinfin-white.png" width="487" height="484" alt="XinFin" style="--h:46px" loading="lazy"><span class="stakes-role">Web and mobile apps</span><span class="stakes-meta">2022</span></li>
-      </ul>
-      </div>
-    </section>
-
 
     <section class="sec" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="work-head">
-          <h2 class="display h-xl" id="work-title" data-lift>Selected Work</h2>
-        </div>
-
-        <div class="projs" id="featured">
-          <a class="proj" data-lift data-cursor-plain id="work-zbrain" href="/zbrain">
-            <div class="proj__text">
-              <span class="proj__num">/ 01</span>
-              <div class="proj__body">
-                <h3 class="proj__title">ZBrain Admin Console: designed with governance at its core</h3>
-                <p class="proj__desc">The console where admins monitor and govern agents, connectors and API keys in one place; live across 12+ enterprise organisations.</p>
-                <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
-              </div>
-              <div class="proj__foot">
-                <ul class="proj__tags"><li>Agentic AI</li><li>Admin console</li><li>Governance</li><li>Product design</li></ul>
-                <span class="proj__meta">/ 2026 / Live</span>
-              </div>
+      <div class="trk-run">
+        <div class="trk-pin">
+          <div class="wrap">
+          <div class="work-head">
+            <h2 class="display h-xl" id="work-title" data-lift>Selected Work</h2>
+          </div>
             </div>
-            <div class="proj__img" data-cursor-arrow><img srcset="assets/admin/monitor-observatory-800w.webp 800w, assets/admin/monitor-observatory-1400w.webp 1400w, assets/admin/monitor-observatory.webp?v=2 2400w" sizes="(max-width: 900px) 100vw, 657px" src="assets/admin/monitor-observatory.webp?v=2" width="2400" height="1570" decoding="async" fetchpriority="high" alt="ZBrain Admin Console on a desktop monitor, open on the Observatory with cost, runs, agents at risk, governance events and agent health"></div>
-          </a>
-          <a class="proj" data-lift data-cursor-plain id="work-ce-copilot" href="/ce-copilot">
-            <div class="proj__text">
-              <span class="proj__num">/ 02</span>
-              <div class="proj__body">
-                <h3 class="proj__title">CE CoPilot: an AI assistant and its admin console</h3>
-                <p class="proj__desc">An AI assistant that helps field engineers at a global semiconductor equipment maker troubleshoot from approved manuals; 68% less time to a fix and 14% fewer escalations in the pilot.</p>
-                <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
-              </div>
-              <div class="proj__foot">
-                <ul class="proj__tags"><li>AI assistant</li><li>Mobile + web</li><li>Admin console</li><li>Product design</li></ul>
-                <span class="proj__meta">/ 2026 / Pilot</span>
-              </div>
+          <div class="trk-win">
+            <div class="projs" id="featured">
+              <a class="proj" data-lift data-cursor-plain id="work-zbrain" href="/zbrain">
+                <div class="proj__text">
+                  <span class="proj__num">/ 01</span>
+                  <div class="proj__body">
+                    <h3 class="proj__title">ZBrain Admin Console: designed with governance at its core</h3>
+                    <p class="proj__desc">The console where admins monitor and govern agents, connectors and API keys in one place; live across 12+ enterprise organisations.</p>
+                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                  </div>
+                  <div class="proj__foot">
+                    <ul class="proj__tags"><li>Agentic AI</li><li>Admin console</li><li>Governance</li></ul>
+                    <span class="proj__meta">/ 2026 / Live</span>
+                  </div>
+                </div>
+                <div class="proj__img" data-cursor-arrow><img srcset="assets/admin/monitor-observatory-800w.webp 800w, assets/admin/monitor-observatory-1400w.webp 1400w, assets/admin/monitor-observatory.webp?v=2 2400w" sizes="(max-width: 900px) 100vw, 657px" src="assets/admin/monitor-observatory.webp?v=2" width="2400" height="1570" decoding="async" fetchpriority="high" alt="ZBrain Admin Console on a desktop monitor, open on the Observatory with cost, runs, agents at risk, governance events and agent health"></div>
+              </a>
+              <a class="proj" data-lift data-cursor-plain id="work-ce-copilot" href="/ce-copilot">
+                <div class="proj__text">
+                  <span class="proj__num">/ 02</span>
+                  <div class="proj__body">
+                    <h3 class="proj__title">CE CoPilot: an AI assistant and its admin console</h3>
+                    <p class="proj__desc">An AI assistant that helps field engineers at a global semiconductor equipment maker troubleshoot from approved manuals; 68% less time to a fix and 14% fewer escalations in the pilot.</p>
+                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                  </div>
+                  <div class="proj__foot">
+                    <ul class="proj__tags"><li>AI assistant</li><li>Mobile + web</li><li>Admin console</li></ul>
+                    <span class="proj__meta">/ 2026 / Pilot</span>
+                  </div>
+                </div>
+                <div class="proj__img" data-cursor-arrow><img srcset="assets/cecopilot/banner-devices-800w.webp 800w, assets/cecopilot/banner-devices-1400w.webp 1400w, assets/cecopilot/banner-devices.webp?v=1 1760w" sizes="(max-width: 900px) 100vw, 657px" src="assets/cecopilot/banner-devices.webp?v=1" width="1760" height="1067" decoding="async" loading="lazy" alt="CE CoPilot on a tablet and a phone: the admin console overview beside the engineer app’s opening chat"></div>
+              </a>
+              <a class="proj" data-lift data-cursor-plain id="work-cash-app" href="/cash-app">
+                <div class="proj__text">
+                  <span class="proj__num">/ 03</span>
+                  <div class="proj__body">
+                    <h3 class="proj__title">AR Cash App: a workbench for the payments the bots can’t clear</h3>
+                    <p class="proj__desc">The workspace where a global healthcare company’s AR team clears the payments its AI and bots can’t; ambiguous exceptions halved, live in 36 countries.</p>
+                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                  </div>
+                  <div class="proj__foot">
+                    <ul class="proj__tags"><li>Finance ops</li><li>Enterprise web app</li><li>Human in the loop</li></ul>
+                    <span class="proj__meta">/ 2025 – 2026 / Live</span>
+                  </div>
+                </div>
+                <div class="proj__img" data-cursor-arrow><img srcset="assets/hero/banner-cashapp-800w.webp 800w, assets/hero/banner-cashapp-1400w.webp 1400w, assets/hero/banner-cashapp.webp?v=3 1672w" sizes="(max-width: 900px) 100vw, 657px" src="assets/hero/banner-cashapp.webp?v=3" width="1672" height="941" decoding="async" loading="lazy" alt="The AR Cash App on a desktop monitor: an item’s record with the payment card, the recommended action and the invoices tab"></div>
+              </a>
+              <a class="proj" data-lift data-cursor-plain id="work-design-system" href="/design-system">
+                <div class="proj__text">
+                  <span class="proj__num">/ 04</span>
+                  <div class="proj__body">
+                    <h3 class="proj__title">ZBrain Design System: one source for designers and AI chats</h3>
+                    <p class="proj__desc">A design system turned into an AI-ready Markdown guide, so any AI chat prototypes on-brand screens; in use across the admin and user portals.</p>
+                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                  </div>
+                  <div class="proj__foot">
+                    <ul class="proj__tags"><li>Design system</li><li>Figma</li><li>AI prototyping</li></ul>
+                    <span class="proj__meta">/ 2026 / Released</span>
+                  </div>
+                </div>
+                <div class="proj__img" data-cursor-arrow><img srcset="assets/ds/card-specimens-800w.webp 800w, assets/ds/card-specimens-1400w.webp 1400w, assets/ds/card-specimens.webp?v=3 2400w" sizes="(max-width: 900px) 100vw, 657px" src="assets/ds/card-specimens.webp?v=3" width="2400" height="1539" decoding="async" loading="lazy" alt="ZBrain design system specimens: type scale, data table, charts, spacing, status, forms and feedback"></div>
+              </a>
+              <a class="proj" data-lift data-cursor-plain id="work-dhs-tutor" href="/dhs-tutor">
+                <div class="proj__text">
+                  <span class="proj__num">/ 05</span>
+                  <div class="proj__body">
+                    <h3 class="proj__title">DHS Tutor: an AI exam tutor that can only quote the book</h3>
+                    <p class="proj__desc">An NBDHE study app whose AI tutor answers only from the DHS Review Book and cites the page; a prototype made for a client pitch.</p>
+                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                  </div>
+                  <div class="proj__foot">
+                    <ul class="proj__tags"><li>Edtech</li><li>Grounded AI</li><li>Prototype</li></ul>
+                    <span class="proj__meta">/ 2026 / Prototype</span>
+                  </div>
+                </div>
+                <div class="proj__img" data-cursor-arrow><img srcset="assets/dhs/banner-laptop-800w.webp 800w, assets/dhs/banner-laptop-1400w.webp 1400w, assets/dhs/banner-laptop.webp?v=2 1572w" sizes="(max-width: 900px) 100vw, 657px" src="assets/dhs/banner-laptop.webp?v=2" width="1572" height="1001" decoding="async" loading="lazy" alt="DHS Tutor on a laptop: the student dashboard with the exam countdown, study metrics and focus areas"></div>
+              </a>
             </div>
-            <div class="proj__img" data-cursor-arrow><img srcset="assets/cecopilot/banner-devices-800w.webp 800w, assets/cecopilot/banner-devices-1400w.webp 1400w, assets/cecopilot/banner-devices.webp?v=1 1760w" sizes="(max-width: 900px) 100vw, 657px" src="assets/cecopilot/banner-devices.webp?v=1" width="1760" height="1067" decoding="async" loading="lazy" alt="CE CoPilot on a tablet and a phone: the admin console overview beside the engineer app’s opening chat"></div>
-          </a>
-          <a class="proj" data-lift data-cursor-plain id="work-cash-app" href="/cash-app">
-            <div class="proj__text">
-              <span class="proj__num">/ 03</span>
-              <div class="proj__body">
-                <h3 class="proj__title">AR Cash App: a workbench for the payments the bots can’t clear</h3>
-                <p class="proj__desc">The workspace where a global healthcare company’s AR team clears the payments its AI and bots can’t; ambiguous exceptions halved, live in 36 countries.</p>
-                <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
-              </div>
-              <div class="proj__foot">
-                <ul class="proj__tags"><li>Finance ops</li><li>Enterprise web app</li><li>Human in the loop</li><li>Product design</li></ul>
-                <span class="proj__meta">/ 2025 – 2026 / Live</span>
-              </div>
-            </div>
-            <div class="proj__img" data-cursor-arrow><img srcset="assets/hero/banner-cashapp-800w.webp 800w, assets/hero/banner-cashapp-1400w.webp 1400w, assets/hero/banner-cashapp.webp?v=3 1672w" sizes="(max-width: 900px) 100vw, 657px" src="assets/hero/banner-cashapp.webp?v=3" width="1672" height="941" decoding="async" loading="lazy" alt="The AR Cash App on a desktop monitor: an item’s record with the payment card, the recommended action and the invoices tab"></div>
-          </a>
-          <a class="proj" data-lift data-cursor-plain id="work-design-system" href="/design-system">
-            <div class="proj__text">
-              <span class="proj__num">/ 04</span>
-              <div class="proj__body">
-                <h3 class="proj__title">ZBrain Design System: one source for designers and AI chats</h3>
-                <p class="proj__desc">A design system turned into an AI-ready Markdown guide, so any AI chat prototypes on-brand screens; in use across the admin and user portals.</p>
-                <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
-              </div>
-              <div class="proj__foot">
-                <ul class="proj__tags"><li>Design system</li><li>Figma</li><li>AI prototyping</li></ul>
-                <span class="proj__meta">/ 2026 / Released</span>
-              </div>
-            </div>
-            <div class="proj__img" data-cursor-arrow><img srcset="assets/ds/card-specimens-800w.webp 800w, assets/ds/card-specimens-1400w.webp 1400w, assets/ds/card-specimens.webp?v=3 2400w" sizes="(max-width: 900px) 100vw, 657px" src="assets/ds/card-specimens.webp?v=3" width="2400" height="1539" decoding="async" loading="lazy" alt="ZBrain design system specimens: type scale, data table, charts, spacing, status, forms and feedback"></div>
-          </a>
-          <a class="proj" data-lift data-cursor-plain id="work-dhs-tutor" href="/dhs-tutor">
-            <div class="proj__text">
-              <span class="proj__num">/ 05</span>
-              <div class="proj__body">
-                <h3 class="proj__title">DHS Tutor: an AI exam tutor that can only quote the book</h3>
-                <p class="proj__desc">An NBDHE study app whose AI tutor answers only from the DHS Review Book and cites the page; a prototype made for a client pitch.</p>
-                <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
-              </div>
-              <div class="proj__foot">
-                <ul class="proj__tags"><li>Edtech</li><li>Grounded AI</li><li>Prototype</li><li>Product design</li></ul>
-                <span class="proj__meta">/ 2026 / Prototype</span>
-              </div>
-            </div>
-            <div class="proj__img" data-cursor-arrow><img srcset="assets/dhs/banner-laptop-800w.webp 800w, assets/dhs/banner-laptop-1400w.webp 1400w, assets/dhs/banner-laptop.webp?v=2 1572w" sizes="(max-width: 900px) 100vw, 657px" src="assets/dhs/banner-laptop.webp?v=2" width="1572" height="1001" decoding="async" loading="lazy" alt="DHS Tutor on a laptop: the student dashboard with the exam countdown, study metrics and focus areas"></div>
-          </a>
+                <div class="trk-lens" data-side="left" aria-hidden="true"><b></b><i></i><i></i><i></i></div>
+            <div class="trk-lens" data-side="right" aria-hidden="true"><b></b><i></i><i></i><i></i></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1989,7 +2118,7 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
         </figure>
         <div class="about-body">
           <div class="about-text">
-                <p data-lift>I’m a Product Designer with 5+ years of experience. I mostly work on enterprise SaaS for complex workflows, and AI products that are governed, reliable and explainable enough to trust for teams around the globe.</p>
+                <p data-lift>I’m a Product Designer with 5+ years of experience. I mostly work on enterprise SaaS for complex workflows, and AI products that are governed, reliable and explainable enough for teams to trust.</p>
             <p data-lift>My projects span AI copilots, agent governance, admin consoles, data-dense interfaces and design systems. I partner with product managers, analysts and engineers from early discovery to developer handoff.</p>
             <p data-lift>AI is part of how I design every day. I use it to explore ideas, check feasibility, and build working prototypes and front ends faster.</p>
             <p data-lift>I’m a computer science graduate who found my place in design. I enjoy learning new tools and working with people who see problems differently.</p>
@@ -1998,7 +2127,7 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
         <h3 class="about-exp__label">In numbers</h3>
         <ul class="about-impact__list">
           <li><span class="about-impact__num">5+</span><span class="about-impact__txt">years of experience</span></li>
-          <li><span class="about-impact__num">4+</span><span class="about-impact__txt">projects owned end to end</span></li>
+          <li><span class="about-impact__num">4</span><span class="about-impact__txt">projects owned end to end</span></li>
           <li><span class="about-impact__num">10+</span><span class="about-impact__txt">global teams worked with</span></li>
           <li class="about-impact__wide"><span class="about-impact__num">6</span><span class="about-impact__txt">domains explored</span>
             <ul class="about-impact__doms"><li>Agentic AI</li><li>Manufacturing</li><li>Logistics</li><li>Insurance</li><li>Healthcare</li><li>EdTech</li></ul></li>
@@ -2006,11 +2135,10 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
       </div>
       <div class="about-exp" data-lift>
             <h3 class="about-exp__label">Experience</h3>
-            <ol class="about-exp__list">
-              <li><span class="about-exp__co">LeewayHertz</span><span class="about-exp__role">Senior UI/UX Designer</span><span class="about-exp__when">Apr 2026 – Present</span></li>
-              <li><span class="about-exp__co">LeewayHertz</span><span class="about-exp__role">UI/UX Designer</span><span class="about-exp__when">May 2021 – Mar 2026</span></li>
-              <li><span class="about-exp__co">Self-employed</span><span class="about-exp__role">Freelance Product Designer</span><span class="about-exp__when">2020 – 2021</span></li>
-          <li><span class="about-exp__co">Tech Mahindra</span><span class="about-exp__role">Support Engineer</span><span class="about-exp__when">2017 – 2020</span></li>
+            <ol class="xp">
+              <li><img class="xp__logo" src="assets/experience/leewayhertz.webp" alt="" width="40" height="40"><div><p class="xp__name">LeewayHertz, A Hackett Group Company</p><ul class="xp__roles"><li><span class="xp__role">Senior UI/UX Designer</span><span class="xp__when">Apr 2026 – Present</span></li><li><span class="xp__role">UI/UX Designer</span><span class="xp__when">May 2021 – Mar 2026</span></li></ul></div></li>
+              <li><img class="xp__logo" src="assets/experience/freelance.svg" alt="" width="40" height="40"><div><p class="xp__name">Self-employed</p><ul class="xp__roles"><li><span class="xp__role">Freelance Product Designer</span><span class="xp__when">2020 – 2021</span></li></ul></div></li>
+              <li><img class="xp__logo" src="assets/experience/techm.webp" alt="" width="40" height="40"><div><p class="xp__name">Tech Mahindra</p><ul class="xp__roles"><li><span class="xp__role">Support Engineer</span><span class="xp__when">2017 – 2020</span></li></ul></div></li>
             </ol>
           </div>
         </div>
@@ -2267,14 +2395,14 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
         let n = pick;
         if (n === undefined) { do { n = Math.floor(Math.random() * 6); } while (n === last); last = n; }
         emo.style.backgroundPosition = `${n / 5 * 100}% 50%`;
-        host.classList.add('is-emo');
+        // the expression faces predate the t-shirt head, so the turning head stays on screen instead
       };
       const hideEmo = () => host.classList.remove('is-emo');
       // the bubble's words are set only when it opens, so it keeps them while it fades out
       const say = (emoji, text) => { bubble.dataset.e = emoji; bubble.dataset.t = text; };
 
-      // left alone: the plain front view, drifting
-      const float = v => { floatOn = v && !reduced; if (v) aim(0, 0, true); run(); };
+      // left alone: the plain front view, held still (no drift)
+      const float = v => { floatOn = false; if (v) aim(0, 0, true); run(); };
       document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
 
       // the landing intro (below) turns the head and has it say hello; any real hover takes over from it
@@ -2790,6 +2918,24 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
       measure(); boxes.forEach((b, i) => { st[i].cur = st[i].tgt; b.style.setProperty('--k', st[i].cur.toFixed(4)); });
     })();
 
+    // In numbers: each figure counts up from zero the first time the block comes into view
+    (() => {
+      const nums = [...document.querySelectorAll('.about-impact__num')]; if (!nums.length || reduced || !('IntersectionObserver' in window)) return;
+      const parts = nums.map(el => { const m = el.textContent.trim().match(/^(\d+)(.*)$/); return m ? { el, to: +m[1], tail: m[2] } : null; }).filter(Boolean);
+      parts.forEach(p => { p.el.textContent = '0' + p.tail; });
+      const run = () => {
+        const t0 = performance.now(), dur = 1400;
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+          parts.forEach(p => { p.el.textContent = Math.round(p.to * e) + p.tail; });
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: .5 });
+      io.observe(document.querySelector('.about-impact__list'));
+    })();
+
     // Closing button: the orange heart of its gradient eases after the pointer; a click copies the email
     (() => {
       const act = document.querySelector('.cta-act'), btn = act && act.querySelector('[data-copy]');
@@ -3023,5 +3169,251 @@ footer .foot-c::before { content: ""; position: absolute; top: 0; left: var(--pa
 })();
 </script>
 <script>/* lazy images start loading about a screen and a half before they scroll into view */(function(){if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.loading="eager";io.unobserve(e.target);}});},{rootMargin:"150% 0px"});document.querySelectorAll('img[loading="lazy"]').forEach(function(i){io.observe(i);});})();</script>
+<script id="trk-js">
+/* Draft: Selected Work as a pinned sideways track.
+   The section holds still while the page scrolls and the five cards slide left, one per
+   screen of scroll. Each card's caption fades in as it reaches the middle and out as it
+   leaves. A pane of glass sits over each edge: the picture blurs there, and in Chromium
+   it also bends taller toward the edge, as if wrapping round a curved sheet.
+   Wide windows with motion on only; otherwise the rows stay as they are. */
+(() => {
+  const root = document.documentElement;
+  const sec = document.getElementById('work');
+  const run = sec && sec.querySelector('.trk-run');
+  if (!run) return;
+  const pin = run.querySelector('.trk-pin');
+  const head = pin.querySelector('.work-head');
+  const track = pin.querySelector('.projs');
+  const cards = [...track.children];
+  const lenses = [...pin.querySelectorAll('.trk-lens')];
+  const n = cards.length;
+  const wide = matchMedia('(min-width: 901px) and (min-height: 600px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const bendOK = !!navigator.userAgentData;            // Chrome, Edge, Opera: SVG filters in backdrop-filter
+  const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
+  const ease = x => { x = clamp(0, x, 1); return x * x * (3 - 2 * x); };
+  const px = (k, v) => root.style.setProperty(k, v + 'px');
+  let on = false, step = 0, runLen = 0, raf = 0, ver = 0, lensKey = '', ih = 0, lh = 0, cutT = 0, cutB = 0;
+
+  // the filters live in one hidden svg
+  const NS = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(NS, 'svg');
+  defs.setAttribute('class', 'trk-defs');
+  defs.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(defs);
+
+  const el = (name, attrs) => {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
+
+  /* One edge. Inside the pane the picture's middle row stays put and every other row is
+     pulled toward it, more strongly the closer it is to the screen edge, so the picture
+     grows taller toward the edge. Red and blue are pulled a touch differently, which leaves
+     a faint colour fringe on its top and bottom edges. The page colour fills in under anything
+     the bend reads from outside the pane.
+     The map is kept in the image's alpha, which no colour handling touches; kept in a
+     colour channel, "no movement" came through shifted and the whole pane jumped at its
+     inner edge. A colour matrix then turns it into the red (none) and green (rows) the
+     displacement reads, with 128 brought to exactly half: 128/255 alone reads a quarter pixel
+     low, and the picture stepped at the pane's inner edge. */
+  function buildLens(lens, w, h, ih) {
+    const side = lens.dataset.side;
+    const cy = 0.3 * ih + ih / 2;                       // the picture's middle row in the pane
+    const A = 0.34;                                     // 34% taller at the screen edge
+    const grow = t => 1 + A * t * t;
+    const tAt = x => { const t = x / (w - 1); return side === 'left' ? 1 - t : t; };
+    const maxDy = 0.5 * ih * A + 6;
+    const S = 2 * maxDy;
+
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d');
+    const img = cx.createImageData(w, h);
+    for (let x = 0; x < w; x++) {
+      const k = 1 / grow(tAt(x)) - 1;
+      for (let y = 0; y < h; y++) {
+        const dy = clamp(-maxDy, (y + 0.5 - cy) * k, maxDy);
+        const o = (y * w + x) * 4;
+        img.data[o + 3] = clamp(0, Math.round(128 + (dy / S) * 255), 255);   // 128 is "no movement"
+      }
+    }
+    cx.putImageData(img, 0, 0);
+
+    const id = 'trk-bend-' + side + '-' + (++ver);
+    const f = el('filter', { id, x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse',
+      primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+    const map = el('feImage', { href: cv.toDataURL('image/png'), x: 0, y: -cutT, width: w, height: h,
+      preserveAspectRatio: 'none', result: 'raw' });
+    lens._map = map;
+    f.appendChild(map);
+    f.appendChild(el('feColorMatrix', { in: 'raw', type: 'matrix', result: 'map',
+      values: '0 0 0 0 .5  0 0 0 1 ' + (0.5 - 128 / 255).toFixed(7) + '  0 0 0 0 0  0 0 0 0 1' }));
+    f.appendChild(el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: S,
+      xChannelSelector: 'R', yChannelSelector: 'G', result: 'dr' }));
+    f.appendChild(el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: S * 1.035,
+      xChannelSelector: 'R', yChannelSelector: 'G', result: 'db' }));
+    f.appendChild(el('feColorMatrix', { in: 'dr', type: 'matrix', result: 'r',
+      values: '1 0 0 0 0  0 .5 0 0 0  0 0 0 0 0  0 0 0 1 0' }));
+    f.appendChild(el('feColorMatrix', { in: 'db', type: 'matrix', result: 'b',
+      values: '0 0 0 0 0  0 .5 0 0 0  0 0 1 0 0  0 0 0 1 0' }));
+    f.appendChild(el('feComposite', { in: 'r', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rb' }));
+    f.appendChild(el('feFlood', { style: 'flood-color: var(--bg)', result: 'page' }));
+    f.appendChild(el('feComposite', { in: 'rb', in2: 'page', operator: 'over' }));
+    const old = defs.querySelector('[id^="trk-bend-' + side + '-"]');
+    defs.appendChild(f);
+
+    // bend only the picture's grown outline, so captions and the page around it stay put
+    const top = [], bot = [];
+    for (let j = 0; j <= 48; j++) {
+      const x = (w * j) / 48, half = (ih / 2) * grow(tAt(Math.min(x, w - 1))) + 2;
+      top.push(x.toFixed(1) + ' ' + (cy - half).toFixed(1));
+      bot.unshift(x.toFixed(1) + ' ' + (cy + half).toFixed(1));
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
+      '<path d="M' + top.join('L') + 'L' + bot.join('L') + 'Z"/></svg>';
+    const b = lens.querySelector('b');
+    // second layer: fade out over the innermost eighth, where the bend is nil anyway, so the pane
+    // meets the flat picture with no seam (filter results are 8-bit, so "no movement" lands a
+    // third of a pixel off, and a hard edge showed it as a thin line)
+    const mask = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '"), linear-gradient(var(--to), transparent, #000 12%)';
+    b.style.webkitMaskImage = b.style.maskImage = mask;
+    b.style.backdropFilter = 'url(#' + id + ')';
+    if (old) old.remove();
+  }
+
+  function measure() {
+    const want = wide.matches && !calm.matches && n > 1;
+    root.classList.toggle('trk', want);
+    on = want;
+    if (!on) {
+      root.classList.remove('trk-tags-full');
+      track.style.transform = '';
+      cards.forEach(c => c.style.removeProperty('--cap'));
+      return;
+    }
+    const vw = sec.clientWidth, vh = innerHeight;
+    // the heading clears the nav bar that slides down when the reader scrolls back up
+    const bar = document.getElementById('header');
+    const padT = Math.max((bar ? bar.offsetHeight : 0) + 12, clamp(40, vh * 0.07, 88)), padB = clamp(32, vh * 0.045, 56), gap = clamp(40, vh * 0.06, 80);
+    px('--trk-vh', vh); px('--trk-pad-t', padT); px('--trk-pad-b', padB); px('--trk-gap', gap);
+
+    // the card is at most 1000 wide (a little under the page column), narrower when the window is short
+    const maxW = Math.min(1000, vw - 2 * (120 + 32));
+    const fit = () => {
+      let w = maxW;
+      for (let k = 0; k < 4; k++) {
+        px('--trk-w', w);
+        const cap = Math.max(...cards.map(c => c.querySelector('.proj__text').offsetHeight));
+        const room = vh - padT - padB - head.offsetHeight - gap - cap;
+        const next = Math.round(clamp(520, room * 1.65, maxW));
+        if (Math.abs(next - w) < 2) break;
+        w = next;
+      }
+      px('--trk-w', w);
+      return w;
+    };
+    // the pills stay on one line under the title; when a card's row is too long for the half
+    // column, they move to a full-width line under the caption instead of wrapping
+    root.classList.remove('trk-tags-full');
+    let w = fit();
+    if (cards.some(c => { const t = c.querySelector('.proj__tags'); return t && t.scrollWidth > t.clientWidth + 1; })) {
+      root.classList.add('trk-tags-full');
+      w = fit();
+    }
+
+    // the next card always peeks in from the edge by the same amount
+    const sideRoom = (vw - w) / 2;
+    const peek = Math.round(Math.min(sideRoom - 32, clamp(120, vw * 0.15, 300)));
+    const gutter = Math.round(sideRoom - peek);
+    ih = w / 1.65; lh = Math.round(ih * 1.6);
+    step = w + gutter;
+    runLen = (n - 1) * step;
+    px('--trk-gutter', gutter); px('--trk-run', vh + runLen); px('--trk-peek', peek); px('--trk-ih', ih); px('--trk-lh', lh);
+
+    if (bendOK) {
+      const lw = peek, key = lw + 'x' + lh;
+      if (key !== lensKey) { lensKey = key; lenses.forEach(l => buildLens(l, lw, lh, ih)); }
+    }
+    frame();
+  }
+
+  function frame() {
+    raf = 0;
+    if (!on) return;
+    const p = runLen > 0 ? clamp(0, -run.getBoundingClientRect().top / runLen, 1) : 0;
+    track.style.transform = 'translate3d(' + (-p * runLen).toFixed(2) + 'px,0,0)';
+    const at = p * (n - 1);
+    cards.forEach((c, i) => c.style.setProperty('--cap', (1 - ease((Math.abs(at - i) - 0.05) / 0.8)).toFixed(3)));
+    trim();
+  }
+
+  // keep the glass inside the window (and the pinned stage) while the section scrolls in and out
+  function trim() {
+    const pr = pin.getBoundingClientRect();
+    const top = Math.max(0, pr.top), bot = Math.min(innerHeight, pr.bottom);
+    const lensTop = track.parentElement.getBoundingClientRect().top - 0.3 * ih;
+    const t = Math.ceil(clamp(0, top - lensTop, lh)), b = Math.ceil(clamp(0, lensTop + lh - bot, lh));   // up, never a hair past the edge
+    if (t === cutT && b === cutB) return;
+    cutT = t; cutB = b;
+    px('--trk-lt', t); px('--trk-lb', b);
+    lenses.forEach(l => {
+      l.classList.toggle('is-gone', t + b >= lh - 2);
+      if (l._map) l._map.setAttribute('y', -t);
+    });
+  }
+  const kick = () => { if (on && !raf) raf = requestAnimationFrame(frame); };
+
+  const cardTop = i => run.getBoundingClientRect().top + scrollY + i * step;
+
+  // coming back from a case study: put that card in the middle (called by the script in the head)
+  window.__trk = {
+    to(id) {
+      measure();
+      const i = cards.findIndex(c => c.id === id);
+      if (!on || i < 0) return false;
+      scrollTo({ top: cardTop(i), behavior: 'instant' });
+      return true;
+    }
+  };
+
+  const bringIn = i => {
+    const y = cardTop(i);
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: 'smooth' });
+  };
+
+  // a click on a card at the edge slides it to the middle; the card in the middle opens as usual
+  track.addEventListener('click', e => {
+    if (!on || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const i = cards.indexOf(e.target.closest('.proj'));
+    if (i < 0) return;
+    const at = runLen > 0 ? clamp(0, -run.getBoundingClientRect().top / runLen, 1) * (n - 1) : 0;
+    if (Math.abs(at - i) < 0.5) return;
+    e.preventDefault();
+    bringIn(i);
+  });
+
+  // tabbing onto a card brings it to the middle
+  track.addEventListener('focusin', e => {
+    if (!on) return;
+    const c = e.target.closest('.proj');
+    if (!c || !c.matches(':focus-visible')) return;
+    bringIn(cards.indexOf(c));
+  });
+
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('load', () => {
+    if (window.__lenis && window.__lenis.on) window.__lenis.on('scroll', kick);   // the smooth scroller (made on load) ticks too
+    measure();
+  });
+  wide.addEventListener('change', measure);
+  calm.addEventListener('change', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+</script>
 </body>
 </html>
