@@ -7,7 +7,9 @@
    z-index sits above the case studies' menus and lightboxes (100).
    ========================================================================== */
 :root{ --cursor-fill: #fff; --cursor-ink: #000; }
-:root[data-theme="light"]{ --cursor-fill: #111; --cursor-ink: #fff; }
+/* light mode: the same white disc, which the difference blend turns black on the white page (his ask, 2026-12-03);
+   a #111 disc came out #eee there and all but vanished */
+:root[data-theme="light"]{ --cursor-fill: #fff; --cursor-ink: #000; }
 
 .cursor { position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; width: 14px; height: 14px; margin: -7px 0 0 -7px;
   border-radius: 50%; background: var(--cursor-fill); display: grid; place-items: center; mix-blend-mode: difference;
