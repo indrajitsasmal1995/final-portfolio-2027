@@ -1135,7 +1135,7 @@
     /* a solid pill behind the 3D head, at ear height and a little wider than the face, so the head
        sits in it like a badge and pops out above and below */
     .hm-head { margin: 0 .14em; }
-    .hm-head::before { content: ""; position: absolute; left: 50%; bottom: .04em; width: 1.46em; height: .56em; margin-left: -.73em;
+    .hm-head::before { content: ""; position: absolute; left: 50%; bottom: .024em; width: 1.46em; height: .75em; margin-left: -.73em;   /* as tall as the words: the top of P and d to the baseline (his ask, 2026-12-03; .56em before, x-height high) */
       border-radius: 999px; background: #2b2b28; }
     .hm-head i { z-index: 1; }
     /* a few faint dots drifting in the hero's background; they shift with the pointer (drawn in JS) */
@@ -2332,9 +2332,9 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     const header = document.getElementById('header');
     const topFade = document.querySelector('.top-fade');
     // Kinetic headline. Each character gets its own mask and its own beat on the
-    // way in; after that the pointer lifts the letters it passes, the two lines
-    // travel at different speeds, and the whole block shears a little with how
-    // fast the page is being scrolled.
+    // way in; after that the lines travel at different speeds, and the whole block
+    // shears a little with how fast the page is being scrolled. (The letters no
+    // longer lift under the pointer: his ask, 2026-12-03; the text stays still.)
     (() => {
       const title = document.querySelector('.hero-title');
       if (!title || reduced) return;
@@ -2368,25 +2368,7 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
       });
       title.classList.add('kin');
 
-      let geo = [], mx = -9e9, my = -9e9, near = false;
-      const measure = () => {
-        const t = title.getBoundingClientRect();
-        geo = chars.map(k => {
-          const r = k.getBoundingClientRect();
-          return { x: r.left - t.left + r.width / 2, y: r.top - t.top + r.height / 2 };
-        });
-      };
-      addEventListener('resize', measure);
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
-      measure();
-
-      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; near = true; }, { passive: true });
-        addEventListener('pointerout', e => { if (!e.relatedTarget) near = false; });
-      }
-
-      const R = 190, R2 = R * R;
-      let live = false, raf = 0, vel = 0, skew = 0, lastY = scrollY, lifted = false;
+      let live = false, raf = 0, vel = 0, skew = 0, lastY = scrollY;
       let lastT = performance.now();
       const frame = () => {
         raf = live ? requestAnimationFrame(frame) : 0;
@@ -2402,22 +2384,6 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
         m1.style.transform = `translate3d(0,${(sp * -24).toFixed(1)}px,0)`;
         m2.style.transform = `translate3d(0,${(sp * -40).toFixed(1)}px,0)`;
         if (m3) m3.style.transform = `translate3d(0,${(sp * -56).toFixed(1)}px,0)`;
-        if (!near) {
-          if (lifted) { chars.forEach(k => { k.style.transform = ''; }); lifted = false; }
-          return;
-        }
-        const t = title.getBoundingClientRect();
-        let any = false;
-        for (let i = 0; i < chars.length; i++) {
-          const g = geo[i]; if (!g) continue;
-          const dx = t.left + g.x - mx, dy = t.top + g.y - my, dd = dx * dx + dy * dy;
-          if (dd < R2) {
-            const f = 1 - dd / R2;
-            chars[i].style.transform = `translate3d(0,${(-15 * f * f).toFixed(2)}px,0) scale(${(1 + .07 * f * f).toFixed(3)})`;
-            any = true;
-          } else if (lifted) chars[i].style.transform = '';
-        }
-        lifted = any;
       };
       new IntersectionObserver(es => {
         live = es[0].isIntersecting;
@@ -3499,6 +3465,28 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
   calm.addEventListener('change', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
+})();
+</script>
+<script id="logos-slow-js">
+// The client strip slows to about a third of its pace under the pointer and picks up again when the pointer
+// leaves (his ask, 2026-12-03). The change eases over about half a second and the strip keeps its place
+// (the animation's own playback rate, so no jump). Mouse and trackpad only; with reduced motion the strip
+// does not move at all, so there is nothing to slow.
+(() => {
+  const strip = document.querySelector('.hero-logos'), track = strip && strip.querySelector('.hero-logos__track');
+  if (!track || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const SLOW = .3;
+  let rate = 1, goal = 1, raf = 0, last = 0;
+  const step = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    rate += (goal - rate) * (1 - Math.pow(.001, dt / 500));
+    if (Math.abs(goal - rate) < .004) rate = goal;
+    track.getAnimations().forEach(a => { a.playbackRate = rate; });
+    raf = rate === goal ? 0 : requestAnimationFrame(step);
+  };
+  const go = g => { goal = g; if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
+  strip.addEventListener('pointerenter', () => go(SLOW));
+  strip.addEventListener('pointerleave', () => go(1));
 })();
 </script>
 </body>
