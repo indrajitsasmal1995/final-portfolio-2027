@@ -1812,22 +1812,31 @@ html.trk .trk-win .proj { flex: none; width: var(--trk-w); display: flex; flex-d
 html.trk .trk-win .proj__img { order: -1; width: 100%; height: auto; aspect-ratio: 1.65; }
 /* the caption on two columns that share the half line:
    number, title and tag pills on the left; year and status, the line and the link on the right.
-   The pills sit straight under the title, and the link straight under the line: the line's
-   extra height goes to the empty third row, and the pills' extra height to the flexible last row. */
-html.trk .trk-win .proj__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "num meta" "title desc" "tags desc" "tags link"; grid-template-rows: auto auto auto 1fr;
+   The pills sit straight under the title, and the link straight under the line: the line and link
+   share one block (.proj__side) that spans both lower rows, and its extra height goes to the flexible last row. */
+html.trk .trk-win .proj__text { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr);
+  grid-template-areas: "num meta" "title side" "tags side"; grid-template-rows: auto auto 1fr;
   gap: 0 clamp(32px, 4vw, 64px); align-items: start; padding-top: 22px; opacity: var(--cap, 1); }
 html.trk .trk-win :is(.proj__body, .proj__foot) { display: contents; }
+/* outside the track the wrapper adds nothing: the rows lay out as before */
+.proj__side { display: contents; }
 html.trk .trk-win .proj__num { grid-area: num; line-height: 12px; }
 html.trk .trk-win .proj__meta { grid-area: meta; margin: 0; line-height: 12px; }
 html.trk .trk-win .proj__title { grid-area: title; margin-top: 14px; }
-html.trk .trk-win .proj__desc { grid-area: desc; margin-top: 14px; max-width: 46ch; }
-html.trk .trk-win .proj__link { grid-area: link; justify-self: start; margin-top: 18px; }
+/* the line and the link stack in one block on the right, so the link is always 18px under the line,
+   whatever the title's height; the title and pills stack on the left the same way */
+html.trk .trk-win .proj__side { grid-area: side; display: flex; flex-direction: column; align-items: flex-start; margin-top: 14px; }
+html.trk .trk-win .proj__desc { margin-top: 0; max-width: 46ch; }
+html.trk .trk-win .proj__link { margin-top: 18px; }
 html.trk .trk-win .proj__tags { grid-area: tags; align-self: start; margin-top: 20px; flex-wrap: nowrap; }
 html.trk .trk-win .proj__tags li { white-space: nowrap; }
-/* a row too long for the half column (narrower windows): the pills take a full-width line under the caption */
-html.trk.trk-tags-full .trk-win .proj__text { grid-template-areas: "num meta" "title desc" "title link" "tags tags";
-  grid-template-rows: auto auto 1fr auto; }
+/* the pills always sit straight under the title, on one line where they can. A row wider than half the card
+   widens the left column (min-content) while the line keeps 260px; on shorter windows #trk-js scales that
+   card's row down to fit the half column (.trk-tags-fit, to 80%), and only below that lets it wrap (.trk-tags-wrap) */
+html.trk .trk-win .proj:is(.trk-tags-fit, .trk-tags-wrap) .proj__text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html.trk .trk-win .proj.trk-tags-fit .proj__tags { gap: calc(8px * var(--tag-s, 1)); }
+html.trk .trk-win .proj.trk-tags-fit .proj__tags li { font-size: calc(12px * var(--tag-s, 1)); padding: calc(8px * var(--tag-s, 1)) calc(10px * var(--tag-s, 1)); }
+html.trk .trk-win .proj.trk-tags-wrap .proj__tags { flex-wrap: wrap; }
 
 /* the glass at each edge: the picture bends (Chromium only, set by #trk-js) and blurs as it leaves */
 /* The panes never reach past the window: Chrome has nothing behind them out there, so the blur and
@@ -1999,8 +2008,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
                   <span class="proj__num">/ 01</span>
                   <div class="proj__body">
                     <h3 class="proj__title">ZBrain Admin Console: designed with governance at its core</h3>
-                    <p class="proj__desc">The console where admins monitor and govern agents, connectors and API keys in one place; live across 12+ enterprise organisations.</p>
-                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    <div class="proj__side">
+                      <p class="proj__desc">The console where admins monitor and govern agents, connectors and API keys in one place; live across 12+ enterprise organisations.</p>
+                      <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    </div>
                   </div>
                   <div class="proj__foot">
                     <ul class="proj__tags"><li>Agentic AI</li><li>Admin console</li><li>Governance</li></ul>
@@ -2014,8 +2025,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
                   <span class="proj__num">/ 02</span>
                   <div class="proj__body">
                     <h3 class="proj__title">CE CoPilot: an AI assistant and its admin console</h3>
-                    <p class="proj__desc">An AI assistant that helps field engineers at a global semiconductor equipment maker troubleshoot from approved manuals; 68% less time to a fix and 14% fewer escalations in the pilot.</p>
-                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    <div class="proj__side">
+                      <p class="proj__desc">An AI assistant that helps field engineers at a global semiconductor equipment maker troubleshoot from approved manuals; 68% less time to a fix and 14% fewer escalations in the pilot.</p>
+                      <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    </div>
                   </div>
                   <div class="proj__foot">
                     <ul class="proj__tags"><li>AI assistant</li><li>Mobile + web</li><li>Admin console</li></ul>
@@ -2029,11 +2042,13 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
                   <span class="proj__num">/ 03</span>
                   <div class="proj__body">
                     <h3 class="proj__title">AR Cash App: a workbench for the payments the bots can’t clear</h3>
-                    <p class="proj__desc">The workspace where a global healthcare company’s AR team clears the payments its AI and bots can’t; ambiguous exceptions halved, live in 36 countries.</p>
-                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    <div class="proj__side">
+                      <p class="proj__desc">The workspace where a global healthcare company’s AR team clears the payments its AI and bots can’t; ambiguous exceptions halved, live in 36 countries.</p>
+                      <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    </div>
                   </div>
                   <div class="proj__foot">
-                    <ul class="proj__tags"><li>Finance ops</li><li>Enterprise web app</li><li>Human in the loop</li></ul>
+                    <ul class="proj__tags"><li>Finance ops</li><li>Enterprise web</li><li>Human in the loop</li></ul>
                     <span class="proj__meta">/ 2025 – 2026 / Live</span>
                   </div>
                 </div>
@@ -2044,8 +2059,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
                   <span class="proj__num">/ 04</span>
                   <div class="proj__body">
                     <h3 class="proj__title">ZBrain Design System: one source for designers and AI chats</h3>
-                    <p class="proj__desc">A design system turned into an AI-ready Markdown guide, so any AI chat prototypes on-brand screens; in use across the admin and user portals.</p>
-                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    <div class="proj__side">
+                      <p class="proj__desc">A design system turned into an AI-ready Markdown guide, so any AI chat prototypes on-brand screens; in use across the admin and user portals.</p>
+                      <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    </div>
                   </div>
                   <div class="proj__foot">
                     <ul class="proj__tags"><li>Design system</li><li>Figma</li><li>AI prototyping</li></ul>
@@ -2059,8 +2076,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
                   <span class="proj__num">/ 05</span>
                   <div class="proj__body">
                     <h3 class="proj__title">DHS Tutor: an AI exam tutor that can only quote the book</h3>
-                    <p class="proj__desc">An NBDHE study app whose AI tutor answers only from the DHS Review Book and cites the page; a prototype made for a client pitch.</p>
-                    <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    <div class="proj__side">
+                      <p class="proj__desc">An NBDHE study app whose AI tutor answers only from the DHS Review Book and cites the page; a prototype made for a client pitch.</p>
+                      <span class="proj__link">View case study <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5"/></svg></span>
+                    </div>
                   </div>
                   <div class="proj__foot">
                     <ul class="proj__tags"><li>Edtech</li><li>Grounded AI</li><li>Prototype</li></ul>
@@ -3288,7 +3307,7 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     root.classList.toggle('trk', want);
     on = want;
     if (!on) {
-      root.classList.remove('trk-tags-full');
+      cards.forEach(c => { c.classList.remove('trk-tags-fit', 'trk-tags-wrap'); c.style.removeProperty('--tag-s'); });
       track.style.transform = '';
       cards.forEach(c => c.style.removeProperty('--cap'));
       return;
@@ -3301,10 +3320,31 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
 
     // the card is at most 1000 wide (a little under the page column), narrower when the window is short
     const maxW = Math.min(1000, vw - 2 * (120 + 32));
+    // the pills sit straight under the title, on one line where they can: a row wider than half the card widens
+    // the left column while the line keeps 260px; past that the row scales down to the half column (to 80%), and
+    // past that it wraps. A card only ever steps down within one measure, so the width settles instead of
+    // shrinking in a loop (a narrower line makes a taller caption, which makes a narrower card).
+    cards.forEach(c => { c.classList.remove('trk-tags-fit', 'trk-tags-wrap'); c.style.removeProperty('--tag-s'); });
+    const rows = cards.map(c => {
+      const t = c.querySelector('.proj__tags'); if (!t) return 0;
+      const lis = [...t.children], cg = parseFloat(getComputedStyle(t).columnGap) || 0;
+      return lis.reduce((a, li) => a + li.getBoundingClientRect().width, 0) + cg * Math.max(0, lis.length - 1);
+    });
+    const place = w => cards.forEach((c, i) => {
+      if (c.classList.contains('trk-tags-wrap')) return;
+      const cg = parseFloat(getComputedStyle(c.querySelector('.proj__text')).columnGap) || 0;
+      const half = (w - cg) / 2, row = rows[i];
+      if (row <= half && !c.classList.contains('trk-tags-fit')) return;
+      if (!c.classList.contains('trk-tags-fit') && row <= w - cg - 260) return;
+      const s = half / row;
+      if (s >= 0.8) { c.classList.add('trk-tags-fit'); c.style.setProperty('--tag-s', Math.min(1, s).toFixed(3)); }
+      else { c.classList.remove('trk-tags-fit'); c.style.removeProperty('--tag-s'); c.classList.add('trk-tags-wrap'); }
+    });
     const fit = () => {
       let w = maxW;
-      for (let k = 0; k < 4; k++) {
+      for (let k = 0; k < 6; k++) {
         px('--trk-w', w);
+        place(w);
         const cap = Math.max(...cards.map(c => c.querySelector('.proj__text').offsetHeight));
         const room = vh - padT - padB - head.offsetHeight - gap - cap;
         const next = Math.round(clamp(520, room * 1.65, maxW));
@@ -3312,16 +3352,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
         w = next;
       }
       px('--trk-w', w);
+      place(w);
       return w;
     };
-    // the pills stay on one line under the title; when a card's row is too long for the half
-    // column, they move to a full-width line under the caption instead of wrapping
-    root.classList.remove('trk-tags-full');
     let w = fit();
-    if (cards.some(c => { const t = c.querySelector('.proj__tags'); return t && t.scrollWidth > t.clientWidth + 1; })) {
-      root.classList.add('trk-tags-full');
-      w = fit();
-    }
 
     // the next card always peeks in from the edge by the same amount
     const sideRoom = (vw - w) / 2;
