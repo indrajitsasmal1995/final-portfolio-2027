@@ -1821,7 +1821,6 @@ html.trk .trk-run { height: var(--trk-run); }
 html.trk .trk-pin { position: sticky; top: 0; height: var(--trk-vh); box-sizing: border-box; overflow: clip;
   display: flex; flex-direction: column; justify-content: center; padding-block: var(--trk-pad-t) var(--trk-pad-b); }
 /* the heading sits over the middle card, centred */
-html.trk .trk-pin > .wrap { width: var(--trk-w); max-width: none; margin-inline: auto; padding-inline: 0; }
 #work .work-head { justify-items: center; text-align: center; }
 html.trk .trk-win { position: relative; max-width: none; margin: var(--trk-gap) 0 0; padding: 0; }
 html.trk .trk-win .projs { display: flex; gap: var(--trk-gutter); width: max-content; margin: 0 0 0 calc(50% - var(--trk-w) / 2); will-change: transform; }
@@ -1861,11 +1860,16 @@ html.trk .trk-win .proj__tags li { white-space: nowrap; }
 html.trk .trk-win .proj.trk-tags-fit .proj__tags { gap: calc(8px * var(--tag-s, 1)); }
 html.trk .trk-win .proj.trk-tags-fit .proj__tags li { font-size: calc(12px * var(--tag-s, 1)); padding: calc(8px * var(--tag-s, 1)) calc(10px * var(--tag-s, 1)); }
 html.trk .trk-win .proj.trk-tags-wrap .proj__tags { flex-wrap: wrap; }
-/* "Selected Work" is off the screen in the sideways track (his ask, 2026-12-03; it filled with progress before):
-   the cards lead the section there. The heading stays for screen readers and as the section's label. Tablets and
-   phones (the plain rows) show it again, plain and centred (his ask, same day). */
-html.trk #work .work-head { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
-  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+/* "Selected Work" over the first card, then under it (his ask, 2026-12-03; it was off the screen, and before that a
+   large faint word behind the cards). The heading sits 80px above the first picture (64px on narrower desktops; 48px,
+   the other sections' gap, was too tight, his ask). It holds still a fifth of the way down where the picture pins (#trk-js sets --trk-ht),
+   and the picture slides up over it; once the picture covers it, it hides, so the gaps between the sliding cards never
+   show it, and it comes back as the picture slides down off it on the way back up. Desktop only; tablets and phones
+   show it plain and centred above the rows (his ask, same day). */
+html.trk #work .trk-head { position: sticky; top: var(--trk-ht, 40vh); z-index: 0;
+  margin-bottom: calc(clamp(64px, 5.6vw, 80px) - var(--trk-io, 0px)); }   /* 80px to the picture (48 was too tight, his ask) */
+html.trk #work .trk-head.is-covered { visibility: hidden; }
+html.trk .trk-pin { z-index: 1; }
 
 /* the glass at each edge: the picture bends (Chromium only, set by #trk-js) and blurs as it leaves */
 /* The panes never reach past the window: Chrome has nothing behind them out there, so the blur and
@@ -1929,8 +1933,12 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
    under its name with their dates, and a hairline between companies. The tile sits level with
    the company name; the outline keeps the white LeewayHertz tile from melting into the light theme. */
 .xp { margin: 10px 0 0; padding: 0; list-style: none; }
-.xp > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; padding-block: 24px; }
-.xp > li + li { border-top: 1px solid var(--line); }
+.xp > li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; padding-block: 24px; }
+/* no hairline between companies; a short vertical line joins each tile to the next one instead, down the middle of
+   the tile column, stopping 8px short of both tiles (his ask, 2026-12-03). Tiles sit 26px into each row (24px
+   padding + 2px), so the line runs from 74px (tile foot + 8) to 18px past the row's foot (next tile's top - 8). */
+.xp > li:not(:last-child)::after { content: ""; position: absolute; left: 19.5px; top: 74px; bottom: -18px; width: 1px;
+  background: var(--line); }
 .xp > li:last-child { padding-bottom: 0; }
 .xp__logo { display: block; width: 40px; height: 40px; margin-top: 2px; border-radius: 10px;
   outline: 1px solid var(--line); outline-offset: -1px; }
@@ -2042,13 +2050,13 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
 
 
     <section class="sec" id="work" aria-labelledby="work-title">
+      <div class="wrap trk-head">
+        <div class="work-head">
+          <h2 class="display h-xl" id="work-title" data-lift>Selected Work</h2>
+        </div>
+      </div>
       <div class="trk-run">
         <div class="trk-pin">
-          <div class="wrap">
-          <div class="work-head">
-            <h2 class="display h-xl" id="work-title" data-lift>Selected Work</h2>
-          </div>
-            </div>
           <div class="trk-win">
             <div class="projs" id="featured">
               <a class="proj" data-lift data-cursor-plain id="work-zbrain" href="/zbrain">
@@ -2185,10 +2193,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
         </figure>
         <div class="about-body">
           <div class="about-text">
-                <p data-lift>I’m a Product Designer with 5+ years of experience. I mostly work on enterprise SaaS for complex workflows, and AI products that are governed, reliable and explainable enough for teams to trust.</p>
-            <p data-lift>My projects span AI copilots, agent governance, admin consoles, data-dense interfaces and design systems. I partner with product managers, analysts and engineers from early discovery to developer handoff.</p>
-            <p data-lift>AI is part of how I design every day. I use it to explore ideas, check feasibility, and build working prototypes and front ends faster.</p>
-            <p data-lift>I’m a computer science graduate who found my place in design. I enjoy learning new tools and working with people who see problems differently.</p>
+                <p data-lift>I’m a Product Designer with 5+ years of experience in enterprise SaaS, where workflows are complex and mistakes are expensive. Most of my recent work is in AI products. The design challenge is rarely what the model can do. It’s how people see, check and control it, so teams can trust the product with real work.</p>
+            <p data-lift>I take a product through its whole journey. I start by framing the problem with product managers and analysts, then shape and test the flows, and stay with engineers through build and design QA until it ships to production. Along the way I’ve designed AI copilots, agent governance, admin consoles, data-dense interfaces and design systems.</p>
+            <p data-lift>AI is part of how I design every day. I use it to explore more directions, check feasibility early, and build working prototypes and front ends, so the team reacts to something real instead of a static mock.</p>
+            <p data-lift>I studied computer science and found my place in design. That background helps me speak the same language as engineers. I still love learning new tools and working with people who see problems differently.</p>
           </div>
           <div class="about-impact" data-lift>
         <h3 class="about-exp__label">In numbers</h3>
@@ -3216,7 +3224,7 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
   const run = sec && sec.querySelector('.trk-run');
   if (!run) return;
   const pin = run.querySelector('.trk-pin');
-  const head = pin.querySelector('.work-head');
+  const head = sec.querySelector('.trk-head');   // the heading, before the run: the first picture slides over it
   const track = pin.querySelector('.projs');
   const cards = [...track.children];
   const lenses = [...pin.querySelectorAll('.trk-lens')];
@@ -3322,6 +3330,7 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     root.classList.toggle('trk', want);
     on = want;
     if (!on) {
+      if (head) head.classList.remove('is-covered');
       cards.forEach(c => { c.classList.remove('trk-tags-fit', 'trk-tags-wrap'); c.style.removeProperty('--tag-s'); });
       track.style.transform = '';
       cards.forEach(c => c.style.removeProperty('--cap'));
@@ -3332,7 +3341,7 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     // the middle (extra room under them, his ask). The heading is off the screen now, so it takes no room
     // and no gap; if it shows again, it gets both back.
     const bar = document.getElementById('header');
-    const headH = head && head.offsetHeight > 2 ? head.offsetHeight : 0;
+    const headH = 0;   // the heading sits before the stage now (the first picture covers it), so it takes no room here
     const padT = Math.max((bar ? bar.offsetHeight : 0) + 12, clamp(40, vh * 0.07, 88));
     const padB = clamp(32, vh * 0.045, 56) + clamp(24, vh * 0.055, 64), gap = headH ? clamp(40, vh * 0.06, 80) : 0;
     px('--trk-vh', vh); px('--trk-pad-t', padT); px('--trk-pad-b', padB); px('--trk-gap', gap);
@@ -3385,6 +3394,12 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     step = w + gutter;
     runLen = (n - 1) * step;
     px('--trk-gutter', gutter); px('--trk-run', vh + runLen); px('--trk-peek', peek); px('--trk-ih', ih); px('--trk-lh', lh);
+    // where the picture sits in the pinned stage, and where the heading holds still: a fifth of the way down that
+    // picture, so it rides up higher and the picture covers it later, just before it settles (his ask, 2026-12-03;
+    // it held on the picture's middle before)
+    const io = track.parentElement.getBoundingClientRect().top - pin.getBoundingClientRect().top;
+    px('--trk-io', io);
+    if (head) px('--trk-ht', Math.round(io + ih * 0.2));
 
     if (bendOK) {
       const lw = peek, key = lw + 'x' + lh;
@@ -3400,6 +3415,8 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     track.style.transform = 'translate3d(' + (-p * runLen).toFixed(2) + 'px,0,0)';
     const at = p * (n - 1);
     cards.forEach((c, i) => c.style.setProperty('--cap', (1 - ease((Math.abs(at - i) - 0.05) / 0.8)).toFixed(3)));
+    // the heading hides once the first picture has slid over all of it, and shows again as it slides back off
+    if (head) head.classList.toggle('is-covered', track.parentElement.getBoundingClientRect().top <= head.getBoundingClientRect().top);
     trim();
   }
 
