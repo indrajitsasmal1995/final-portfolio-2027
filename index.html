@@ -1088,20 +1088,18 @@
     /* the 3D head in the first line: a turntable of the avatar, 7 turns by 3 looks, picking the frame
        that faces the pointer. It stands in the line like a letter, a little taller than the caps. */
     .hm-head { position: relative; width: 1.16em; height: .74em; margin: 0 .06em; top: .02em; }
-    .hm-head i { position: absolute; left: 50%; bottom: -.16em; width: 1.5em; height: 1.5em; margin-left: -.75em;   /* the t-shirt bust needs a larger box for the head to read at the old size */
-      background: url("assets/hero/head-sprite.webp?v=3") 50% 50% / 700% 300% no-repeat;
+    /* sized to its circle (below): the front bust's cap rises about a sixth of the circle above its top, and
+       the shirt fills its bottom (the frame's circle is 170px of 256, its foot 21px up, so the box is 1.5059 circles) */
+    .hm-head i { position: absolute; left: 50%; bottom: -.2245em; width: 1.5059em; height: 1.5059em; margin-left: -.7529em;
+      background: url("assets/hero/head-sprite.webp?v=6") 50% 50% / 700% 300% no-repeat;
       filter: drop-shadow(0 .05em .08em rgba(0, 0, 0, .35)); transition: transform .5s var(--ease); }
-    /* on hover the turning head hands over to one of six expressions, picked at random each time;
-       both share one box so the swap is a clean cut. The head grows in its own wrapper, so the pill stays put */
-    .hm-emo { position: absolute; left: 50%; bottom: -.16em; width: 1.3em; height: 1.3em; margin-left: -.65em; opacity: 0;
-      background: url("assets/hero/emotion-sprite.webp?v=1") 0 50% / 600% 100% no-repeat;
-      filter: drop-shadow(0 .05em .08em rgba(0, 0, 0, .35)); transition: opacity .15s; }
-    .hm-head.is-emo .hm-emo { opacity: 1; }
-    .hm-head.is-emo i { opacity: 0; }
-    :root[data-theme="light"] .hm-emo { filter: drop-shadow(0 .03em .06em rgba(0, 0, 0, .14)); }
-    .hm-bob { position: absolute; inset: 0; z-index: 1; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); transform-origin: 50% 80%; }
+    /* on hover the head stays the turning head (the five greeting faces were dropped, his ask 2026-12-04); it grows
+       in its own wrapper, so the circle stays put */
+    /* on hover the head grows from just under its cap's top, so it swells down and out in the circle and the cap
+       rises only a hair (his ask, 2026-12-04; it grew from the chin before and the whole head jumped up) */
+    .hm-bob { position: absolute; inset: 0; z-index: 1; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); transform-origin: 50% -.2em; }
     .hm-head.is-hover .hm-bob { transform: scale(1.12); }
-    @media (max-width: 760px) { .hm-head { width: 1.2em; } .hm-folder { width: 1.4em; margin-right: .16em; } .hm-folder > * { height: .92em; } .hm-folder .fd-papers { transform: translateY(.46em); } }
+    @media (max-width: 760px) { .hm-folder { width: 1.4em; margin-right: .16em; } .hm-folder > * { height: .92em; } .hm-folder .fd-papers { transform: translateY(.46em); } }
     /* the intro: a side note beside the last line */
     .hero-intro { position: absolute; right: 0; top: calc(2.3 * var(--ht)); width: 390px; max-width: none; margin: 0; text-align: left;
       font-size: clamp(15px, 1.12vw, 17px) !important; line-height: 1.7; color: rgba(var(--ink-rgb), .8); }
@@ -1132,11 +1130,13 @@
     .pill.is-hot .pill__arrow i:last-child { transform: none; transition-delay: .06s; }
     /* the whole headline in one colour, the page's strongest ink, in both themes */
     .hero-title .l1 > span, .hero-title .l2 > span, .hero-title .l3 > span, .hero-title .l3 em, .hero-title .hw { color: var(--pick); }
-    /* a solid pill behind the 3D head, at ear height and a little wider than the face, so the head
-       sits in it like a badge and pops out above and below */
-    .hm-head { margin: 0 .14em; }
-    .hm-head::before { content: ""; position: absolute; left: 50%; bottom: .024em; width: 1.46em; height: .75em; margin-left: -.73em;   /* as tall as the words: the top of P and d to the baseline (his ask, 2026-12-03; .56em before, x-height high) */
-      border-radius: 999px; background: #2b2b28; }
+    /* a solid circle behind the 3D head, with the face in it and the cap rising over its top edge, like an avatar
+       badge (his reference, 2026-12-04; a pill 1.46em wide before). 1em across, a third taller than the words and
+       centred on them (the middle of the caps, .399em up), so it reaches a little below the baseline; .75em, the
+       words' own height, read too small. The element is as wide as the circle, so the gaps to the words are plain spaces */
+    .hm-head { width: 1em; margin: 0; }
+    .hm-head::before { content: ""; position: absolute; left: 50%; bottom: -.101em; width: 1em; height: 1em; margin-left: -.5em;
+      border-radius: 50%; background: #2b2b28; }
     .hm-head i { z-index: 1; }
     /* a few faint dots drifting in the hero's background; they shift with the pointer (drawn in JS) */
     .hero-dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
@@ -1821,7 +1821,7 @@ html.trk .trk-run { height: var(--trk-run); }
 html.trk .trk-pin { position: sticky; top: 0; height: var(--trk-vh); box-sizing: border-box; overflow: clip;
   display: flex; flex-direction: column; justify-content: center; padding-block: var(--trk-pad-t) var(--trk-pad-b); }
 /* the heading sits over the middle card, centred */
-#work .work-head { justify-items: center; text-align: center; }
+html.trk #work .work-head { justify-items: center; text-align: center; }   /* centred on the desktop track only; tablets and phones keep it left like the other sections (his ask, 2026-12-03) */
 html.trk .trk-win { position: relative; max-width: none; margin: var(--trk-gap) 0 0; padding: 0; }
 html.trk .trk-win .projs { display: flex; gap: var(--trk-gutter); width: max-content; margin: 0 0 0 calc(50% - var(--trk-w) / 2); will-change: transform; }
 
@@ -1959,6 +1959,15 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
    layer (.hm-clip, the head's own box) outside the wrapper that grows and leans after the pointer,
    so the head moves freely inside it and the cut always lands on the pill's edge. */
 .hm-clip { position: absolute; inset: 0; z-index: 1; clip-path: inset(-2em calc(50% - .73em) .04em round 0 0 .28em .28em); }
+/* the circle (2026-12-04): open above the circle's middle, so the cap rises over its top edge, and cut to its
+   round lower half below (a hair inside it, so no shirt edge shows past the circle). Centre .341em down the
+   .74em box, radius .494em (the 1em circle less a hair), 10° steps */
+.hm-clip { clip-path: polygon(-1em -2em, calc(100% + 1em) -2em, calc(100% + 1em) .341em, calc(50% + .494em) .341em,
+  calc(50% + .486em) .427em, calc(50% + .464em) .510em, calc(50% + .428em) .588em, calc(50% + .378em) .659em,
+  calc(50% + .318em) .719em, calc(50% + .247em) .769em, calc(50% + .169em) .805em, calc(50% + .086em) .827em, 50% .835em,
+  calc(50% - .086em) .827em, calc(50% - .169em) .805em, calc(50% - .247em) .769em, calc(50% - .318em) .719em,
+  calc(50% - .378em) .659em, calc(50% - .428em) .588em, calc(50% - .464em) .510em, calc(50% - .486em) .427em,
+  calc(50% - .494em) .341em, -1em .341em); }
 
 /* Draft: the content sits closer under the heading in AI Stuff, About and Kind words alike:
    48px on wide screens, from 96px (Selected Work keeps its own pinned spacing) */
@@ -1985,6 +1994,24 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     height: clamp(calc(var(--sh, 26) * .72px), calc(var(--sh, 26) * 100cqw / 1250), calc(var(--sh, 26) * .92px)); }
 }
 .hero-cta .pill { height: 48px; padding: 0 24px; font-size: 14.5px; }
+/* the hero's two buttons in neutral colours (his ask, 2026-12-04; green fill and grey fill before): "View my work"
+   a solid white fill with black words on the dark page, "Resume" a white outline; on the light page the same in black.
+   The outline is an inset ring, so both keep the same size. Hover blooms a step of grey from the pointer, as before;
+   the words never change colour, and the green glow and grain are gone */
+.hero-cta .pill.primary { background: #fff; color: #111; box-shadow: none; }
+.hero-cta .pill.primary::before { background: #e4e4e4; }
+.hero-cta .pill.primary::after { content: none; }
+.hero-cta .pill.primary:hover, .hero-cta .pill.primary:focus-visible, .hero-cta .pill.primary.is-hot { color: #111; box-shadow: 0 14px 36px -16px rgba(255, 255, 255, .35); }
+.hero-cta .pill.tint { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+.hero-cta .pill.tint::before { background: rgba(255, 255, 255, .1); }
+.hero-cta .pill.tint:hover, .hero-cta .pill.tint:focus-visible { color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+:root[data-theme="light"] .hero-cta .pill.primary { background: #111; color: #fff; }
+:root[data-theme="light"] .hero-cta .pill.primary::before { background: #333; }
+:root[data-theme="light"] .hero-cta .pill.primary:hover, :root[data-theme="light"] .hero-cta .pill.primary:focus-visible,
+:root[data-theme="light"] .hero-cta .pill.primary.is-hot { color: #fff; box-shadow: 0 14px 36px -16px rgba(0, 0, 0, .45); }
+:root[data-theme="light"] .hero-cta .pill.tint { color: #111; box-shadow: inset 0 0 0 1.5px #111; }
+:root[data-theme="light"] .hero-cta .pill.tint::before { background: rgba(0, 0, 0, .06); }
+:root[data-theme="light"] .hero-cta .pill.tint:hover, :root[data-theme="light"] .hero-cta .pill.tint:focus-visible { color: #111; box-shadow: inset 0 0 0 1.5px #111; }
 </style>
 </head>
 <body>
@@ -2028,7 +2055,7 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
         <div class="hero-grid">
         <h1 class="hero-title" id="hero-title" aria-label="Product designer with builder instinct">
           <span class="lines" aria-hidden="true">
-          <span class="mask l1"><span><span class="hw">Product</span> <span class="hm hm-head" data-cursor-hide><span class="hm-clip"><span class="hm-bob"><i></i><b class="hm-emo"></b></span></span><span class="hm-hello" data-e="&#x1F44B;" data-t="Hello!"></span></span> designer</span></span>
+          <span class="mask l1"><span><span class="hw">Product</span> <span class="hm hm-head" data-cursor-hide><span class="hm-clip"><span class="hm-bob"><i></i></span></span><span class="hm-hello" data-e="&#x1F44B;" data-t="Hello!"></span></span> designer</span></span>
           <span class="mask l2"><span>with <span class="hw">builder</span></span></span>
           <span class="mask l3"><span><span class="hm hm-folder" role="button"><svg class="fd-back" viewBox="0 0 320 210" preserveAspectRatio="none" aria-hidden="true"><path d="M10 10Q10 0 20 0H100Q106 0 110 4L126 20H290Q300 20 300 30V200H10Z"/></svg><span class="fd-papers"><img srcset="assets/dhs/banner-laptop-800w.webp 800w, assets/dhs/banner-laptop-1400w.webp 1400w, assets/dhs/banner-laptop.webp?v=2 1572w" sizes="(max-width: 900px) 100vw, 146px" src="assets/dhs/banner-laptop.webp?v=2" alt=""><img srcset="assets/hero/banner-cashapp-800w.webp 800w, assets/hero/banner-cashapp-1400w.webp 1400w, assets/hero/banner-cashapp.webp?v=3 1672w" sizes="(max-width: 900px) 100vw, 144px" src="assets/hero/banner-cashapp.webp?v=3" alt=""><img srcset="assets/cecopilot/banner-devices-800w.webp 800w, assets/cecopilot/banner-devices-1400w.webp 1400w, assets/cecopilot/banner-devices.webp?v=1 1760w" sizes="(max-width: 900px) 100vw, 147px" src="assets/cecopilot/banner-devices.webp?v=1" alt=""><img src="assets/hero/banner-zbrain.webp?v=2" alt=""></span><svg class="fd-front" viewBox="0 0 320 210" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3fb"/><stop offset=".5" stop-color="#5bb8f7"/><stop offset="1" stop-color="#3a9cf0"/></linearGradient></defs><path d="M0 82Q0 72 10 72H148Q153 72 157 68L171 54Q175 50 181 50H310Q320 50 319 60L309 198Q308 210 297 210H23Q12 210 11 198Z" fill="url(#fdg)"/><path d="M10 73.5H148Q153 73.5 157 69.5L171 55.5Q175 51.5 181 51.5H310" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/></svg></span><em>instinct</em></span></span>
           </span>
@@ -2408,18 +2435,17 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     // The 3D head in the headline turns to face the pointer: seven turns across, three looks up and
     // down, one frame of the sprite at a time, with a small lean in between so the steps read as motion.
     // Left alone (and on touch screens) it faces front and drifts slowly in place. Hovering the head, or the
-    // folder below it, shows an expression and a speech bubble; the folder also holds the face straight.
+    // folder below it, shows a speech bubble; the folder also holds the face straight.
     (() => {
       const face = document.querySelector('.hm-head i'); if (!face) return;
       const host = face.closest('.hm-head');
-      const emo = host.querySelector('.hm-emo'), bob = host.querySelector('.hm-bob'), bubble = host.querySelector('.hm-hello');
-      let col = 3, row = 1, raf = 0, tx = 0, ty = 0, x = 0, y = 0, ease = .14, fw = 0, floatOn = false, pinned = false, last = -1;
+      const bob = host.querySelector('.hm-bob'), bubble = host.querySelector('.hm-hello');
+      let col = 3, row = 1, raf = 0, tx = 0, ty = 0, x = 0, y = 0, ease = .14, fw = 0, floatOn = false, pinned = false;
       const show = t => {
         const c = Math.max(0, Math.min(6, Math.round((x + 1) * 3))), r = y < -.32 ? 0 : y > .36 ? 2 : 1;
         if (c !== col || r !== row) { col = c; row = r; face.style.backgroundPosition = `${col / 6 * 100}% ${row / 2 * 100}%`; }
         const s = t / 1000, fx = fw * .05 * Math.sin(s * .5), fy = fw * .045 * Math.sin(s * .75 + 1);
         face.style.transform = `translate(${(x * .03 + fx).toFixed(4)}em, ${(y * .02 + fy).toFixed(4)}em) rotate(${(x * 2).toFixed(2)}deg)`;
-        emo.style.transform = `translate(${fx.toFixed(4)}em, ${fy.toFixed(4)}em)`;   // an expression drifts with the head
       };
       const tick = t => {
         x += (tx - x) * ease; y += (ty - y) * ease;
@@ -2431,15 +2457,6 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
       const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
       const aim = (ax, ay, slow) => { ease = slow ? .035 : .14; tx = ax; ty = ay; run(); };
 
-      // expressions: a new one each time, never the same twice running
-      // pass an index to show one particular face (3 is the light laugh); otherwise a random one
-      const showEmo = pick => {
-        let n = pick;
-        if (n === undefined) { do { n = Math.floor(Math.random() * 6); } while (n === last); last = n; }
-        emo.style.backgroundPosition = `${n / 5 * 100}% 50%`;
-        // the expression faces predate the t-shirt head, so the turning head stays on screen instead
-      };
-      const hideEmo = () => host.classList.remove('is-emo');
       // the bubble's words are set only when it opens, so it keeps them while it fades out
       const say = (emoji, text) => { bubble.dataset.e = emoji; bubble.dataset.t = text; };
 
@@ -2450,14 +2467,14 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
       // the landing intro (below) turns the head and has it say hello; any real hover takes over from it
       host.addEventListener('look', e => { if (pinned) return; float(false); aim(e.detail.x, e.detail.y, e.detail.slow); if (e.detail.rest) float(true); });
       host.addEventListener('greet', e => {
-        if (e.detail) { say('\u{1F44B}', 'Hello!'); showEmo(); host.classList.add('is-hover'); }
-        else if (!host.matches(':hover')) { host.classList.remove('is-hover'); hideEmo(); }
+        if (e.detail) { say('\u{1F44B}', 'Hello!'); host.classList.add('is-hover'); }
+        else if (!host.matches(':hover')) host.classList.remove('is-hover');
       });
-      // the folder below: while it is hovered the face looks straight out with a light laugh, and says so
+      // the folder below: while it is hovered the face looks straight out, and says so
       host.addEventListener('folder', e => {
         pinned = e.detail;
-        if (pinned) { float(false); aim(0, 0); say('\u{1F440}', 'View my work'); showEmo(3); host.classList.add('is-work'); }
-        else { host.classList.remove('is-work'); hideEmo(); }
+        if (pinned) { float(false); aim(0, 0); say('\u{1F440}', 'View my work'); host.classList.add('is-work'); }
+        else host.classList.remove('is-work');
       });
 
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -2474,15 +2491,16 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
         }, { passive: true });
         document.addEventListener('pointerleave', () => { clearTimeout(idle); float(true); });
         float(true);   // until the pointer first moves
-        // over the head itself: an expression, a hello, and the head grows a little and leans after the pointer
-        host.addEventListener('pointerenter', () => { say('\u{1F44B}', 'Hello!'); showEmo(); host.classList.add('is-hover'); });
+        // over the head itself: a hello, and the head grows a little and leans after the pointer
+        host.addEventListener('pointerenter', () => { say('\u{1F44B}', 'Hello!'); host.classList.add('is-hover'); });
         host.addEventListener('pointermove', e => {
           if (reduced) return;
           const r = host.getBoundingClientRect();
           const mx = (e.clientX - (r.left + r.width / 2)) / r.width, my = (e.clientY - (r.top + r.height / 2)) / r.height;
-          bob.style.transform = `translate(${(mx * .16).toFixed(3)}em, ${(my * .12).toFixed(3)}em) scale(1.12)`;
+          // it leans after the pointer, but only a hair upward
+          bob.style.transform = `translate(${(mx * .16).toFixed(3)}em, ${Math.max(-.02, my * .12).toFixed(3)}em) scale(1.12)`;
         });
-        host.addEventListener('pointerleave', () => { host.classList.remove('is-hover'); hideEmo(); bob.style.transform = ''; });
+        host.addEventListener('pointerleave', () => { host.classList.remove('is-hover'); bob.style.transform = ''; });
       } else {
         float(true);
       }
@@ -2791,6 +2809,9 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
         const target = document.querySelector(a.getAttribute('href'));
         if (!target) return;
         e.preventDefault();
+        // Work (the nav, the menu, "View my work" and the folder) lands on the pinned first card where the track runs
+        const wy = a.getAttribute('href') === '#work' && window.__trk ? window.__trk.workY() : null;
+        if (wy != null) { lenis.scrollTo(wy); return; }
         lenis.scrollTo(target, { offset: a.getAttribute('href') === '#top' ? 0 : -20 });
       }));
     });
@@ -3446,7 +3467,10 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
       if (!on || i < 0) return false;
       scrollTo({ top: cardTop(i), behavior: 'instant' });
       return true;
-    }
+    },
+    // where a "Work" link lands: the first card pinned in the middle, the heading already covered, the next card
+    // peeking in (his ask, 2026-12-04); null when the track is off, so the link falls back to the section's top
+    workY() { return on ? cardTop(0) : null; }
   };
 
   const bringIn = i => {
