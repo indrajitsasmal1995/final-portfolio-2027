@@ -1940,9 +1940,8 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
 /* phones: every date under its role, so the rows read the same whatever the title length */
 @media (max-width: 600px) { .xp__roles li { flex-direction: column; align-items: flex-start; } }
 
-/* Draft: smaller section headings (Selected Work, AI Stuff, About, Kind words, Let's talk):
-   48px on wide screens down to 32px on phones, from 68px and 40px. */
-.h-xl, .h-xl.rule-head { font-size: clamp(32px, 3.4vw, 48px); }
+/* The section headings (Selected Work, AI Stuff, A bit about me, Kind words, Let's talk) are back at the type
+   scale's 68px down to 40px on phones (his ask, 2026-12-03); the 48px / 32px cut that went live with c43a75a is gone. */
 
 /* Draft: the 3D head is clipped to its pill below and at the sides, so the shoulders end on the
    pill's rounded bottom, while the head and cap still rise out of it above. The clip sits on a still
