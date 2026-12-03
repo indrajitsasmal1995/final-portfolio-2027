@@ -1994,24 +1994,19 @@ html.trk .trk-lens[data-side="right"] { right: 0; --to: to right; }
     height: clamp(calc(var(--sh, 26) * .72px), calc(var(--sh, 26) * 100cqw / 1250), calc(var(--sh, 26) * .92px)); }
 }
 .hero-cta .pill { height: 48px; padding: 0 24px; font-size: 14.5px; }
-/* the hero's two buttons in neutral colours (his ask, 2026-12-04; green fill and grey fill before): "View my work"
-   a solid white fill with black words on the dark page, "Resume" a white outline; on the light page the same in black.
-   The outline is an inset ring, so both keep the same size. Hover blooms a step of grey from the pointer, as before;
-   the words never change colour, and the green glow and grain are gone */
-.hero-cta .pill.primary { background: #fff; color: #111; box-shadow: none; }
-.hero-cta .pill.primary::before { background: #e4e4e4; }
+/* the hero's two buttons in the contact section's colours (his ask, 2026-12-04: "outline button in grey as used in
+   footer, same combination"): "View my work" an ink fill with page-coloured words, like Copy email, and "Resume" a
+   thin grey ring with ink words, like the contact Resume. Hover is the contact's too: the fill takes a faint wash of
+   the page colour, the outline fills with ink (blooming from the pointer, as the hero pills do) and its words turn
+   page-coloured. Theme tokens, so the light page gets the same pair in black. The ring is inset, so both keep one size. */
+.hero-cta .pill.primary { background: var(--ink); color: var(--bg); box-shadow: none; }
+.hero-cta .pill.primary::before { background: rgba(var(--bg-rgb), .14); }
 .hero-cta .pill.primary::after { content: none; }
-.hero-cta .pill.primary:hover, .hero-cta .pill.primary:focus-visible, .hero-cta .pill.primary.is-hot { color: #111; box-shadow: 0 14px 36px -16px rgba(255, 255, 255, .35); }
-.hero-cta .pill.tint { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
-.hero-cta .pill.tint::before { background: rgba(255, 255, 255, .1); }
-.hero-cta .pill.tint:hover, .hero-cta .pill.tint:focus-visible { color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
-:root[data-theme="light"] .hero-cta .pill.primary { background: #111; color: #fff; }
-:root[data-theme="light"] .hero-cta .pill.primary::before { background: #333; }
-:root[data-theme="light"] .hero-cta .pill.primary:hover, :root[data-theme="light"] .hero-cta .pill.primary:focus-visible,
-:root[data-theme="light"] .hero-cta .pill.primary.is-hot { color: #fff; box-shadow: 0 14px 36px -16px rgba(0, 0, 0, .45); }
-:root[data-theme="light"] .hero-cta .pill.tint { color: #111; box-shadow: inset 0 0 0 1.5px #111; }
-:root[data-theme="light"] .hero-cta .pill.tint::before { background: rgba(0, 0, 0, .06); }
-:root[data-theme="light"] .hero-cta .pill.tint:hover, :root[data-theme="light"] .hero-cta .pill.tint:focus-visible { color: #111; box-shadow: inset 0 0 0 1.5px #111; }
+.hero-cta .pill.primary:hover, .hero-cta .pill.primary:focus-visible, .hero-cta .pill.primary.is-hot { color: var(--bg); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .45); }
+.hero-cta .pill.tint { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .22);
+  transition: transform .6s var(--ease), box-shadow .5s var(--ease), scale .2s var(--ease), color .45s var(--ease); }
+.hero-cta .pill.tint::before { background: var(--ink); }
+.hero-cta .pill.tint:hover, .hero-cta .pill.tint:focus-visible { color: var(--bg); box-shadow: inset 0 0 0 1px var(--ink), 0 10px 24px -14px rgba(0, 0, 0, .45); }
 </style>
 </head>
 <body>
