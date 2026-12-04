@@ -372,7 +372,8 @@ function check(question, passages, out, anonSide, weak) {
   // Every number in the answer has to be in a cited passage
   const nums = [...new Set((answer.replace(/\[\d+\]/g, "").match(/\d[\d,]*(?:\.\d+)?\s?%?\+?/g) || [])
     .map((n) => n.replace(/\s/g, "").replace(/[,.]$/, "")).filter((n) => n && !/^[12]$/.test(n)))];
-  const citedText = cited.map((p) => p.text).join(" ").replace(/\s?%/g, "%");
+  // a passage may spell a number out ("Thirteen pages"), so its digits count too
+  const citedText = digits(cited.map((p) => p.text).join(" ")).replace(/\s?%/g, "%");
   const numsOk = nums.filter((n) => citedText.includes(n.replace(/\+$/, "")));
   const numsOff = nums.filter((n) => !numsOk.includes(n));
 
@@ -416,6 +417,14 @@ function check(question, passages, out, anonSide, weak) {
 
 const lowerFirst = (s) => s && s[0].toLowerCase() + s.slice(1);
 const CITE = /\[\d+\]/;
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+  "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const TENS = { thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100 };
+const digits = (t) => t + " " + (t.match(/\b[a-z]+\b/gi) || []).map((w) => {
+  w = w.toLowerCase();
+  const i = NUMBER_WORDS.indexOf(w);
+  return i >= 0 ? String(i) : TENS[w] ? String(TENS[w]) : "";
+}).filter(Boolean).join(" ");
 const SPLIT = /(?<=[.!?](?:\[\d+\])*)\s+(?=[A-Z“"‘])/;
 const real = (x) => x.replace(/\[\d+\]/g, "").replace(/[•\s]/g, "").length >= 12;
 const say = (n) => ["no", "one", "two", "three", "four", "five", "six"][n] || String(n);
