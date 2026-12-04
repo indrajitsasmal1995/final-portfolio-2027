@@ -13,7 +13,7 @@
   if (window.__agentChat) return;
   window.__agentChat = true;
 
-  const V = "4";
+  const V = "5";
   const CSS = "assets/agent/agent.css?v=3";
   const SEARCH = "assets/agent/search.js?v=" + V;
   const CORPUS = "assets/agent/corpus.json";
@@ -628,7 +628,7 @@
 
     turn.res = res;
     turn.mode = "answer";
-    const model = res.meta && res.meta.model ? (res.meta.model === "mock" ? "local stand-in, not the model" : res.meta.model) : "";
+    const model = res.meta && res.meta.model ? ({ mock: "local stand-in, not the model", none: "in the case study’s own words, no model needed" })[res.meta.model] || res.meta.model : "";
     const took = res.meta && res.meta.ms ? ", " + secs(res.meta.ms) : "";
     if (res.status === "off_topic") {
       steps.set("write", "done", "Not a question about his work", "So it didn’t answer from the passages.");

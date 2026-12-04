@@ -79,6 +79,7 @@
     [/\b(open to|available|availability|hire|hiring|new roles?|looking for (a )?(job|role|work)|job hunting|relocat\w*)\b/, "profile"],
     [/\b(contact|reach|email|linkedin|get in touch)\b/, "profile"],
   ];
+  const RESULTS = /\b(achiev\w*|results?|impact\w*|chang\w*|improv\w*|difference|outcomes?|success\w*|metrics?|numbers?|measur\w*|benefits?|effects?|gains?|work(ed)? out|stands?)\b/;
   const NOW = /\b(today|now|nowadays|currently|current|presently|these days|at the moment)\b|\bwhere (does|is) (he|indrajit) work/;
 
   const fold = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "'");
@@ -199,6 +200,16 @@
         const s = (idx.src.get(idx.byId.get(r.id).src) || {});
         return { ...r, score: r.score * (s.id === id ? up : s.kind === "Case study" ? down : 1) };
       }).sort((a, b) => b.score - a.score);
+    }
+    // "What did the cash app change?": a project's outcome is its "Where it stands" section, whatever
+    // word the question uses for it
+    if (named && RESULTS.test(fold(query))) {
+      const stands = idx.docs.find((d) => d.p.src === named && /^where it stands/i.test(d.p.section));
+      if (stands) {
+        const best = rows.length ? rows[0].score : 1;
+        const r = rows.find((x) => x.id === stands.p.id) || { id: stands.p.id, score: 0, hit: [] };
+        rows = [{ ...r, score: Math.max(best * 1.1, 6) }, ...rows.filter((x) => x.id !== stands.p.id)];
+      }
     }
     // "What does he do now?": his current job is in the hero and the resume, whatever words it uses
     if (NOW.test(fold(query))) {
