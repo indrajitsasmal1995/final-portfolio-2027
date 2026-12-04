@@ -13,8 +13,8 @@
   if (window.__agentChat) return;
   window.__agentChat = true;
 
-  const V = "1";
-  const CSS = "assets/agent/agent.css?v=" + V;
+  const V = "4";
+  const CSS = "assets/agent/agent.css?v=3";
   const SEARCH = "assets/agent/search.js?v=" + V;
   const CORPUS = "assets/agent/corpus.json";
   const API = "/api/agent";
@@ -39,6 +39,39 @@
   const COMMON = ["What does Indrajit do today?", "What results has his work had?", "How does he design AI people can trust?", "Is he open to new roles?"];
   const starters = () => [...new Set([STARTERS[PAGE] || COMMON[0], ...COMMON])].slice(0, 4);
 
+  // Small talk is answered here at once: no search, no sources, no confidence. Only a question about
+  // his work goes to the passages.
+  const norm = (q) => String(q).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim().replace(/\s*\b(please|pls)$/, "");
+  const CHAT = [
+    ["hello", /^(hi|hello|hey|hiya|yo|namaste|(hey|hello|hi) there|good (morning|afternoon|evening))( agent)?$/],
+    ["thanks", /^((ok(ay)?|great|cool|perfect|awesome|nice) )?(thanks|thank you|thank you so much|thanks a lot|many thanks|thx|ty|cheers)( agent)?$/],
+    ["ack", /^(ok|okay|k|cool|nice|great|perfect|awesome|got it|alright|fine|sure|wow|interesting|makes sense|good|i see|understood|noted)$/],
+    ["bye", /^(bye|goodbye|good bye|see you|see ya|that's all|that's it|nothing else|no thanks|no thank you)$/],
+    ["who", /^(who are you|what are you|what can you do|what do you do|how do you work|how does this work|what is this|are you (a bot|an ai|ai|human|real|indrajit)|is this (a bot|ai|indrajit)|are you chatgpt)$/],
+    ["sure", /^(are you sure|is that (right|correct|true|accurate)|really|how sure are you|can i trust (this|that|it|you)|is this (right|correct|true|accurate))$/],
+  ];
+  const VOTE_FIX = /\b(by mistake|by accident|accidentally|mis ?clicked|wrong button)\b|\b(undo|remove|clear|take back|change|reset)\b.{0,24}\b(rating|vote|thumbs?|feedback)\b|\b(marked|rated|clicked|pressed|tapped|gave)\b.{0,24}\b(wrong|down|bad|not helpful|thumbs down)\b/;
+  const WAS_RIGHT = /\b(was|is|it's) (correct|right|helpful|accurate|good|fine)\b|\bhelped\b/;
+  function smallTalk(q) {
+    const s = norm(q);
+    if (VOTE_FIX.test(s)) return { kind: "vote", right: WAS_RIGHT.test(s) };
+    if (s.split(" ").length > 7) return null;
+    const hit = CHAT.find(([, re]) => re.test(s));
+    return hit ? { kind: hit[0] } : null;
+  }
+
+  // What went wrong, in two parts: what happened, and what to do
+  const ERRORS = {
+    network: ["Couldn’t reach the agent.", "Check your connection, then try again."],
+    timeout: ["The answer took too long.", "The model is slow right now. Try again in a moment."],
+    busy: ["The agent is busy.", "Many people are asking at once. Try again in a minute."],
+    "slow-down": ["That’s a lot of questions in a minute.", "Wait a moment, then try again."],
+    index: ["Couldn’t load his portfolio.", "Check your connection, then try again."],
+    upstream: ["Something went wrong writing the answer.", "Try again, or read the matching sections below."],
+    off: ["Written answers are off right now.", "These parts of his portfolio match your question."],
+  };
+  const lowerFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
+
   const ICON = {
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -53,6 +86,7 @@
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
     out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    none: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 8.5l5 4M13 8.5l-5 4"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>',
   };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -263,7 +297,8 @@
     return path + (m.p.anchor ? "#" + m.p.anchor : "");
   }
 
-  // the steps, as data on the turn, so a saved chat shows the same steps
+  // the steps, as data on the turn, so a saved chat shows the same steps. While it works, one line
+  // says what it is doing; when it is done, "Worked for 2.4s" opens the full list.
   function stepLi(s) {
     const li = document.createElement("li");
     li.className = "ag-step";
@@ -276,16 +311,21 @@
   function stepsEl(turn, live) {
     const box = document.createElement("div");
     box.className = "ag-steps";
-    const done = !live;
-    box.innerHTML = `<button type="button" class="ag-steps-head" aria-expanded="${done ? "false" : "true"}" ${done ? "" : "disabled"}></button><ol ${done ? "hidden" : ""}></ol>`;
+    box.innerHTML = `<button type="button" class="ag-steps-head" aria-expanded="false"></button><ol hidden></ol>`;
     const head = box.firstElementChild, list = box.lastElementChild;
-    const setHead = (finished) => {
-      head.innerHTML = finished
-        ? `<span style="display:grid;place-items:center;width:16px;color:var(--ag-high)">${ICON.check.replace("<svg", '<svg width="14" height="14"')}</span><span>${turn.steps.length} steps · ${secs(turn.ms || 0)}</span>${ICON.chev.replace("<svg", '<svg class="ag-chev"')}`
-        : `<span class="ag-head-spin" aria-hidden="true"></span><span>Working on it</span>`;
+    let finished = !live;
+    const draw = () => {
+      head.disabled = !finished;
+      if (finished) {
+        const warn = turn.steps.some((s) => s.state === "warn");
+        head.innerHTML = `${warn ? `<span class="ag-head-warn">${ICON.warn}</span>` : ""}<span>Worked for ${secs(turn.ms || 0)}</span>${ICON.chev.replace("<svg", '<svg class="ag-chev"')}`;
+      } else {
+        const now = [...turn.steps].reverse().find((s) => s.state === "run") || turn.steps[turn.steps.length - 1];
+        head.innerHTML = `<span class="ag-head-spin" aria-hidden="true"></span><span class="ag-live">${esc(now ? now.text : "Starting")}</span>`;
+      }
     };
-    setHead(done);
     turn.steps.forEach((s) => list.appendChild(stepLi(s)));
+    draw();
     head.addEventListener("click", () => {
       const openNow = head.getAttribute("aria-expanded") !== "true";
       head.setAttribute("aria-expanded", String(openNow));
@@ -297,6 +337,7 @@
         const s = { key, state: st, text, detail: detail || "", tags: tags || [] };
         turn.steps.push(s);
         list.appendChild(stepLi(s));
+        draw();
         follow();
       },
       set(key, st, text, detail, tags) {
@@ -304,16 +345,10 @@
         if (!s) return api.add(key, st, text, detail, tags);
         Object.assign(s, { state: st, text, detail: detail || "", tags: tags || [] });
         const old = list.querySelector(`[data-key="${key}"]`);
-        const li = stepLi(s);
-        li.style.animation = "none";
-        old ? old.replaceWith(li) : list.appendChild(li);
+        old ? old.replaceWith(stepLi(s)) : list.appendChild(stepLi(s));
+        draw();
       },
-      finish() {
-        setHead(true);
-        head.disabled = false;
-        head.setAttribute("aria-expanded", "false");
-        list.hidden = true;
-      },
+      finish() { finished = true; draw(); },
     };
     return api;
   }
@@ -321,74 +356,100 @@
   function turnEl(turn, live) {
     const wrap = document.createElement("div");
     wrap.className = "ag-turn";
-    wrap.style.cssText = "display:flex;flex-direction:column;gap:12px";
     const q = document.createElement("p");
     q.className = "ag-q";
     q.textContent = turn.q;
     const a = document.createElement("div");
     a.className = "ag-a";
+    wrap._turn = turn;
+    wrap.append(q, a);
+    wrap._a = a;
+    if (turn.mode === "chat") { body(turn, a); return wrap; }
     const steps = stepsEl(turn, live);
     a.appendChild(steps.el);
-    wrap.append(q, a);
     wrap._steps = steps;
-    wrap._a = a;
     if (!live) body(turn, a);
     return wrap;
   }
 
-  // the answer, its confidence, its sources and what to do next
+  // Each reply is one of these states:
+  //   chat        small talk, answered here: one line, maybe a few questions to ask
+  //   answered    the answer, its numbered sources, the confidence pill, next questions
+  //   partial     the same, with one line on what the portfolio doesn't cover
+  //   not_found   nothing in the portfolio answers it: said plainly, no pill, other questions to ask
+  //   off_topic   not about his work: one line and the starter questions
+  //   search      written answers are off: the passages that match
+  //   error       the answer failed: what happened, Try again, and the passages that match
   function body(turn, a) {
     const r = turn.res;
     const hits = turn.hits || {};
-    if (turn.mode === "answer" && r) {
-      const cited = (r.cited || []).map(passageMeta).filter(Boolean);
-      const text = document.createElement("div");
-      text.className = "ag-text";
-      text.innerHTML = answerHtml(r.answer, cited);
-      a.appendChild(text);
-      if (r.status === "off_topic") {
-        a.appendChild(followups(starters().slice(0, 3)));
-        return;
-      }
-      if (r.missing && (r.status === "partial" || r.status === "not_found")) {
-        const n = document.createElement("p");
-        n.className = "ag-note";
-        n.innerHTML = `${ICON.info}<span><b style="color:var(--ag-ink);font-weight:600">Not in the sources:</b> ${esc(r.missing)}</span>`;
-        a.appendChild(n);
-      }
-      if (r.confidence) a.appendChild(confEl(r.confidence));
-      if (cited.length) a.appendChild(sourcesEl("Sources", cited, hits, (r.read || []).filter((id) => !r.cited.includes(id))));
-      a.appendChild(actionsEl(turn));
-      if (r.followups && r.followups.length) a.appendChild(followups(r.followups));
+    const add = (cls, html) => { const el = document.createElement("div"); el.className = cls; el.innerHTML = html; a.appendChild(el); return el; };
+    if (turn.mode === "chat") {
+      add("ag-text", `<p>${linkMail(turn.say)}</p>`);
+      if (turn.chips && turn.chips.length) a.appendChild(chipsEl(turn.chips));
       return;
     }
-    // search results only: answers are off, or the answer service failed
-    const found = (turn.ids || []).slice(0, 3).map(passageMeta).filter(Boolean);
-    const t = document.createElement("div");
-    t.className = "ag-text";
-    t.innerHTML = found.length
-      ? `<p>${turn.mode === "search" ? "Written answers are switched off right now, so here is what his portfolio says that matches your question." : "Here is what his portfolio says that matches your question."} These are search results, not an answer, so they have no confidence score.</p>`
-      : "<p>Nothing in his portfolio or resume matches that question.</p>";
-    a.appendChild(t);
-    if (found.length) a.appendChild(sourcesEl("Passages found", found, hits, []));
-    if (turn.mode === "error") {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "ag-retry";
-      b.textContent = "Try again";
-      b.dataset.ask = turn.q;
-      a.appendChild(b);
+    if (turn.mode === "answer" && r) {
+      const cited = (r.cited || []).map(passageMeta).filter(Boolean);
+      if (r.status === "off_topic") {
+        add("ag-text", `<p>${esc(r.answer)}</p>`);
+        a.appendChild(chipsEl(starters().slice(0, 3), "Try asking"));
+        return;
+      }
+      if (r.status === "not_found") {
+        const m = String(r.answer).match(/^(.+?[.!?])(\s+[\s\S]*)?$/) || [null, r.answer, ""];
+        add("ag-empty", `<i aria-hidden="true">${ICON.none}</i><div><p class="ag-empty-t">${esc(m[1].replace(/\[\d+\]/g, ""))}</p><p class="ag-empty-s">I answer only from his portfolio, case studies and resume, so I won’t guess.</p></div>`);
+        if (m[2] && m[2].trim() && cited.length) {
+          add("ag-text", `<p class="ag-label">Closest it covers</p>${answerHtml(m[2].trim(), cited)}`);
+          a.appendChild(sourcesEl(cited, hits));
+        }
+        mockNote(a, r);
+        a.appendChild(footEl(turn));
+        if (r.followups && r.followups.length) a.appendChild(chipsEl(r.followups, "Try asking"));
+        return;
+      }
+      add("ag-text", answerHtml(r.answer, cited));
+      if (r.status === "partial" && r.missing) add("ag-gap", `<b>Not covered:</b> ${esc(lowerFirst(r.missing))}`);
+      if (cited.length) a.appendChild(sourcesEl(cited, hits));
+      mockNote(a, r);
+      a.appendChild(footEl(turn));
+      if (r.followups && r.followups.length) a.appendChild(chipsEl(r.followups));
+      return;
     }
-    a.appendChild(actionsEl(turn, true));
+    // no written answer: answers are off, or this one failed
+    const found = (turn.ids || []).slice(0, 3).map(passageMeta).filter(Boolean);
+    const off = turn.mode === "search";
+    const e = off && !found.length ? ["Written answers are off right now.", "Nothing in his portfolio matches that question."] : ERRORS[turn.err] || ERRORS[off ? "off" : "upstream"];
+    add("ag-alert" + (off ? " is-info" : ""), `<i aria-hidden="true">${off ? ICON.info : ICON.warn}</i><p><b>${esc(e[0])}</b> ${esc(e[1])}</p>`
+      + (off ? "" : `<button type="button" class="ag-retry" data-retry>Try again</button>`));
+    if (found.length) {
+      if (!off) add("ag-label", "Meanwhile, these parts of his portfolio match");
+      a.appendChild(sourcesEl(found, hits));
+    }
   }
+  function chipsEl(list, label) {
+    const el = document.createElement("div");
+    el.className = "ag-follow";
+    el.innerHTML = (label ? `<span class="ag-label">${esc(label)}</span>` : "")
+      + list.map((q) => `<button type="button" class="ag-chip" data-ask="${esc(q)}">${esc(q)}</button>`).join("");
+    return el;
+  }
+  function mockNote(a, r) {
+    if (!r.meta || r.meta.model !== "mock") return;
+    const n = document.createElement("p");
+    n.className = "ag-mock";
+    n.textContent = "Local test: a stand-in reply, not written by the model.";
+    a.appendChild(n);
+  }
+  const linkMail = (t) => esc(t).replace(esc(EMAIL), `<a class="ag-link" href="mailto:${EMAIL}">${EMAIL}</a>`);
 
   function answerHtml(text, cited) {
     const inline = (s) => esc(s).replace(/\s*\[(\d+)\]/g, (m, n) => {
       const c = cited[n - 1];
-      return c ? `<button type="button" class="ag-cite" data-n="${n}" aria-label="Source ${n}: ${esc(c.plain)}" title="${esc(c.plain)}">${n}</button>` : "";
+      return c ? `<button type="button" class="ag-cite" data-n="${n}" aria-label="Source ${n}: ${esc(c.plain)}">${n}</button>` : "";
     });
     let html = "", list = false;
-    String(text).split(/\n+/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
+    String(text).replace(/\s+•\s+/g, "\n• ").split(/\n+/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
       const bullet = /^[•·-]\s*/.test(l);
       const inner = inline(l.replace(/^[•·-]\s*/, ""));
       if (bullet) { if (!list) { html += "<ul>"; list = true; } html += `<li>${inner}</li>`; }
@@ -397,73 +458,68 @@
     return html + (list ? "</ul>" : "");
   }
 
-  function confEl(c) {
-    const el = document.createElement("div");
-    el.className = "ag-conf";
-    el.dataset.band = c.band;
-    const fIcon = (f) => (f.ok ? ICON.check : ICON.warn);
-    el.innerHTML = `
-      <div class="ag-conf-row"><span class="ag-conf-label">Confidence</span><span class="ag-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="ag-band">${esc(c.band)}</span></div>
-      <p class="ag-why">${esc(c.why)}</p>
-      <details class="ag-how"><summary>How this is scored ${ICON.chev}</summary>
-        <ul class="ag-factors">${(c.factors || []).map((f) => `<li class="${f.ok ? "is-ok" : "is-off"}"><i aria-hidden="true">${fIcon(f)}</i><span>${esc(f.label)}</span><em>${esc(f.value)}</em></li>`).join("")}</ul>
-        <p>The band comes from checks on the answer, not from the model’s opinion of itself. It drops when a statement has no source, a number isn’t in the sources, or the sources cover only part of the question.</p>
-      </details>`;
-    return el;
-  }
-
-  function sourcesEl(title, metas, hits, unused) {
+  // numbered source pills; one opens at a time, with the passage and a link to its section
+  function sourcesEl(metas, hits) {
     const el = document.createElement("div");
     el.className = "ag-srcs";
-    el.innerHTML = `<h3>${esc(title)}</h3><ol>${metas.map((m, i) => {
-      const url = srcUrl(m);
-      const resume = m.s.kind === "Resume";
-      const here = !resume && m.s.id === (PAGE === "index" ? "home" : PAGE);
-      const openLabel = resume ? "Open resume" : here ? "Go to section" : "Open section";
-      return `<li class="ag-src" data-n="${i + 1}">
-        <span class="ag-src-n" aria-hidden="true">${i + 1}</span>
-        <div>
-          <div class="ag-src-meta">${m.label}</div>
-          <p class="ag-src-sec">${esc(m.section)}</p>
-          <p class="ag-src-snip" data-full="${esc(m.text)}">${esc(window.AgentSearch.snippet(m.text, hits[m.p.id] || [], 260))}</p>
-          <div class="ag-src-links">
-            <a href="${esc(url)}" data-here="${here ? m.p.anchor || "" : ""}" ${here ? 'data-same="1"' : ""} ${resume ? 'target="_blank" rel="noopener"' : ""} data-src-link>${openLabel} ${ICON.out}</a>
-            ${m.text.length > 260 ? `<button type="button" data-more aria-expanded="false">Read the passage</button>` : ""}
-          </div>
-        </div>
-      </li>`;
-    }).join("")}</ol>`;
-    if (unused && unused.length) {
-      const list = unused.map(passageMeta).filter(Boolean);
-      if (list.length) {
-        const d = document.createElement("details");
-        d.className = "ag-unused";
-        d.innerHTML = `<summary>Also read, not used (${list.length}) ${ICON.chev}</summary><ul>${list.map((m) => `<li>${esc(m.plain)}</li>`).join("")}</ul>`;
-        el.appendChild(d);
-      }
-    }
+    // the page's name, or its section when the page appears twice; only the section when every
+    // source is from the same page
+    const titles = metas.map((m) => m.s.title);
+    const onePage = new Set(titles).size === 1 && metas.length > 1;
+    const sec = (m) => (m.p.anchor === "top" || m.section.startsWith(m.s.title + ":") ? "Overview" : m.section);
+    el.innerHTML = `<div class="ag-src-row">${metas.map((m, i) => {
+      const twice = titles.filter((t) => t === m.s.title).length > 1;
+      const label = onePage ? sec(m) : twice ? `${m.s.title} · ${sec(m)}` : m.s.title;
+      return `<button type="button" class="ag-sp" data-n="${i + 1}" aria-expanded="false" title="${esc(m.plain)}"><span class="ag-sp-n">${i + 1}</span><span class="ag-sp-t">${esc(label)}</span></button>`;
+    }).join("")}</div><div class="ag-src-open" hidden></div>`;
+    el._metas = metas;
+    el._hits = hits;
     return el;
   }
+  function openSource(srcs, n, force) {
+    const box = srcs.querySelector(".ag-src-open");
+    const same = box.dataset.n === String(n) && !box.hidden;
+    srcs.querySelectorAll(".ag-sp").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    if (same && !force) { box.hidden = true; box.dataset.n = ""; return; }
+    const m = srcs._metas[n - 1];
+    if (!m) return;
+    const resume = m.s.kind === "Resume";
+    const here = !resume && m.s.id === (PAGE === "index" ? "home" : PAGE);
+    const label = resume ? "Open resume" : here ? "Go to section" : "Open section";
+    box.innerHTML = `
+      <div class="ag-src-meta">${m.label}</div>
+      <p class="ag-src-sec">${esc(m.section)}</p>
+      <p class="ag-src-snip">${esc(window.AgentSearch.snippet(m.text, srcs._hits[m.p.id] || [], 280))}</p>
+      <a class="ag-textbtn" href="${esc(srcUrl(m))}" data-src-link ${here ? `data-same="1" data-here="${esc(m.p.anchor || "")}"` : ""} ${resume ? 'target="_blank" rel="noopener"' : ""}>${label} ${ICON.out}</a>`;
+    box.dataset.n = String(n);
+    box.hidden = false;
+    const pill = srcs.querySelector(`.ag-sp[data-n="${n}"]`);
+    if (pill) pill.setAttribute("aria-expanded", "true");
+    box.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }
 
-  function actionsEl(turn, searchOnly) {
-    const el = document.createElement("div");
+  let tipN = 0;
+  function footEl(turn) {
     const r = turn.res || {};
-    const mail = `mailto:${EMAIL}?subject=${encodeURIComponent("A question from your portfolio")}&body=${encodeURIComponent(`Hi Indrajit,\n\nI asked your portfolio agent: "${turn.q}"\n\n`)}`;
-    el.className = "ag-actions";
-    el.innerHTML = (searchOnly ? "" : `
-      <button type="button" class="ag-icon" data-vote="up" aria-label="Helpful" title="Helpful" aria-pressed="${turn.fb === "up"}">${ICON.up}</button>
-      <button type="button" class="ag-icon" data-vote="down" aria-label="Not helpful" title="Not helpful" aria-pressed="${turn.fb === "down"}">${ICON.down}</button>
-      <button type="button" class="ag-icon" data-copy aria-label="Copy the answer with its sources" title="Copy">${ICON.copy}</button>`)
-      + `<a class="ag-direct" href="${esc(mail)}">${ICON.mail} Ask Indrajit directly</a>`;
-    el._turn = turn;
-    if (r.status && turn.fb === "down" && turn.reason) el.dataset.done = "1";
-    return el;
-  }
-
-  function followups(list) {
+    const c = r.confidence;
     const el = document.createElement("div");
-    el.className = "ag-follow";
-    el.innerHTML = list.map((q) => `<button type="button" data-ask="${esc(q)}">${esc(q)}</button>`).join("");
+    el.className = "ag-foot-row";
+    const mail = `mailto:${EMAIL}?subject=${encodeURIComponent("A question from your portfolio")}&body=${encodeURIComponent(`Hi Indrajit,\n\nI asked your portfolio agent: "${turn.q}"\n\n`)}`;
+    const id = "ag-tip-" + ++tipN;
+    const checks = c && c.factors ? c.factors.filter((f) => f.key === "cited" || f.key === "numbers").map((f) => `${f.value} ${f.key === "cited" ? "statements cited" : "numbers matched"}`).join(" · ") : "";
+    const none = r.status === "not_found";
+    el.innerHTML = (c && !none ? `
+      <span class="ag-pillwrap">
+        <button type="button" class="ag-pill" data-band="${esc(c.band)}" aria-describedby="${id}" aria-label="Confidence ${esc(c.band)}"><span class="ag-bars" aria-hidden="true"><span></span><span></span><span></span></span>${esc(c.band)}</button>
+        <span class="ag-tip2" role="tooltip" id="${id}"><b>${esc(c.band)} confidence.</b> ${esc(c.why)}${checks ? `<small>${esc(checks)}</small>` : ""}</span>
+      </span>` : "")
+      + (r.status === "not_found" || (c && c.band === "Low") ? `<a class="ag-textbtn ag-direct" href="${esc(mail)}">Ask Indrajit directly</a>` : "")
+      + `<span class="ag-acts">
+        <button type="button" class="ag-icon" data-vote="up" aria-label="Helpful" title="Helpful (click again to clear)" aria-pressed="${turn.fb === "up"}">${ICON.up}</button>
+        <button type="button" class="ag-icon" data-vote="down" aria-label="Not helpful" title="Not helpful (click again to clear)" aria-pressed="${turn.fb === "down"}">${ICON.down}</button>
+        ${none ? "" : `<button type="button" class="ag-icon" data-copy aria-label="Copy the answer with its sources" title="Copy">${ICON.copy}</button>`}
+      </span>`;
+    el._turn = turn;
     return el;
   }
 
@@ -490,6 +546,8 @@
   async function ask(raw) {
     const q = String(raw).replace(/\s+/g, " ").trim().slice(0, MAX_Q);
     if (!q || busy) return;
+    const talk = smallTalk(q);
+    if (talk) return chatTurn(q, talk);
     busy = true;
     root.classList.add("is-busy");
     fit();
@@ -511,22 +569,24 @@
     } catch (e) {
       steps.set("search", "warn", "Couldn’t load his portfolio’s index", "Check your connection and try again.");
       turn.mode = "error";
+      turn.err = "index";
       return done(turn, el, t0);
     }
-    const prev = state.turns.length > 1 ? state.turns[state.turns.length - 2].q : null;
+    const before = state.turns.slice(0, -1).reverse().find((t) => t.mode !== "chat");
+    const prev = before ? before.q : null;
     const found = window.AgentSearch.search(idx, q, { prev });
     turn.ids = found.results.map((r) => r.id);
     found.results.forEach((r) => { if (r.hit && r.hit.length) turn.hits[r.id] = r.hit; });
-    await wait(320);
+    await wait(180);
     const nCase = corpus.sources.filter((s) => s.kind === "Case study").length;
     steps.set("search", "done", `Searched ${say(corpus.sources.length)} sources`, `${corpus.passages.length} passages from his homepage, ${say(nCase)} case studies and resume`);
-    await wait(240);
+    await wait(140);
     const bySrc = {};
     turn.ids.forEach((id) => { const p = idx.byId.get(id); const t = srcById[p.src].title; bySrc[t] = (bySrc[t] || 0) + 1; });
     const tags = Object.entries(bySrc).map(([t, n]) => (n > 1 ? `${t} ×${n}` : t));
     if (found.top === 0) steps.add("found", "warn", "Nothing matched closely", turn.ids.length ? "So it read his profile to see if that helps." : "", tags);
     else steps.add("found", "done", `Found ${say(turn.ids.length)} relevant passage${turn.ids.length === 1 ? "" : "s"}`, found.weak ? "Nothing matched closely, so it also read his profile." : "", tags);
-    await wait(240);
+    await wait(140);
 
     if (!ready) {
       steps.add("write", "skip", "Written answers are off right now", "Showing the passages instead.");
@@ -538,52 +598,105 @@
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), WAIT_MS);
     let res, code = "";
-    try {
-      const r = await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, ids: turn.ids, history: historyFor() }),
-        signal: ctrl.signal,
-      });
-      res = await r.json().catch(() => null);
-      if (!r.ok || !res || !res.answer) code = (res && res.error) || "upstream";
-    } catch (e) {
-      code = e && e.name === "AbortError" ? "timeout" : "network";
-    } finally {
-      clearTimeout(timer);
+    // a dropped connection gets one more try before the visitor hears about it
+    for (let attempt = 0; attempt < 2; attempt++) {
+      code = "";
+      try {
+        const r = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, ids: turn.ids, history: historyFor() }),
+          signal: ctrl.signal,
+        });
+        res = await r.json().catch(() => null);
+        if (!r.ok || !res || !res.answer) code = (res && res.error) || "upstream";
+      } catch (e) {
+        code = e && e.name === "AbortError" ? "timeout" : "network";
+      }
+      if (code !== "network") break;
+      await wait(700);
     }
+    clearTimeout(timer);
 
     if (code) {
-      const why = {
-        busy: "The agent is busy right now.", "slow-down": "That’s a lot of questions in a minute. Try again shortly.",
-        timeout: "It took too long to answer.", network: "Couldn’t reach the agent.", "not-configured": "Written answers are off right now.",
-      }[code] || "Something went wrong writing the answer.";
-      steps.set("write", "warn", "Couldn’t write an answer", why + (turn.ids.length ? " Showing the passages instead." : ""));
+      const e = ERRORS[code === "not-configured" ? "off" : code] || ERRORS.upstream;
+      steps.set("write", "warn", "Couldn’t write an answer", e[0] + (turn.ids.length ? " Showing the passages instead." : ""));
       turn.mode = code === "not-configured" ? "search" : "error";
-      turn.err = code;
+      turn.err = code === "not-configured" ? "off" : ERRORS[code] ? code : "upstream";
       return done(turn, el, t0);
     }
 
     turn.res = res;
     turn.mode = "answer";
-    const model = res.meta && res.meta.model ? res.meta.model : "";
+    const model = res.meta && res.meta.model ? (res.meta.model === "mock" ? "local stand-in, not the model" : res.meta.model) : "";
     const took = res.meta && res.meta.ms ? ", " + secs(res.meta.ms) : "";
     if (res.status === "off_topic") {
       steps.set("write", "done", "Not a question about his work", "So it didn’t answer from the passages.");
     } else {
       const nc = res.cited.length, nr = res.read.length;
       steps.set("write", "done", res.status === "not_found" ? "The passages don’t answer this" : `Wrote the answer from ${say(nc)} of ${say(nr)} passages`, (model ? model : "") + took);
-      await wait(200);
       const c = res.checks || {};
       const parts = [`${c.cited} of ${c.statements} statement${c.statements === 1 ? "" : "s"} cite a source`];
       if (c.numbers) parts.push(`${c.numbersMatched} of ${c.numbers} number${c.numbers === 1 ? "" : "s"} found in the sources`);
       if (c.invalidCitations) parts.push(`${c.invalidCitations} citation${c.invalidCitations === 1 ? "" : "s"} to nothing removed`);
       const clean = c.statements > 0 && c.cited === c.statements && c.numbersMatched === c.numbers;
       steps.add("check", clean ? "done" : "warn", "Checked every statement against its source", parts.join(" · "));
-      await wait(200);
       if (res.confidence) steps.add("score", "done", `Rated confidence ${res.confidence.band}`, "From the checks, not the model’s own opinion");
     }
     done(turn, el, t0);
+  }
+
+  function lastAnswer() {
+    return [...state.turns].reverse().find((t) => t.mode === "answer" && t.res && t.res.status !== "off_topic");
+  }
+  function chatReply(talk) {
+    const last = lastAnswer();
+    const asked = new Set(state.turns.map((t) => t.q.toLowerCase()));
+    const fresh = (list) => list.filter((x) => !asked.has(x.toLowerCase())).slice(0, 3);
+    const next = () => { const f = fresh((last && last.res.followups) || []); return f.length ? f : fresh(starters()); };
+    if (talk.kind === "vote") {
+      const t = [...state.turns].reverse().find((x) => x.mode === "answer" && x.fb);
+      if (!t && !(talk.right && last)) return { say: "There’s no rating to change. You can rate any answer with the thumbs under it." };
+      const target = t || last, was = target.fb;
+      target.fb = talk.right ? "up" : null;
+      target.reason = "";
+      sendFeedback(target, talk.right ? "up" : "clear");
+      refreshVotes(target);
+      save();
+      return { say: talk.right ? (was === "up" ? "It’s already marked helpful. Thanks." : "No problem. I’ve changed your rating on that answer to helpful.") : "No problem. I’ve cleared your rating on that answer." };
+    }
+    if (talk.kind === "hello") return { say: "Hi. Ask me anything about Indrajit’s work, case studies or resume.", chips: fresh(starters()) };
+    if (talk.kind === "thanks") return { say: "You’re welcome. Anything else about his work?", chips: next() };
+    if (talk.kind === "ack") return { say: "Anything else you’d like to know about his work?", chips: next() };
+    if (talk.kind === "bye") return { say: `Thanks for stopping by. You can reach Indrajit at ${EMAIL}.` };
+    if (talk.kind === "who") return { say: "I’m Indrajit’s agent, an AI assistant on his site, not Indrajit himself. I answer only from his portfolio, case studies and resume, show the source of every statement, and say how sure I am.", chips: fresh(starters()) };
+    if (talk.kind === "sure") {
+      const c = last && last.res.confidence;
+      return { say: c && last.res.status !== "not_found"
+        ? `I rated the last answer ${c.band}. ${c.why} Open its numbered sources to check each statement.`
+        : "Every answer shows its sources, so you can check each statement where it came from." };
+    }
+    return { say: "Ask me anything about Indrajit’s work, case studies or resume.", chips: fresh(starters()) };
+  }
+  function chatTurn(q, talk) {
+    if (!state.turns.length) log.innerHTML = "";
+    rendered = true;
+    const r = chatReply(talk);
+    const turn = { q, t: Date.now(), mode: "chat", say: r.say, chips: r.chips || [], steps: [], ms: 0 };
+    state.turns.push(turn);
+    btnNew.hidden = false;
+    const el = turnEl(turn, false);
+    log.appendChild(el);
+    save();
+    status.textContent = r.say;
+    requestAnimationFrame(() => showTurn(el));
+  }
+  function refreshVotes(turn) {
+    const el = [...log.querySelectorAll(".ag-turn")].find((x) => x._turn === turn);
+    if (!el) return;
+    el.querySelectorAll("[data-vote]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vote === turn.fb)));
+    const row = el.querySelector(".ag-why-down");
+    if (row) row.remove();
   }
 
   function done(turn, el, t0) {
@@ -595,48 +708,48 @@
     fit();
     save();
     const r = turn.res;
+    const e = ERRORS[turn.err] || ERRORS.upstream;
     status.textContent = turn.mode === "answer" && r
-      ? (r.status === "off_topic" ? r.answer : `Answer ready. Confidence ${r.confidence ? r.confidence.band : "not rated"}.`)
-      : "Search results ready.";
+      ? (r.status === "off_topic" ? r.answer : r.status === "not_found" ? "His portfolio doesn’t cover that." : `Answer ready. Confidence ${r.confidence ? r.confidence.band : "not rated"}.`)
+      : turn.mode === "search" ? "Written answers are off. Showing matching passages." : `${e[0]} ${e[1]}`;
     requestAnimationFrame(() => showTurn(el));
   }
 
   // ---------- clicks inside the chat ----------
   function hot(scope, n, on) {
-    scope.querySelectorAll(`.ag-src[data-n="${n}"], .ag-cite[data-n="${n}"]`).forEach((x) => x.classList.toggle("is-hot", on));
+    if (scope) scope.querySelectorAll(`.ag-sp[data-n="${n}"], .ag-cite[data-n="${n}"]`).forEach((x) => x.classList.toggle("is-hot", on));
   }
   log.addEventListener("mouseover", (e) => {
-    const c = e.target.closest(".ag-cite, .ag-src");
+    const c = e.target.closest(".ag-cite, .ag-sp");
     if (c) hot(c.closest(".ag-a"), c.dataset.n, true);
   });
   log.addEventListener("mouseout", (e) => {
-    const c = e.target.closest(".ag-cite, .ag-src");
+    const c = e.target.closest(".ag-cite, .ag-sp");
     if (c && !c.contains(e.relatedTarget)) hot(c.closest(".ag-a"), c.dataset.n, false);
+  });
+  document.addEventListener("click", (e) => {
+    // a tapped confidence pill shows its reason until the next tap elsewhere
+    root.querySelectorAll(".ag-pillwrap.is-on").forEach((w) => { if (!w.contains(e.target)) w.classList.remove("is-on"); });
   });
   log.addEventListener("click", (e) => {
     const t = e.target;
     const askBtn = t.closest("[data-ask]");
     if (askBtn) { if (!busy) ask(askBtn.dataset.ask); return; }
-    const cite = t.closest(".ag-cite");
-    if (cite) {
-      const scope = cite.closest(".ag-a");
-      const card = scope.querySelector(`.ag-src[data-n="${cite.dataset.n}"]`);
-      if (card) {
-        card.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-        hot(scope, cite.dataset.n, true);
-        setTimeout(() => hot(scope, cite.dataset.n, false), 1600);
-      }
+    const retry = t.closest("[data-retry]");
+    if (retry) {
+      const el = retry.closest(".ag-turn"), turn = el && el._turn;
+      if (!turn || busy) return;
+      state.turns = state.turns.filter((x) => x !== turn);
+      el.remove();
+      ask(turn.q);
       return;
     }
-    const more = t.closest("[data-more]");
-    if (more) {
-      const card = more.closest(".ag-src"), snip = card.querySelector(".ag-src-snip");
-      const openNow = more.getAttribute("aria-expanded") !== "true";
-      if (!snip.dataset.short) snip.dataset.short = snip.textContent;
-      snip.textContent = openNow ? snip.dataset.full : snip.dataset.short;
-      card.classList.toggle("is-open", openNow);
-      more.setAttribute("aria-expanded", String(openNow));
-      more.textContent = openNow ? "Show less" : "Read the passage";
+    const pill = t.closest(".ag-pill");
+    if (pill) { pill.parentElement.classList.toggle("is-on"); return; }
+    const cite = t.closest(".ag-cite, .ag-sp");
+    if (cite) {
+      const srcs = cite.closest(".ag-a").querySelector(".ag-srcs");
+      if (srcs) openSource(srcs, Number(cite.dataset.n), cite.classList.contains("ag-cite"));
       return;
     }
     const link = t.closest("[data-src-link]");
@@ -654,11 +767,23 @@
     }
     const vote = t.closest("[data-vote]");
     if (vote) {
-      const bar = vote.closest(".ag-actions"), turn = bar._turn || turnOf(bar);
-      if (!turn || turn.fb) return;
-      turn.fb = vote.dataset.vote;
-      bar.querySelectorAll("[data-vote]").forEach((b) => b.setAttribute("aria-pressed", String(b === vote)));
-      if (turn.fb === "up") { sendFeedback(turn); flash(bar, "Thanks for the feedback."); }
+      const bar = vote.closest(".ag-foot-row"), turn = bar._turn || turnOf(bar);
+      if (!turn) return;
+      const old = bar.parentElement.querySelector(".ag-why-down");
+      if (old) old.remove();
+      // a second click on the same thumb takes the rating back
+      if (turn.fb === vote.dataset.vote) {
+        turn.fb = null;
+        turn.reason = "";
+        sendFeedback(turn, "clear");
+        flash(bar, "Rating cleared");
+      } else {
+        turn.fb = vote.dataset.vote;
+        turn.reason = "";
+      }
+      bar.querySelectorAll("[data-vote]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vote === turn.fb)));
+      if (!turn.fb) { save(); return; }
+      if (turn.fb === "up") { sendFeedback(turn); flash(bar, "Thanks"); }
       else {
         const why = document.createElement("div");
         why.className = "ag-why-down";
@@ -677,31 +802,29 @@
     }
     const copy = t.closest("[data-copy]");
     if (copy) {
-      const bar = copy.closest(".ag-actions"), turn = bar._turn || turnOf(bar);
+      const bar = copy.closest(".ag-foot-row"), turn = bar._turn || turnOf(bar);
       if (!turn || !turn.res) return;
       const metas = (turn.res.cited || []).map(passageMeta).filter(Boolean);
       const text = turn.res.answer + (metas.length ? "\n\nSources\n" + metas.map((m, i) => `[${i + 1}] ${m.plain}: ${new URL(srcUrl(m), location.href).href}`).join("\n") : "");
-      const ok = () => flash(bar, "Copied");
-      navigator.clipboard && navigator.clipboard.writeText(text).then(ok, () => {});
+      navigator.clipboard && navigator.clipboard.writeText(text).then(() => flash(bar, "Copied"), () => {});
     }
   });
   function turnOf(bar) {
-    const turns = [...log.querySelectorAll(".ag-turn")];
-    const i = turns.indexOf(bar.closest(".ag-turn"));
-    return i >= 0 ? state.turns[i] : null;
+    const el = bar.closest(".ag-turn");
+    return el ? el._turn : null;
   }
   function flash(bar, text) {
     let s = bar.querySelector(".ag-flash");
-    if (!s) { s = document.createElement("span"); s.className = "ag-flash"; s.style.cssText = "font-size:12.5px;color:var(--ag-mute);margin-left:6px"; bar.insertBefore(s, bar.querySelector(".ag-direct")); }
+    if (!s) { s = document.createElement("span"); s.className = "ag-flash"; bar.querySelector(".ag-acts").prepend(s); }
     s.textContent = text;
     clearTimeout(s._t);
     s._t = setTimeout(() => { s.textContent = ""; }, 1800);
   }
-  function sendFeedback(turn) {
+  function sendFeedback(turn, vote) {
     if (!ready || !turn.res) return;
     fetch(API, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ feedback: { vote: turn.fb, reason: turn.reason || "", q: turn.q, status: turn.res.status, band: turn.res.confidence ? turn.res.confidence.band : "" } }),
+      body: JSON.stringify({ feedback: { vote: vote || turn.fb, reason: turn.reason || "", q: turn.q, status: turn.res.status, band: turn.res.confidence ? turn.res.confidence.band : "" } }),
     }).catch(() => {});
   }
 })();

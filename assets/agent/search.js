@@ -43,6 +43,9 @@
     available: ["open", "roles", "relocate", "opportunity"],
     availability: ["open", "roles", "relocate"],
     contact: ["email", "linkedin", "talk"],
+    process: ["worked", "steps", "approach", "method"],
+    approach: ["worked", "steps", "process"],
+    workflow: ["worked", "steps", "process"],
     email: ["contact"],
     trust: ["confidence", "sources", "honest", "trusted"],
     hallucination: ["confidence", "sources", "grounded", "cites"],
@@ -63,6 +66,19 @@
     team: ["teams", "collaboration", "engineers"],
   };
 
+  // Questions whose answer has one home on the resume, whatever words they use. That passage goes
+  // first, and a short question of this kind reads fewer passages, so the model isn't handed
+  // look-alikes (the CE CoPilot "tool" is a machine, not software).
+  const INTENTS = [
+    [/\b(tools?|software|tech stack|stack|figma|framer|prototyping)\b/, "skills"],
+    [/\b(skills?|skillset|expertise|strengths?|good at|speciali[sz]\w*)\b/, "skills"],
+    [/\b(education|degree|university|college|school|graduat\w*|qualifications?)\b|(?<!case )\bstud(y|ied|ies)\b/, "education"],
+    [/\b(languages?|speak)\b/, "education"],
+    [/\b(awards?|recogni[sz]\w*|honou?rs?)\b/, "awards"],
+    [/\b(based|located|location|lives?|living|city|country|relocat\w*|where is he|where does he live)\b/, "profile"],
+    [/\b(open to|available|availability|hire|hiring|new roles?|looking for (a )?(job|role|work)|job hunting|relocat\w*)\b/, "profile"],
+    [/\b(contact|reach|email|linkedin|get in touch)\b/, "profile"],
+  ];
   const NOW = /\b(today|now|nowadays|currently|current|presently|these days|at the moment)\b|\bwhere (does|is) (he|indrajit) work/;
 
   const fold = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, "'");
@@ -70,7 +86,7 @@
   function stem(w) {
     if (w.length <= 3 || /\d/.test(w)) return w;
     return w.replace(/'s$/, "").replace(/ies$/, "y").replace(/(sses|xes|ches|shes)$/, (m) => m.slice(0, -2))
-      .replace(/([^s])s$/, "$1").replace(/(ing|ed)$/, "").replace(/(.)\1$/, "$1") || w;
+      .replace(/([^s])s$/, "$1").replace(/(ing|ed)$/, "").replace(/(.)\1$/, "$1").replace(/(..)e$/, "$1") || w;
   }
   function words(text) {
     return (fold(text).match(/[a-z0-9]+(?:[.,][0-9]+)?%?/g) || []);
@@ -82,11 +98,14 @@
   function keyTerms(query) {
     return [...new Set(tokens(query))];
   }
+  // the synonym list by stem, since the question's words are stemmed before they are looked up
+  const SYNS = new Map();
+  Object.entries(SYN).forEach(([k, v]) => { const t = stem(k); SYNS.set(t, [...(SYNS.get(t) || []), ...v]); });
   function expand(terms) {
     const out = new Map();
     terms.forEach((t) => {
       out.set(t, Math.max(out.get(t) || 0, 1));
-      (SYN[t] || []).forEach((s) => { const k = stem(s); if (!out.has(k)) out.set(k, 0.45); });
+      (SYNS.get(t) || []).forEach((s) => { const k = stem(s); if (!out.has(k)) out.set(k, 0.45); });
     });
     return out;
   }
@@ -112,6 +131,9 @@
       profile: first((p) => p.src === "resume" && p.section === "Profile"),
       summary: first((p) => p.src === "resume" && p.section === "Summary"),
       job: first((p) => p.src === "resume" && p.section === "Experience"),
+      skills: first((p) => p.src === "resume" && p.section === "Skills"),
+      education: first((p) => p.src === "resume" && p.section === "Education"),
+      awards: first((p) => p.src === "resume" && p.section === "Awards"),
     };
     return { docs, df, avg, n: docs.length, src, pick, byId: new Map(docs.map((d) => [d.p.id, d.p])) };
   }
@@ -133,15 +155,51 @@
     });
   }
 
+  const PROJECTS = [
+    ["zbrain", /\bz ?brain\b|\badmin console\b/],
+    ["ce-copilot", /\bce\b|\bco-?pilot\b/],
+    ["cash-app", /\bcash\b|\bremittances?\b/],
+    ["dhs-tutor", /\bdhs\b|\btutor\b/],
+    ["design-system", /\bdesign system\b/],
+  ];
+  // the one project a question names, if it names exactly one
+  function projectOf(q) {
+    const f = fold(q || "");
+    const hit = PROJECTS.filter(([, re]) => re.test(f)).map(([id]) => id);
+    return hit.length === 1 ? hit[0] : null;
+  }
+
   // Top passages for a question. `prev` (the visitor's previous question) adds a little weight, so a
   // follow-up like "and the results?" still lands on the same project.
   function search(idx, query, opts) {
     opts = opts || {};
-    const k = opts.k || 6;
-    const main = bm25(idx, expand(keyTerms(query)));
-    const prev = opts.prev ? bm25(idx, expand(keyTerms(opts.prev))) : null;
-    let rows = main.map((r, i) => ({ ...r, score: r.score + (prev ? 0.45 * prev[i].score : 0) }))
+    // a project's name picks the project (below); inside it, the other words pick the passage, so
+    // "success on CE CoPilot" finds its results, not every passage that repeats "CE CoPilot"
+    const named = projectOf(query);
+    const q = expand(keyTerms(query));
+    if (named) {
+      const name = new Set();
+      for (const m of fold(query).matchAll(new RegExp(PROJECTS.find(([id]) => id === named)[1].source, "g"))) tokens(m[0]).forEach((t) => name.add(t));
+      if ([...q.keys()].some((t) => q.get(t) === 1 && !name.has(t))) name.forEach((t) => { if (q.has(t)) q.set(t, 0.35); });
+    }
+    const main = bm25(idx, q);
+    // the previous question only steers a short follow-up ("and the results?"); a question that names
+    // a project, or says enough on its own, starts afresh
+    const own = keyTerms(query).length;
+    const pw = !opts.prev || named ? 0 : own <= 2 ? 0.45 : 0.2;
+    const prev = pw ? bm25(idx, expand(keyTerms(opts.prev))) : null;
+    let rows = main.map((r, i) => ({ ...r, score: r.score + (prev ? pw * prev[i].score : 0) }))
       .filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
+    // A question that names a project reads that project first: "success on CE CoPilot" is not about
+    // the cash app, whatever words they share. A follow-up that names none keeps the last one's project.
+    const was = named ? null : (opts.prev ? projectOf(opts.prev) : null);
+    if (named || was) {
+      const up = named ? 1.5 : 1.4, down = named ? 0.5 : 0.6, id = named || was;
+      rows = rows.map((r) => {
+        const s = (idx.src.get(idx.byId.get(r.id).src) || {});
+        return { ...r, score: r.score * (s.id === id ? up : s.kind === "Case study" ? down : 1) };
+      }).sort((a, b) => b.score - a.score);
+    }
     // "What does he do now?": his current job is in the hero and the resume, whatever words it uses
     if (NOW.test(fold(query))) {
       const best = rows.length ? rows[0].score : 1;
@@ -150,6 +208,15 @@
         rows = [{ ...r, score: best * 1.05 + i * 0.01 }, ...rows.filter((x) => x.id !== id)];
       });
     }
+    const intents = [...new Set(INTENTS.filter(([re]) => re.test(fold(query))).map(([, key]) => idx.pick[key]).filter(Boolean))];
+    if (intents.length) {
+      const best = rows.length ? rows[0].score : 1;
+      intents.slice().reverse().forEach((id, i) => {
+        const r = rows.find((x) => x.id === id) || { id, score: 0, hit: [] };
+        rows = [{ ...r, score: best * 1.1 + i * 0.01 }, ...rows.filter((x) => x.id !== id)];
+      });
+    }
+    const k = intents.length && keyTerms(query).length <= 3 ? Math.min(opts.k || 6, 4) : (opts.k || 6);
     const top = rows.length ? rows[0].score : 0;
     // Two case studies keep their client anonymous, and the resume names its clients. A passage from
     // one side is never read beside the other, so an answer can't tie a case study to a company: the
@@ -182,7 +249,13 @@
     if (!terms.length) return { found: 0, total: 0, ratio: 1 };
     const bag = new Set();
     ids.forEach((id) => { const p = idx.byId.get(id); if (p) tokens(`${(idx.src.get(p.src) || {}).title || ""} ${p.section} ${p.text}`).forEach((t) => bag.add(t)); });
-    const found = terms.filter((t) => bag.has(t) || (SYN[t] || []).some((s) => bag.has(stem(s)))).length;
+    // a word that found its passage by meaning ("based" -> his profile) is covered when that passage is read
+    const q = fold(query);
+    [...INTENTS, [NOW, "job"], [NOW, "home"], [NOW, "summary"]].forEach(([re, key]) => {
+      if (!ids.includes(idx.pick[key])) return;
+      for (const m of q.matchAll(new RegExp(re.source, "g"))) tokens(m[0]).forEach((t) => bag.add(t));
+    });
+    const found = terms.filter((t) => bag.has(t) || (SYNS.get(t) || []).some((s) => bag.has(stem(s)))).length;
     return { found, total: terms.length, ratio: found / terms.length };
   }
 
@@ -200,5 +273,5 @@
     return (start > 0 ? "… " : "") + text.slice(start, end).trim() + (end < text.length ? " …" : "");
   }
 
-  return { index, search, coverage, keyTerms, tokens, snippet, stem, fold };
+  return { index, search, coverage, keyTerms, tokens, snippet, stem, fold, projectOf };
 });
