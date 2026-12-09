@@ -9,11 +9,11 @@
 <script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var h=sessionStorage.getItem('ptHop');sessionStorage.removeItem('ptHop');var p=h?h.split('|'):0;if(p&&p.length==2&&Date.now()-(+p[1])<3000){var r=document.documentElement;r.setAttribute('data-pt',p[0]);r.classList.add('pt-held');setTimeout(function(){if(r.classList.contains('pt-held')){r.classList.remove('pt-held');r.removeAttribute('data-pt')}},6000)}}}catch(e){}</script>
 <script src="assets/page-transition.js?v=8" defer></script>
 <title>AR Cash App | Cash application case study</title>
-<meta name="description" content="Case study: the AR Cash App, a workbench where a global healthcare company’s accounts receivable team checks what its AI and bots matched, resolves what they couldn’t, and teaches the extraction to read remittances.">
+<meta name="description" content="Case study: the AR Cash App, where a global healthcare company’s finance team checks the payments its AI and bots matched, sorts out the ones they couldn’t, and teaches the AI to find details it missed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indrajit Sasmal">
 <meta property="og:title" content="AR Cash App | Cash application case study">
-<meta property="og:description" content="Case study: the AR Cash App, a workbench where a global healthcare company’s accounts receivable team checks what its AI and bots matched, resolves what they couldn’t, and teaches the extraction to read remittances.">
+<meta property="og:description" content="Case study: the AR Cash App, where a global healthcare company’s finance team checks the payments its AI and bots matched, sorts out the ones they couldn’t, and teaches the AI to find details it missed.">
 <meta property="og:url" content="https://indrajit.work/cash-app">
 <meta property="og:image" content="https://indrajit.work/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Portfolio27. Indrajit Sasmal, Product Designer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AR Cash App | Cash application case study">
-<meta name="twitter:description" content="Case study: the AR Cash App, a workbench where a global healthcare company’s accounts receivable team checks what its AI and bots matched, resolves what they couldn’t, and teaches the extraction to read remittances.">
+<meta name="twitter:description" content="Case study: the AR Cash App, where a global healthcare company’s finance team checks the payments its AI and bots matched, sorts out the ones they couldn’t, and teaches the AI to find details it missed.">
 <meta name="twitter:image" content="https://indrajit.work/og-image.jpg">
 <meta name="twitter:image:alt" content="Portfolio27. Indrajit Sasmal, Product Designer">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
@@ -1904,19 +1904,19 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
   <section class="hero" id="top">
     <a class="back" href="/#work-cash-app"><span aria-hidden="true">←</span><span>Back to work</span></a>
     <div class="hero__copy reveal">
-      <h1>AR Cash App: a workbench for the payments the bots can’t clear</h1>
-      <p class="summary">A global healthcare company’s AI and bots clear the easy payments. I designed the workbench where its accounts receivable team checks what they matched, resolves what they couldn’t, and teaches them to read remittances better. It’s live in 36 countries.</p>
+      <h1>AR Cash App: where finance teams sort out the payments the bots can’t match</h1>
+      <p class="summary">At a global healthcare company, AI and bots match the easy payments to their invoices. I designed the app where the finance team checks that work, sorts out the payments the bots couldn’t match, and teaches the AI to find details it missed. It’s live in 36 countries.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Product designer</dd></div>
-        <div><dt>Team</dt><dd>Business analyst, the client’s AR team, developers</dd></div>
-        <div><dt>Users</dt><dd>AR analysts and team leads</dd></div>
+        <div><dt>Team</dt><dd>Business analyst, the client’s finance team, developers</dd></div>
+        <div><dt>Users</dt><dd>Accounts receivable analysts and team leads</dd></div>
         <div><dt>Platform</dt><dd>Enterprise web app</dd></div>
         <div><dt>Status</dt><dd>Live in 36 countries</dd></div>
         <div><dt>Timeline</dt><dd>8 months, 2025 – 2026</dd></div>
       </dl>
     </div>
     <figure class="z-hero-img reveal">
-      <img srcset="assets/banners/cashapp-800w.webp?v=3 800w, assets/banners/cashapp-1400w.webp?v=3 1400w, assets/banners/cashapp.webp?v=3 2400w" sizes="(max-width: 900px) 100vw, 1300px" src="assets/banners/cashapp.webp?v=3" width="2400" height="1455" fetchpriority="high" alt="The AR Cash App in a browser window: an item’s record with the payment card, the recommended action and the invoices tab">
+      <img srcset="assets/banners/cashapp-800w.webp?v=3 800w, assets/banners/cashapp-1400w.webp?v=3 1400w, assets/banners/cashapp.webp?v=3 2400w" sizes="(max-width: 900px) 100vw, 1300px" src="assets/banners/cashapp.webp?v=3" width="2400" height="1455" fetchpriority="high" alt="The AR Cash App in a browser window: a payment’s page with its summary, the suggested action and the invoices tab">
     </figure>
   </section>
 
@@ -1939,7 +1939,7 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
         <ul class="toc__sub">
           <li><a href="#rules">Design principles</a></li>
           <li><a href="#pipeline">How a payment flows</a></li>
-          <li><a href="#anatomy">The record</a></li>
+          <li><a href="#anatomy">The payment page</a></li>
           <li><a href="#iterating">Design decisions</a></li>
           <li><a href="#flow">Workflow design</a></li>
           <li><a href="#hitl">Human in the loop</a></li>
@@ -1968,21 +1968,21 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
     <div class="z-story reveal">
       <a class="z-story__col" href="#identify">
         <span class="z-story__kick"><span class="z-ic z-ic--warn"><svg><use href="#z-coins"/></svg></span>01 · The problem</span>
-        <h3>Cash that arrives isn’t cash that’s applied</h3>
+        <h3>Money arrived, but not what it was paying for</h3>
         <ul class="z-ticks">
-          <li>Details sit in a separate email or PDF</li>
+          <li>What it pays for comes separately, in an email or PDF</li>
           <li>Part payments and deductions rarely add up</li>
-          <li>Matched by hand, the queue only grew</li>
+          <li>Matched by hand, the pile only grew</li>
         </ul>
         <span class="z-go">Read the problem <svg><use href="#z-arrow"/></svg></span>
       </a>
       <a class="z-story__col z-story__col--mine" href="#design">
         <span class="z-story__kick"><span class="z-ic"><svg><use href="#z-scale"/></svg></span>02 · What I designed</span>
-        <h3>One workbench to check, resolve and teach</h3>
+        <h3>One app to check the bots, fix what they missed and teach the AI</h3>
         <ul class="z-jobs">
-          <li><b>Check</b><span>What the AI matched and the bot posted</span></li>
-          <li><b>Resolve</b><span>Each exception with every source side by side</span></li>
-          <li><b>Teach</b><span>The extraction, instead of retyping what it missed</span></li>
+          <li><b>Check</b><span>What the AI matched and the bot recorded</span></li>
+          <li><b>Fix</b><span>Each payment the bots couldn’t match, with every detail side by side</span></li>
+          <li><b>Teach</b><span>The AI where to look, instead of retyping what it missed</span></li>
         </ul>
         <span class="z-go">See the design <svg><use href="#z-arrow"/></svg></span>
       </a>
@@ -1990,8 +1990,8 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
         <span class="z-story__kick"><span class="z-ic"><svg><use href="#z-check"/></svg></span>03 · Where it stands</span>
         <h3><span class="live">Live in 36 countries</span></h3>
         <dl class="z-nums">
-          <div><dt>Half</dt><dd>the ambiguous AR exceptions, 28% down to 14%</dd></div>
-          <div><dt>161</dt><dd>company codes live</dd></div>
+          <div><dt>Half</dt><dd>the share of unclear exceptions, 28% down to 14%</dd></div>
+          <div><dt>161</dt><dd>company codes live, each a separate set of books</dd></div>
         </dl>
         <span class="z-go">See the impact <svg><use href="#z-arrow"/></svg></span>
       </a>
@@ -2000,35 +2000,35 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
 
   <!-- 01 IDENTIFY -->
   <section class="act" id="identify" aria-labelledby="a-identify">
-    <header class="act__head reveal"><p class="act__label">01 · Identify</p><h2 class="act__title" id="a-identify">The money, the bots and the people</h2></header>
+    <header class="act__head reveal"><p class="act__label">01 · Identify</p><h2 class="act__title" id="a-identify">Payments came in without the details to match them</h2></header>
 
     <section class="sec" id="sides" aria-labelledby="s-sides">
       <header class="head col reveal">
-        <h2 id="s-sides">Bots match. People decide the rest.</h2>
-        <p>The AI reads every bank line and remittance and matches them to invoices, and an RPA bot posts the clean matches in SAP. Everything they can’t settle lands in the workbench I designed.</p>
+        <h2 id="s-sides">The bots match what they can. People sort out the rest.</h2>
+        <p>The AI reads each bank payment and the customer’s payment note, which says what it covers, and matches them to invoices. A bot then records the clear matches in SAP, the company’s finance system. Every payment they can’t match, which finance calls an exception, comes to the app I designed.</p>
       </header>
       <div class="z-sides reveal">
         <div class="z-side">
           <span class="z-ic z-ic--muted"><svg><use href="#z-spark"/></svg></span>
-          <span class="z-side__kicker">The bots · AI and RPA</span>
-          <h3>Read, match and post the payments that add up</h3>
-          <span class="z-side__who"><svg><use href="#z-blocks"/></svg>Built by the client’s automation</span>
+          <span class="z-side__kicker">The bots · AI and automation</span>
+          <h3>Read, match and record the payments that add up</h3>
+          <span class="z-side__who"><svg><use href="#z-blocks"/></svg>Built by our team</span>
         </div>
         <span class="z-sides__link" aria-hidden="true"><svg><use href="#z-arrow"/></svg></span>
         <div class="z-side z-side--mine">
           <span class="z-ic"><svg><use href="#z-scale"/></svg></span>
-          <span class="z-side__kicker">The workbench</span>
-          <h3>Analysts check, resolve and teach what the bots couldn’t</h3>
+          <span class="z-side__kicker">The app</span>
+          <h3>Analysts check the bots’ work and sort out what they couldn’t</h3>
           <span class="z-side__who"><svg><use href="#z-person"/></svg>Designed by me</span>
         </div>
       </div>
       <div class="z-row reveal">
         <h3 class="z-row__label">What analysts do in it</h3>
         <div class="z-row__body z-items z-items--4in3">
-          <div class="z-item"><span class="z-ic"><svg><use href="#z-clock"/></svg></span><h4>Work the queue</h4><p>Open items, counted by how long they have waited.</p></div>
-          <div class="z-item"><span class="z-ic"><svg><use href="#z-doc"/></svg></span><h4>Read the evidence</h4><p>Invoices, bank line, remittance and deductions, side by side.</p></div>
-          <div class="z-item"><span class="z-ic"><svg><use href="#z-check"/></svg></span><h4>Decide</h4><p>Confirm or override what the AI recommends.</p></div>
-          <div class="z-item"><span class="z-ic"><svg><use href="#z-refresh"/></svg></span><h4>Teach</h4><p>Show the extraction where to look when it misses a field.</p></div>
+          <div class="z-item"><span class="z-ic"><svg><use href="#z-clock"/></svg></span><h4>Work the queue</h4><p>Waiting payments, counted by how long they’ve waited.</p></div>
+          <div class="z-item"><span class="z-ic"><svg><use href="#z-doc"/></svg></span><h4>See every detail</h4><p>The invoices, the bank payment, the payment note and any deductions, side by side.</p></div>
+          <div class="z-item"><span class="z-ic"><svg><use href="#z-check"/></svg></span><h4>Decide</h4><p>Accept the AI’s suggestion or choose another.</p></div>
+          <div class="z-item"><span class="z-ic"><svg><use href="#z-refresh"/></svg></span><h4>Teach</h4><p>Show the AI where to look when it misses a detail.</p></div>
         </div>
       </div>
     </section>
@@ -2040,45 +2040,37 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       </header>
       <div class="z-rows reveal">
         <div class="z-row">
-          <h3 class="z-row__label">My role</h3>
+          <h3 class="z-row__label">What I owned</h3>
           <dl class="z-row__body z-who z-team">
-            <div><dt>What I owned</dt><dd>The product design of the Cash Application portal, end to end, as its only designer.</dd></div>          </dl>
+            <div><dt>Product design</dt><dd>The whole app, end to end: its flows, screens and states.</dd></div>          </dl>
         </div>
         <div class="z-row">
-          <h3 class="z-row__label">My part</h3>
-          <ol class="z-row__body z-steps5" aria-label="My part, in order">
-            <li><b>01</b>Learn the flow</li>
+          <h3 class="z-row__label">What I did, step by step</h3>
+          <ol class="z-row__body z-steps5" aria-label="What I did, in order">
+            <li><b>01</b>Learn how payments are matched</li>
             <li><b>02</b>Wireframes</li>
-            <li><b>03</b>The record</li>
-            <li><b>04</b>States</li>
-            <li><b>05</b>Handoff</li>
+            <li><b>03</b>The payment page</li>
+            <li><b>04</b>Loading, error and empty screens</li>
+            <li><b>05</b>Hand off to developers</li>
           </ol>
         </div>
         <div class="z-row">
           <h3 class="z-row__label">Where the requirements came from</h3>
           <div class="z-row__body z-items z-source">
-            <div class="z-item"><h4>Our business analyst</h4><p>Requirements came through our business analyst.</p></div>
-            <div class="z-item"><h4>The AR team</h4><p>Calls with the client’s AR team, who clear these payments every day.</p></div>
-            <div class="z-item"><h4>The bots</h4><p>What the AI can read and the RPA bot can post set the edges of the design.</p></div>
+            <div class="z-item"><h4>Our business analyst</h4><p>Gathered the requirements and was our link to the client.</p></div>
+            <div class="z-item"><h4>The client’s finance team</h4><p>Calls with the people who match these payments every day, on how they do it now and what goes wrong.</p></div>
+            <div class="z-item"><h4>The bots</h4><p>What the AI could read and the bot could record decided what the design had to cover.</p></div>
           </div>
         </div>
         <div class="z-row">
-          <h3 class="z-row__label">What I had to learn</h3>
+          <h3 class="z-row__label">The finance basics I had to learn</h3>
           <div class="z-row__body">
             <div class="z-items">
-              <div class="z-item"><h4>Cash application</h4><p>How a payment is cleared against open invoices.</p><span class="z-chips"><i>SAP</i><i>Clearing</i><i>On account</i></span></div>
-              <div class="z-item"><h4>Why payments don’t add up</h4><p>The usual reasons a payment falls short.</p><span class="z-chips"><i>Part payments</i><i>Deductions</i><i>Bank charges</i></span></div>
-              <div class="z-item"><h4>What the bots can do</h4><p>Where reading and posting stop and a person starts.</p><span class="z-chips"><i>Extraction</i><i>RPA</i><i>Exceptions</i></span></div>
+              <div class="z-item"><h4>Cash application</h4><p>How a payment is matched to the invoices it pays and recorded in SAP.</p><span class="z-chips"><i>SAP</i><i>Clearing</i><i>On account</i></span></div>
+              <div class="z-item"><h4>Why payments don’t add up</h4><p>The usual reasons a payment comes in short.</p><span class="z-chips"><i>Part payments</i><i>Deductions</i><i>Bank charges</i></span></div>
+              <div class="z-item"><h4>What the bots can do</h4><p>Where the AI and the bot stop and a person takes over.</p><span class="z-chips"><i>Extraction</i><i>RPA</i><i>Exceptions</i></span></div>
             </div>
           </div>
-        </div>
-        <div class="z-row">
-          <h3 class="z-row__label">Who I worked with</h3>
-          <dl class="z-row__body z-who z-team">
-            <div><dt>Business analyst</dt><dd>Requirements, and the link to the client.</dd></div>
-            <div><dt>The client’s AR team</dt><dd>How payments are cleared today, and what goes wrong.</dd></div>
-            <div><dt>Developers</dt><dd>Built the workbench from the handoff.</dd></div>
-          </dl>
         </div>
       </div>
     </section>
@@ -2087,14 +2079,14 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       <div class="quote quote--card wide reveal">
         <div class="col">
           <span class="kicker">Why it mattered</span>
-          <h2 id="s-problem" class="quote__line">Unapplied cash is money the company has but can’t use.</h2>
-          <p class="quote__sub">In the products business this tool served, customers took about three months on average to pay. Every payment left unapplied keeps an invoice open, pushes that number up and holds up the month-end close.</p>
+          <h2 id="s-problem" class="quote__line">A payment no one can match is money the company has but can’t use.</h2>
+          <p class="quote__sub">In the products business this app served, customers took about three months on average to pay. Every payment left unmatched keeps an invoice open, makes that wait look longer and holds up closing the books at month end.</p>
         </div>
       </div>
       <div class="z-row reveal">
-        <h3 class="z-row__label">What the AR team was up against</h3>
+        <h3 class="z-row__label">What the finance team was up against</h3>
         <dl class="z-row__body z-who z-team">
-          <div><dt>Two halves of one payment</dt><dd>The money arrives as a bank line; its details often come separately, in an email, a PDF or a note to payee.</dd></div>
+          <div><dt>Two halves of one payment</dt><dd>The money arrives as a line on the bank statement. What it pays for often comes separately, in an email, a PDF or a short note on the transfer.</dd></div>
           <div><dt>Numbers that don’t add up</dt><dd>Part payments, deductions and bank charges rarely match on the first try.</dd></div>
           <div><dt>A queue that only grew</dt><dd>Matched by hand, the work kept piling up.</dd></div>
         </dl>
@@ -2103,8 +2095,8 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
         <h3 class="z-row__label">The scale of it, every month</h3>
         <dl class="z-row__body z-who z-team">
           <div><dt>~600</dt><dd>payments.</dd></div>
-          <div><dt>4–5K</dt><dd>remittance emails.</dd></div>
-          <div><dt>~2,000</dt><dd>transactions.</dd></div>
+          <div><dt>4–5K</dt><dd>emails saying what a payment covers.</dd></div>
+          <div><dt>~2,000</dt><dd>invoices cleared.</dd></div>
         </dl>
       </div>
     </section>
@@ -2112,120 +2104,120 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
 
   <!-- 02 DESIGN -->
   <section class="act" id="design" aria-labelledby="a-design">
-    <header class="act__head reveal"><p class="act__label">02 · Design</p><h2 class="act__title" id="a-design">Four rules, one record, a person with the last word</h2></header>
+    <header class="act__head reveal"><p class="act__label">02 · Design</p><h2 class="act__title" id="a-design">Designed so a person decides everything the bots can’t</h2></header>
 
     <section class="sec" id="rules" aria-labelledby="s-rules">
       <header class="head col reveal">
         <h2 id="s-rules">Four rules behind every screen</h2>
-        <p>Everything in the workbench follows from these four. The last column shows where each one appears.</p>
+        <p>Everything in the app follows from these four. The last column shows where each one appears.</p>
       </header>
       <div class="z-table reveal" role="table" aria-label="The four rules">
         <div class="z-table__row z-table__row--head" role="row"><span role="columnheader">Rule</span><span role="columnheader">What it means</span><span role="columnheader">Where you see it</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>01</b>Bots match, people decide</span><span role="cell">Only what the bots can’t settle reaches a person, sorted by what’s at risk.</span><a role="cell" href="#step-1">Step 01<span>Find it in the queue</span></a></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>02</b>Every source on one page</span><span role="cell">An exception can only be solved with its evidence in view.</span><a role="cell" href="#step-2">Step 02<span>Read every source</span></a></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>03</b>The AI recommends, a person decides</span><span role="cell">Nothing posts until an analyst confirms or overrides it, and every step is on the record.</span><a role="cell" href="#step-3">Step 03<span>Decide</span></a></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>04</b>Teach, don’t retype</span><span role="cell">When the extraction misses a field, the analyst shows it where to look.</span><a role="cell" href="#feedback">The fix<span>AI feedback</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>01</b>People only see what the bots can’t settle</span><span role="cell">Payments that match go through on their own. The rest reach a person, counted by how long they’ve waited.</span><a role="cell" href="#step-1">Step 01<span>Find it in the queue</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>02</b>Everything about a payment on one page</span><span role="cell">No one can sort out a payment without all its details in view.</span><a role="cell" href="#step-2">Step 02<span>See every detail</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>03</b>Nothing is recorded without a person’s OK</span><span role="cell">The AI suggests, and nothing reaches SAP until an analyst accepts or changes it. Every step is logged.</span><a role="cell" href="#step-3">Step 03<span>Decide</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>04</b>Teach the AI, don’t retype</span><span role="cell">When the AI misses a detail, the analyst shows it where to look.</span><a role="cell" href="#feedback">The fix<span>Teaching the AI</span></a></div>
       </div>
     </section>
 
     <section class="sec" id="pipeline" aria-labelledby="s-pipeline">
       <header class="head col reveal">
         <h2 id="s-pipeline">How a payment flows</h2>
-        <p>Every payment takes one of two paths, and both end on the record.</p>
+        <p>Every payment takes one of two paths, and both end up in SAP with a full history.</p>
       </header>
       <div class="ca-flow wide reveal">
         <div class="ca-flow__node">
           <span class="z-ic"><svg><use href="#z-inbox"/></svg></span>
           <h3>Payment arrives</h3>
-          <p>A bank line, and a remittance email with its attachment.</p>
+          <p>The money shows up at the bank, and an email says what it covers.</p>
         </div>
         <span class="ca-flow__arrow" aria-hidden="true"></span>
         <div class="ca-flow__node">
           <span class="z-ic"><svg><use href="#z-spark"/></svg></span>
           <h3>The AI reads and matches</h3>
-          <p>Extracts invoice numbers and amounts, checks them against SAP, and names any exception.</p>
+          <p>Finds the invoice numbers and amounts, checks them against SAP, and flags anything that doesn’t fit.</p>
         </div>
         <span class="ca-flow__fork" aria-hidden="true"></span>
         <div class="ca-flow__paths">
           <div class="ca-flow__path">
-            <span class="ca-flow__tag">Clean match</span>
-            <ol><li>The RPA bot posts it in SAP</li><li>It comes back for a quick yes or no</li></ol>
+            <span class="ca-flow__tag">Clear match</span>
+            <ol><li>The bot records it in SAP</li><li>An analyst gives it a quick yes or no</li></ol>
           </div>
           <div class="ca-flow__path ca-flow__path--mine">
-            <span class="ca-flow__tag">Exception · the workbench</span>
-            <ol><li>Reaches an analyst with a recommended action</li><li>The analyst decides, and the bot posts it</li></ol>
+            <span class="ca-flow__tag">No clear match · the app</span>
+            <ol><li>Goes to an analyst with a suggested action</li><li>The analyst decides, and the bot records it</li></ol>
           </div>
         </div>
         <span class="ca-flow__join" aria-hidden="true"></span>
         <div class="ca-flow__node ca-flow__node--end">
           <span class="z-ic"><svg><use href="#z-receipt"/></svg></span>
-          <h3>On the record</h3>
-          <p>Posted in SAP, with every change, who made it and what it was before.</p>
+          <h3>Recorded in SAP</h3>
+          <p>With every change, who made it and what it was before.</p>
         </div>
       </div>
     </section>
 
     <section class="sec" id="anatomy" aria-labelledby="s-anatomy">
       <header class="head col reveal">
-        <h2 id="s-anatomy">Every source for one payment, on one page</h2>
-        <p>The left of the record sums up the payment and holds the decision. Six tabs on the right carry the evidence. Each part answers one question an analyst has.</p>
+        <h2 id="s-anatomy">Everything about one payment, on one page</h2>
+        <p>The payment page sums up the payment and holds the decision on the left. Six tabs on the right hold the details. Each part answers one question an analyst has.</p>
       </header>
       <div class="z-ia ca-ia reveal">
-        <div class="z-ia__root"><svg><use href="#z-doc"/></svg>One item’s record</div>
+        <div class="z-ia__root"><svg><use href="#z-doc"/></svg>One payment’s page</div>
         <div class="z-ia__groups">
-          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-card"/></svg></span><h3>The payment</h3><p class="z-ia__q">What came in?</p><ul><li>Payment and full amount</li><li>Check and document numbers</li><li>Bot error and exception</li><li>Linked payments</li></ul></div>
-          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-layers"/></svg></span><h3>Six sources</h3><p class="z-ia__q">What does the evidence say?</p><ul><li>Invoices from SAP</li><li>Bank transaction</li><li>Remittance advice</li><li>Deductions and bank expenses</li><li>What the bot will post</li><li>History</li></ul></div>
-          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-scale"/></svg></span><h3>The decision</h3><p class="z-ia__q">What should happen?</p><ul><li>Recommended action</li><li>Send email</li><li>Comments</li></ul></div>
-          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-coins"/></svg></span><h3>Totals</h3><p class="z-ia__q">Does it reconcile?</p><ul><li>Invoice amount in SAP</li><li>Expected payment</li><li>Remittance amount</li><li>Residual and bank difference</li></ul></div>
+          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-card"/></svg></span><h3>The payment</h3><p class="z-ia__q">What came in?</p><ul><li>Amount paid and full amount</li><li>Check and document numbers</li><li>Bot errors and problems found</li><li>Linked payments</li></ul></div>
+          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-layers"/></svg></span><h3>Six tabs of detail</h3><p class="z-ia__q">What do the details say?</p><ul><li>Invoices from SAP</li><li>The bank payment</li><li>The customer’s payment note</li><li>Deductions and bank charges</li><li>What the bot will record</li><li>History</li></ul></div>
+          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-scale"/></svg></span><h3>The decision</h3><p class="z-ia__q">What should happen?</p><ul><li>Suggested action</li><li>Email the customer</li><li>Comments</li></ul></div>
+          <div class="z-ia__group"><span class="z-ic"><svg><use href="#z-coins"/></svg></span><h3>Totals</h3><p class="z-ia__q">Do the numbers add up?</p><ul><li>Invoice amount in SAP</li><li>Expected payment</li><li>Amount in the payment note</li><li>Amount left over and bank difference</li></ul></div>
         </div>
       </div>
     </section>
 
     <section class="sec" id="iterating" aria-labelledby="s-iter">
       <header class="head col reveal">
-        <h2 id="s-iter">Four calls that shaped the workbench</h2>
+        <h2 id="s-iter">Four decisions that shaped the app</h2>
         <p>Two about trusting the bots, two about fitting more on one page.</p>
       </header>
 
       <article class="z-dec reveal">
-        <header class="z-dec__head"><span class="z-dec__num">Decision 01</span><h3>Should the AI post an exception on its own?</h3></header>
+        <header class="z-dec__head"><span class="z-dec__num">Decision 01</span><h3>Should the AI record an unmatched payment on its own?</h3></header>
         <figure class="ca-shot"><div class="ca-shot__well"><img src="assets/cashapp/rec-action.webp?v=1" width="594" height="470" loading="lazy" alt="Send email to the collection team or the customer, then select recommended action, with Post to RPA preselected over Post manually and Post on account, a comment field and Submit."></div></figure>
         <dl class="z-dec__rows">
-          <div><dt>Options we looked at</dt><dd>The AI posts on its own; the AI recommends and an analyst confirms; analysts choose with no recommendation.</dd></div>
-          <div><dt>What I chose</dt><dd>It recommends. The AI preselects how to post, through the bot, manually or on account, and nothing moves until the analyst submits, with room to say why when they choose differently.</dd></div>
-          <div><dt>Why</dt><dd>In finance, a posting nobody can explain is a problem, however right it turns out to be.</dd></div>
-          <div><dt>What it cost</dt><dd>Speed. Every exception waits for a person, even when the AI’s pick was right.</dd></div>
+          <div><dt>Options we looked at</dt><dd>The AI records it on its own; the AI suggests and an analyst confirms; analysts choose with no suggestion.</dd></div>
+          <div><dt>What I chose</dt><dd>It suggests. The AI preselects how to record it, through the bot, by hand or held on the customer’s account, and nothing moves until the analyst submits, with room to say why when they choose differently.</dd></div>
+          <div><dt>Why</dt><dd>In finance, an entry nobody can explain is a problem, however right it turns out to be.</dd></div>
+          <div><dt>What it cost</dt><dd>Speed. Every unmatched payment waits for a person, even when the AI’s pick was right.</dd></div>
         </dl>
       </article>
 
       <article class="z-dec reveal">
-        <header class="z-dec__head"><span class="z-dec__num">Decision 02</span><h3>What happens to what the bot already posted?</h3></header>
+        <header class="z-dec__head"><span class="z-dec__num">Decision 02</span><h3>Should someone check what the bot records on its own?</h3></header>
         <figure class="ca-shot"><div class="ca-shot__well"><img src="assets/cashapp/autopost-review-crop.webp?v=1" width="920" height="710" loading="lazy" alt="An auto-posted item open for review: its summary, the remittance advice it was posted against, and Reject or Approve under the question of whether it was a regular clearing."></div></figure>
         <dl class="z-dec__rows">
-          <div><dt>Options we looked at</dt><dd>Trust what the bot posted; spot-check a sample; send every auto-posted item back for a yes or no.</dd></div>
-          <div><dt>What I chose</dt><dd>It comes back for a quick yes or no. A rejected item goes back to manual review instead of standing in SAP unchecked.</dd></div>
-          <div><dt>Why</dt><dd>A bot posting that nobody looked at is the same risk as one nobody can explain.</dd></div>
-          <div><dt>What it cost</dt><dd>A second queue. Analysts review items the bot already cleared, on top of the exceptions.</dd></div>
+          <div><dt>Options we looked at</dt><dd>Trust what the bot recorded; spot-check a sample; send everything it recorded back for a yes or no.</dd></div>
+          <div><dt>What I chose</dt><dd>Everything comes back for a quick yes or no. A rejected one goes back to an analyst instead of sitting in SAP unchecked.</dd></div>
+          <div><dt>Why</dt><dd>An entry nobody looked at is as risky as one nobody can explain.</dd></div>
+          <div><dt>What it cost</dt><dd>A second queue. Analysts review payments the bot already recorded, on top of the unmatched ones.</dd></div>
         </dl>
       </article>
 
       <article class="z-dec reveal">
-        <header class="z-dec__head"><span class="z-dec__num">Decision 03</span><h3>How much can the payment card hold?</h3></header>
+        <header class="z-dec__head"><span class="z-dec__num">Decision 03</span><h3>How much can the payment summary hold?</h3></header>
         <div class="iter z-compare">
           <div class="z-compare__item">
-            <div class="well"><img class="ba__img" src="assets/cashapp/card-before.webp?v=1" width="587" height="445" loading="lazy" alt="The first payment card: customer name and CAN, one amount, and nine details from check number to linked payment."></div>
+            <div class="well"><img class="ba__img" src="assets/cashapp/card-before.webp?v=1" width="587" height="445" loading="lazy" alt="The first payment summary: customer name and CAN, one amount, and nine details from check number to linked payment."></div>
             <p class="z-compare__cap"><span class="z-tag">First</span>One amount, nine details</p>
           </div>
           <div class="z-compare__item">
-            <div class="well"><img class="ba__img" src="assets/cashapp/card-after.webp?v=1" width="587" height="606" loading="lazy" alt="The final payment card: the payment amount and the full amount at the top, an Updated manually flag, and thirteen details, with edit icons on the fields an analyst can change and a +3 beside the linked payment."></div>
+            <div class="well"><img class="ba__img" src="assets/cashapp/card-after.webp?v=1" width="587" height="606" loading="lazy" alt="The final payment summary: the payment amount and the full amount at the top, an Updated manually flag, and thirteen details, with edit icons on the fields an analyst can change and a +3 beside the linked payment."></div>
             <p class="z-compare__cap"><span class="z-tag z-tag--now">Now</span>Two amounts, thirteen details</p>
           </div>
         </div>
         <dl class="z-dec__rows">
-          <div><dt>Options we looked at</dt><dd>Split the card into sections; move the extra details into a tab; keep one card of label and value rows.</dd></div>
-          <div><dt>Why it changed</dt><dd>As the project went on, the card took on a second amount, a manual-update flag, a follow-up date, and matching and discount sources. All of it had to stay beside the decision, so the analyst never leaves the record to check a detail.</dd></div>
+          <div><dt>Options we looked at</dt><dd>Split the summary into sections; move the extra details into a tab; keep one list of label and value rows.</dd></div>
+          <div><dt>Why it changed</dt><dd>As the project went on, the summary took on a second amount, a flag for manual updates, a follow-up date, and where the match and the discount came from. All of it had to stay beside the decision, so the analyst never leaves the page to check a detail.</dd></div>
           <div><dt>How it holds</dt><dd>The amounts stay pinned at the top, every other detail is one label and value row, a pencil marks what can be changed, and further linked payments fold into +3.</dd></div>
-          <div><dt>What it cost</dt><dd>A denser card, one that has to be scanned rather than read at a glance.</dd></div>
+          <div><dt>What it cost</dt><dd>A denser summary, one that has to be scanned rather than read at a glance.</dd></div>
         </dl>
       </article>
 
@@ -2233,95 +2225,95 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
         <header class="z-dec__head"><span class="z-dec__num">Decision 04</span><h3>Where do deductions and bank charges go?</h3></header>
         <div class="iter z-compare">
           <div class="z-compare__item">
-            <div class="well"><img class="ba__img" src="assets/cashapp/iter-before.webp?v=1" width="1130" height="640" loading="lazy" alt="The first version of the record’s tabs: invoices, bank transaction details, remittance advice, RPA input and history, with the invoice table below."></div>
+            <div class="well"><img class="ba__img" src="assets/cashapp/iter-before.webp?v=1" width="1130" height="640" loading="lazy" alt="The first version of the payment page’s tabs: invoices, bank transaction details, remittance advice, RPA input and history, with the invoice table below."></div>
             <p class="z-compare__cap"><span class="z-tag">First</span>Five tabs, no place for them</p>
           </div>
           <div class="z-compare__item">
-            <div class="well"><img class="ba__img" src="assets/cashapp/iter-after.webp?v=1" width="1130" height="640" loading="lazy" alt="The record with a sixth tab, deductions and bank expenses: the payment amount before tax, the bank expense applied, and each deduction or tax with its amount and whether it applies."></div>
-            <p class="z-compare__cap"><span class="z-tag z-tag--now">Now</span>A sixth tab, editable before posting</p>
+            <div class="well"><img class="ba__img" src="assets/cashapp/iter-after.webp?v=1" width="1130" height="640" loading="lazy" alt="The payment page with a sixth tab, deductions and bank expenses: the payment amount before tax, the bank expense applied, and each deduction or tax with its amount and whether it applies."></div>
+            <p class="z-compare__cap"><span class="z-tag z-tag--now">Now</span>A sixth tab, editable before the bot records it</p>
           </div>
         </div>
         <dl class="z-dec__rows">
           <div><dt>Options we looked at</dt><dd>Fold deductions into the invoices tab; show them only on short payments; give them a tab of their own.</dd></div>
-          <div><dt>Why it changed</dt><dd>A short payment is often explained by exactly these, so the analyst needs to check and correct them before the bot posts.</dd></div>
-          <div><dt>What it cost</dt><dd>One more tab on every record, even the many with no deductions at all.</dd></div>
+          <div><dt>Why it changed</dt><dd>A short payment is often explained by exactly these, so the analyst needs to check and correct them before the bot records it.</dd></div>
+          <div><dt>What it cost</dt><dd>One more tab on every payment page, even the many with no deductions at all.</dd></div>
         </dl>
       </article>
     </section>
 
     <section class="sec" id="flow" aria-labelledby="s-flow">
       <header class="head col reveal">
-        <h2 id="s-flow">An exception, start to finish</h2>
-        <p>Four moments from one analyst’s exception, from the queue to the trail it leaves.</p>
+        <h2 id="s-flow">One unmatched payment, start to finish</h2>
+        <p>Four moments in an analyst’s work on one payment, from the queue to the history it leaves.</p>
       </header>
       <ol class="z-flow z-flow--4 reveal">
         <li><a href="#step-1"><span class="z-ic"><svg><use href="#z-clock"/></svg></span><b>01</b>Find it in the queue</a></li>
-        <li><a href="#step-2"><span class="z-ic"><svg><use href="#z-layers"/></svg></span><b>02</b>Read every source</a></li>
-        <li><a href="#step-3"><span class="z-ic"><svg><use href="#z-scale"/></svg></span><b>03</b>Decide and reach out</a></li>
-        <li><a href="#step-4"><span class="z-ic"><svg><use href="#z-receipt"/></svg></span><b>04</b>Keep the trail</a></li>
+        <li><a href="#step-2"><span class="z-ic"><svg><use href="#z-layers"/></svg></span><b>02</b>See every detail</a></li>
+        <li><a href="#step-3"><span class="z-ic"><svg><use href="#z-scale"/></svg></span><b>03</b>Decide, and ask the customer if needed</a></li>
+        <li><a href="#step-4"><span class="z-ic"><svg><use href="#z-receipt"/></svg></span><b>04</b>Keep a history of every change</a></li>
       </ol>
 
       <div class="cgroup col reveal" id="step-1">
         <span class="kicker">Step 01</span>
         <h3>Find it in the queue</h3>
-        <p>Open items are counted by how long they have waited. Fourteen filters narrow them by region, company code, matching source, exception or bot error, and team leads assign them in bulk.</p>
+        <p>Waiting payments are counted by how long they’ve waited. Fourteen filters narrow them by region, company code, where the match came from, the problem or a bot error, and team leads hand them out in bulk.</p>
       </div>
-      <figure class="console wide reveal"><div class="well"><img srcset="assets/cashapp/workbench-800w.webp 800w, assets/cashapp/workbench-1400w.webp 1400w, assets/cashapp/workbench.webp?v=1 1920w" sizes="(max-width: 900px) 100vw, 916px" src="assets/cashapp/workbench.webp?v=1" width="1920" height="900" loading="lazy" alt="The workbench: open items counted as total, older than 24 hours and older than 48 hours, a row of filters, and a table of payments with check number, document number, region, country, company code, matching source, customer, follow-up date, amount and payment date."></div></figure>
+      <figure class="console wide reveal"><div class="well"><img srcset="assets/cashapp/workbench-800w.webp 800w, assets/cashapp/workbench-1400w.webp 1400w, assets/cashapp/workbench.webp?v=1 1920w" sizes="(max-width: 900px) 100vw, 916px" src="assets/cashapp/workbench.webp?v=1" width="1920" height="900" loading="lazy" alt="The queue: waiting payments counted as total, older than 24 hours and older than 48 hours, a row of filters, and a table of payments with check number, document number, region, country, company code, matching source, customer, follow-up date, amount and payment date."></div></figure>
 
       <div class="cgroup col reveal" id="step-2">
         <span class="kicker">Step 02</span>
-        <h3>Read every source</h3>
-        <p>The record puts the payment and the decision on the left and six tabs of evidence on the right, with the totals in view under every tab.</p>
+        <h3>See every detail</h3>
+        <p>The payment page puts the payment and the decision on the left and six tabs of detail on the right, with the totals in view under every tab.</p>
       </div>
-      <figure class="console wide reveal"><div class="well"><img srcset="assets/cashapp/record-800w.webp 800w, assets/cashapp/record-1400w.webp 1400w, assets/cashapp/record.webp?v=1 1920w" sizes="(max-width: 900px) 100vw, 916px" src="assets/cashapp/record.webp?v=1" width="1920" height="1204" loading="lazy" alt="An item’s record: on the left the payment summary, send email, the recommended action and comments; on the right six tabs, here the invoices with their exceptions and reason codes, and the totals below."></div></figure>
+      <figure class="console wide reveal"><div class="well"><img srcset="assets/cashapp/record-800w.webp 800w, assets/cashapp/record-1400w.webp 1400w, assets/cashapp/record.webp?v=1 1920w" sizes="(max-width: 900px) 100vw, 916px" src="assets/cashapp/record.webp?v=1" width="1920" height="1204" loading="lazy" alt="A payment’s page: on the left the payment summary, send email, the suggested action and comments; on the right six tabs, here the invoices with their exceptions and reason codes, and the totals below."></div></figure>
       <div class="console__row console__row--2 wide">
-        <figure class="reveal"><div class="well"><img src="assets/cashapp/src-bank.webp?v=1" width="1120" height="570" loading="lazy" alt="The bank transaction tab: customer, account, amount and posting details, then the invoices extracted from the bank’s note to payee."></div><figcaption>The bank line, with the invoices read from its note to payee.</figcaption></figure>
-        <figure class="reveal"><div class="well"><img src="assets/cashapp/src-rpa.webp?v=1" width="1120" height="570" loading="lazy" alt="The RPA input tab: the fields the bot will post for a regular clearing and for an on-account posting, side by side."></div><figcaption>The exact fields the bot will post, before it posts them.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img src="assets/cashapp/src-bank.webp?v=1" width="1120" height="570" loading="lazy" alt="The bank transaction tab: customer, account, amount and posting details, then the invoices extracted from the bank’s note to payee."></div><figcaption>The bank payment, with the invoices the AI read from its transfer note.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img src="assets/cashapp/src-rpa.webp?v=1" width="1120" height="570" loading="lazy" alt="The RPA input tab: the fields the bot will post for a regular clearing and for an on-account posting, side by side."></div><figcaption>The exact fields the bot will record, before it records them.</figcaption></figure>
       </div>
 
       <div class="cgroup col reveal" id="step-3">
         <span class="kicker">Step 03</span>
-        <h3>Decide and reach out</h3>
-        <p>The analyst confirms or overrides the recommended action. When the customer has to explain a deduction or a short payment, the outreach email arrives drafted, and the analyst checks it and sends it.</p>
+        <h3>Decide, and ask the customer if needed</h3>
+        <p>The analyst accepts or changes the suggested action. When the customer has to explain a deduction or a short payment, the email comes drafted, and the analyst checks it and sends it.</p>
       </div>
-      <figure class="console wide reveal"><div class="well"><img srcset="assets/cashapp/outreach-800w.webp 800w, assets/cashapp/outreach-1400w.webp 1400w, assets/cashapp/outreach.webp?v=1 1700w" sizes="(max-width: 900px) 100vw, 916px" src="assets/cashapp/outreach.webp?v=1" width="1700" height="900" loading="lazy" alt="An email preview to a customer asking for clarification on a discount applied: the reason for contact, the details needed, the recommended action, and attachments, with a send button."></div><figcaption>Customer outreach, drafted for the analyst to check and send.</figcaption></figure>
+      <figure class="console wide reveal"><div class="well"><img srcset="assets/cashapp/outreach-800w.webp 800w, assets/cashapp/outreach-1400w.webp 1400w, assets/cashapp/outreach.webp?v=1 1700w" sizes="(max-width: 900px) 100vw, 916px" src="assets/cashapp/outreach.webp?v=1" width="1700" height="900" loading="lazy" alt="An email preview to a customer asking for clarification on a discount applied: the reason for contact, the details needed, the recommended action, and attachments, with a send button."></div><figcaption>The email to the customer, drafted for the analyst to check and send.</figcaption></figure>
 
       <div class="cgroup col reveal" id="step-4">
         <span class="kicker">Step 04</span>
-        <h3>Keep the trail</h3>
-        <p>The bot posts what the analyst decided, and the item’s history keeps every change: who made it, when, and what it was before.</p>
+        <h3>Keep a history of every change</h3>
+        <p>The bot records what the analyst decided, and the payment’s history keeps every change: who made it, when, and what it was before.</p>
       </div>
       <figure class="console wide reveal"><div class="well"><img src="assets/cashapp/history.webp?v=2" width="1120" height="593" loading="lazy" alt="The history tab: each change with who made it and when, such as a tariff amount updated from 234.58 to 264.58, a deduction amount changed, the RPA input edited, the discount source switched from SAP to the remittance, and a remittance update that failed."></div><figcaption>Every change, who made it, and what it was before.</figcaption></figure>
     </section>
 
     <section class="sec" id="hitl" aria-labelledby="s-hitl">
       <header class="head col reveal">
-        <h2 id="s-hitl">A person has the last word, everywhere</h2>
-        <p>Decision 01 settled it for exceptions. The same rule runs through the rest of the workbench: wherever the AI or the bot acts, an analyst confirms it, and every step is on the record.</p>
+        <h2 id="s-hitl">A person approves everything the AI or the bot does</h2>
+        <p>Decision 01 settled it for unmatched payments. The same rule runs through the rest of the app: wherever the AI or the bot acts, an analyst confirms it, and every step is logged.</p>
       </header>
       <div class="ca-hitl wide reveal" role="table" aria-label="What the AI or the bot does, and what the analyst decides">
-        <div class="ca-hitl__row ca-hitl__row--head" role="row"><span role="columnheader">Moment</span><span role="columnheader">Proposes</span><span aria-hidden="true"></span><span role="columnheader">Decides</span></div>
+        <div class="ca-hitl__row ca-hitl__row--head" role="row"><span role="columnheader">Moment</span><span role="columnheader">Suggests</span><span aria-hidden="true"></span><span role="columnheader">Decides</span></div>
           <div class="ca-hitl__row" role="row">
-            <span class="ca-hitl__moment" role="rowheader">Posting an exception</span>
-            <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The AI</span><p>Preselects how to post: through the bot, manually or on account.</p></div>
+            <span class="ca-hitl__moment" role="rowheader">Recording an unmatched payment</span>
+            <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The AI</span><p>Preselects how to record it: through the bot, by hand or on the customer’s account.</p></div>
             <span class="ca-hitl__to" aria-hidden="true"><svg><use href="#z-arrow"/></svg></span>
-            <div class="ca-hitl__cell ca-hitl__cell--me" role="cell"><span class="ca-hitl__who"><svg><use href="#z-person"/></svg>The analyst</span><p>Confirms or overrides it, with room to say why. Nothing moves until they submit.</p></div>
+            <div class="ca-hitl__cell ca-hitl__cell--me" role="cell"><span class="ca-hitl__who"><svg><use href="#z-person"/></svg>The analyst</span><p>Accepts or changes it, with room to say why. Nothing moves until they submit.</p></div>
           </div>
           <div class="ca-hitl__row" role="row">
-            <span class="ca-hitl__moment" role="rowheader">Clean matches</span>
-            <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The bot</span><p>Posts the payments that add up straight into SAP.</p></div>
+            <span class="ca-hitl__moment" role="rowheader">Clear matches</span>
+            <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The bot</span><p>Records the payments that add up straight into SAP.</p></div>
             <span class="ca-hitl__to" aria-hidden="true"><svg><use href="#z-arrow"/></svg></span>
-            <div class="ca-hitl__cell ca-hitl__cell--me" role="cell"><span class="ca-hitl__who"><svg><use href="#z-person"/></svg>The analyst</span><p>Gives each one a quick yes or no. A rejected one goes back to manual review.</p></div>
+            <div class="ca-hitl__cell ca-hitl__cell--me" role="cell"><span class="ca-hitl__who"><svg><use href="#z-person"/></svg>The analyst</span><p>Gives each one a quick yes or no. A rejected one goes back for a person to sort out.</p></div>
           </div>
           <div class="ca-hitl__row" role="row">
-            <span class="ca-hitl__moment" role="rowheader">Customer outreach</span>
+            <span class="ca-hitl__moment" role="rowheader">Emails to customers</span>
             <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The AI</span><p>Drafts the email: why we are asking, the details we need and the attachments.</p></div>
             <span class="ca-hitl__to" aria-hidden="true"><svg><use href="#z-arrow"/></svg></span>
             <div class="ca-hitl__cell ca-hitl__cell--me" role="cell"><span class="ca-hitl__who"><svg><use href="#z-person"/></svg>The analyst</span><p>Checks it and sends it.</p></div>
           </div>
           <div class="ca-hitl__row" role="row">
-            <span class="ca-hitl__moment" role="rowheader">What gets posted</span>
-            <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The bot</span><p>Posts exactly the fields on the RPA input tab.</p></div>
+            <span class="ca-hitl__moment" role="rowheader">What gets recorded</span>
+            <div class="ca-hitl__cell" role="cell"><span class="ca-hitl__who"><svg><use href="#z-spark"/></svg>The bot</span><p>Records exactly the fields on its input tab.</p></div>
             <span class="ca-hitl__to" aria-hidden="true"><svg><use href="#z-arrow"/></svg></span>
             <div class="ca-hitl__cell ca-hitl__cell--me" role="cell"><span class="ca-hitl__who"><svg><use href="#z-person"/></svg>The analyst</span><p>Can edit them first, and the history keeps who changed what, when, and what it was before.</p></div>
           </div>
@@ -2330,47 +2322,47 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
 
     <section class="sec" id="feedback" aria-labelledby="s-feedback">
       <header class="head col reveal">
-        <h2 id="s-feedback">When the AI misses a field, the analyst teaches it</h2>
-        <p>Remittance advice arrives in every format a customer can think of. When the extraction missed a field, someone used to read the email and type the value in. Here, the analyst tells it where to look, and it reads the advice again.</p>
+        <h2 id="s-feedback">When the AI misses a detail, the analyst shows it where to look</h2>
+        <p>Customers send payment notes in every format you can think of. When the AI missed a detail, someone used to read the email and type it in. Here, the analyst tells the AI which label to look for, and it reads the note again.</p>
       </header>
       <div class="console__row console__row--2 wide">
-        <figure class="reveal"><div class="well"><img srcset="assets/cashapp/remit-queue-800w.webp 800w, assets/cashapp/remit-queue-1400w.webp 1400w, assets/cashapp/remit-queue.webp?v=2 1920w" sizes="(max-width: 900px) 100vw, 457px" src="assets/cashapp/remit-queue.webp?v=2" width="1920" height="850" loading="lazy" alt="Open remittance emails: advice not yet matched to a payment, filtered by country, amount, date received and exception, with remittance ID, customer, subject, sender and recipient, country, total amount, date received and any exception, such as a file too large to read."></div><figcaption>Remittance emails that couldn’t be matched to a payment yet.</figcaption></figure>
-        <figure class="reveal"><div class="well"><img srcset="assets/cashapp/remit-mapped-800w.webp 800w, assets/cashapp/remit-mapped-1400w.webp 1400w, assets/cashapp/remit-mapped.webp?v=2 1920w" sizes="(max-width: 900px) 100vw, 457px" src="assets/cashapp/remit-mapped.webp?v=2" width="1920" height="850" loading="lazy" alt="One remittance email open: on the left its customer, amount, country, date and exception, and the payment it is mapped to by check number and document number; on the right the email itself with its attachment and the invoices it lists."></div><figcaption>An email mapped to its payment by check or document number.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/cashapp/remit-queue-800w.webp 800w, assets/cashapp/remit-queue-1400w.webp 1400w, assets/cashapp/remit-queue.webp?v=2 1920w" sizes="(max-width: 900px) 100vw, 457px" src="assets/cashapp/remit-queue.webp?v=2" width="1920" height="850" loading="lazy" alt="Open remittance emails: advice not yet matched to a payment, filtered by country, amount, date received and exception, with remittance ID, customer, subject, sender and recipient, country, total amount, date received and any exception, such as a file too large to read."></div><figcaption>Payment notes that couldn’t be matched to a payment yet.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/cashapp/remit-mapped-800w.webp 800w, assets/cashapp/remit-mapped-1400w.webp 1400w, assets/cashapp/remit-mapped.webp?v=2 1920w" sizes="(max-width: 900px) 100vw, 457px" src="assets/cashapp/remit-mapped.webp?v=2" width="1920" height="850" loading="lazy" alt="One remittance email open: on the left its customer, amount, country, date and exception, and the payment it is mapped to by check number and document number; on the right the email itself with its attachment and the invoices it lists."></div><figcaption>A note matched to its payment by check or document number.</figcaption></figure>
       </div>
       <div class="cards cards--shots ca-teach wide">
-        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-1-missing.webp?v=1" width="1120" height="620" loading="lazy" alt="Remit extract: check number and total amount both marked not extracted, each with a feedback icon."></div><div class="card__copy"><span class="kicker">Step 01</span><h3>It marks what it missed</h3><p>Fields the extraction couldn’t find say Not extracted, each with a feedback icon.</p></div></article>
-        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-2-keyword.webp?v=2" width="1120" height="620" loading="lazy" alt="The keyword dialog open over the remit extract: Enter keywords to extract check number, up to five, with the labels Chk no. and # Check added beside Check Number, Add New Label, and Save Keywords."></div><div class="card__copy"><span class="kicker">Step 02</span><h3>The analyst shows it where to look</h3><p>They add the labels this customer uses, up to five per field, save them and refresh.</p></div></article>
-        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-3-extracted.webp?v=1" width="1120" height="620" loading="lazy" alt="Remit extract after the refresh: check number, total amount and three invoice numbers with their amounts found, the confirmed ones ticked."></div><div class="card__copy"><span class="kicker">Step 03</span><h3>It reads the advice again</h3><p>The missing values come through, and the fields the analyst confirmed are ticked.</p></div></article>
-        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-4-keywords.webp?v=1" width="1120" height="620" loading="lazy" alt="The keywords list open over the remit extract: for check number, total payment amount, invoice number and invoice amount, the default keyword beside the custom keywords analysts added, such as Check no., # Check, Pay Amt and Inv no."></div><div class="card__copy"><span class="kicker">Step 04</span><h3>It keeps what it was taught</h3><p>Each field’s default keyword sits beside the ones analysts have added, and the extraction reads with all of them.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-1-missing.webp?v=1" width="1120" height="620" loading="lazy" alt="Remit extract: check number and total amount both marked not extracted, each with a feedback icon."></div><div class="card__copy"><span class="kicker">Step 01</span><h3>It marks what it missed</h3><p>Details the AI couldn’t find say Not extracted, each with a feedback icon.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-2-keyword.webp?v=2" width="1120" height="620" loading="lazy" alt="The keyword dialog open over the remit extract: Enter keywords to extract check number, up to five, with the labels Chk no. and # Check added beside Check Number, Add New Label, and Save Keywords."></div><div class="card__copy"><span class="kicker">Step 02</span><h3>The analyst shows it where to look</h3><p>They add the labels this customer uses, up to five per detail, save them and refresh.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-3-extracted.webp?v=1" width="1120" height="620" loading="lazy" alt="Remit extract after the refresh: check number, total amount and three invoice numbers with their amounts found, the confirmed ones ticked."></div><div class="card__copy"><span class="kicker">Step 03</span><h3>It reads the note again</h3><p>The missing values come through, and the details the analyst confirmed are ticked.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/remit-4-keywords.webp?v=1" width="1120" height="620" loading="lazy" alt="The keywords list open over the remit extract: for check number, total payment amount, invoice number and invoice amount, the default keyword beside the custom keywords analysts added, such as Check no., # Check, Pay Amt and Inv no."></div><div class="card__copy"><span class="kicker">Step 04</span><h3>It keeps what it was taught</h3><p>Each detail’s default label sits beside the ones analysts have added, and the AI reads with all of them.</p></div></article>
       </div>
     </section>
 
     <section class="sec" id="states" aria-labelledby="s-states">
       <header class="head col reveal">
-        <h2 id="s-states">Built for money that doesn’t add up</h2>
-        <p>Cash application is mostly edge cases. These four states keep the analyst’s place when the numbers or the bots don’t cooperate.</p>
+        <h2 id="s-states">Screens for when things go wrong</h2>
+        <p>Most of this work is exceptions. These four screens keep the analyst informed when the numbers or the bots don’t behave.</p>
       </header>
       <div class="cards cards--shots z-states ca-states wide">
-        <article class="reveal"><div class="well"><img src="assets/cashapp/state-confirm.webp?v=1" width="1120" height="620" loading="lazy" alt="A confirmation over the invoice mapping: updating the mapped invoices cannot be paused or stopped once it starts, with Close or Yes, proceed."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-info"/></svg>Can’t be stopped</span><h3>Asks first</h3><p>An update that can’t be stopped once started asks before it begins.</p></div></article>
-        <article class="reveal"><div class="well"><img src="assets/cashapp/state-progress.webp?v=1" width="1120" height="620" loading="lazy" alt="The invoices tab while an invoice is being added: a spinner and a note that the system is recalculating, with a link to view the added invoice."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-loader"/></svg>Bot at work</span><h3>Says it’s working</h3><p>Bots work in the background, and the tab says so instead of freezing.</p></div></article>
-        <article class="reveal"><div class="well"><img src="assets/cashapp/state-notinsap.webp?v=1" width="1120" height="620" loading="lazy" alt="The invoice table with one row highlighted in red because the invoice is not in SAP, and the totals marked invoices not found in SAP."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-x"/></svg>Not in SAP</span><h3>Flagged twice</h3><p>A missing invoice is marked on its row and in the totals.</p></div></article>
-        <article class="reveal"><div class="well"><img src="assets/cashapp/state-noaccess.webp?v=1" width="1120" height="620" loading="lazy" alt="An empty state: no data access yet, because no company codes are assigned to this account, with how to request access."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-lock"/></svg>No access</span><h3>Says how to get it</h3><p>Access follows company codes. With none assigned, a clear empty state.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/state-confirm.webp?v=1" width="1120" height="620" loading="lazy" alt="A confirmation over the invoice mapping: updating the mapped invoices cannot be paused or stopped once it starts, with Close or Yes, proceed."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-info"/></svg>Can’t be stopped</span><h3>Asks first</h3><p>An update that can’t be stopped once it starts asks before it begins.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/state-progress.webp?v=1" width="1120" height="620" loading="lazy" alt="The invoices tab while an invoice is being added: a spinner and a note that the system is recalculating, with a link to view the added invoice."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-loader"/></svg>Bot at work</span><h3>Says it’s working</h3><p>The bots work in the background, and the tab says so instead of freezing.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/state-notinsap.webp?v=1" width="1120" height="620" loading="lazy" alt="The invoice table with one row highlighted in red because the invoice is not in SAP, and the totals marked invoices not found in SAP."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-x"/></svg>Not in SAP</span><h3>Flags a missing invoice twice</h3><p>An invoice that isn’t in SAP is marked on its row and in the totals.</p></div></article>
+        <article class="reveal"><div class="well"><img src="assets/cashapp/state-noaccess.webp?v=1" width="1120" height="620" loading="lazy" alt="An empty state: no data access yet, because no company codes are assigned to this account, with how to request access."></div><div class="card__copy"><span class="z-statetag"><svg><use href="#z-lock"/></svg>No access</span><h3>Says how to get access</h3><p>Access depends on the company codes you’re assigned. With none, the screen says how to ask for it.</p></div></article>
       </div>
     </section>
   </section>
 
   <!-- 03 IMPACT -->
   <section class="act" id="impact" aria-labelledby="a-impact">
-    <header class="act__head reveal"><p class="act__label">03 · Impact</p><h2 class="act__title" id="a-impact">Live, and halving the guesswork</h2></header>
+    <header class="act__head reveal"><p class="act__label">03 · Impact</p><h2 class="act__title" id="a-impact">Live in 36 countries, with unclear exceptions halved</h2></header>
     <section class="sec" id="stands" aria-labelledby="s-stands">
       <header class="head col reveal">
         <h2 id="s-stands">Where it stands</h2>
-        <p>Measured in production in the US, where the tool went live first. Match and auto-posting rates count only the payments no one had to touch.</p>
+        <p>Measured on live use in the US, where the app launched first. The two automatic rates count only the payments no one had to touch.</p>
       </header>
       <div class="results results--4 wide reveal">
-        <article><strong>14%</strong><h3>Ambiguous AR exceptions</h3><p>Down from 28%: half as many payments waiting on someone to work out where they belong.</p></article>
+        <article><strong>14%</strong><h3>Unclear exceptions</h3><p>Down from 28% of all exceptions, so the share where no one can tell which invoices the money is for has halved.</p></article>
         <article><strong>22.1%</strong><h3>Matched automatically</h3><p>Up from 19.9%, and as high as 25.6% in May.</p></article>
-        <article><strong>14.3%</strong><h3>Posted with no one touching it</h3><p>Up from 12.3%, and as high as 16.9% in May.</p></article>
+        <article><strong>14.3%</strong><h3>Recorded with no one touching it</h3><p>Up from 12.3%, and as high as 16.9% in May.</p></article>
         <article><strong>36</strong><h3>Countries live</h3><p>Across 161 company codes, a year after the project began.</p></article>
       </div>
     </section>
@@ -2378,14 +2370,14 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
     <section class="sec" id="delivery" aria-labelledby="s-delivery">
       <header class="head col reveal">
         <h2 id="s-delivery">What is delivered</h2>
-        <p>The tool as each person meets it.</p>
+        <p>What each person got.</p>
       </header>
       <div class="z-row reveal">
         <h3 class="z-row__label">What shipped for each person</h3>
         <dl class="z-row__body z-who">
-          <div><dt><svg><use href="#z-person"/></svg>Analysts</dt><dd>Every source for one payment on one page, and a fix for a missed field that sticks.</dd></div>
-          <div><dt><svg><use href="#z-users"/></svg>Team leads</dt><dd>One queue sorted by how long items have waited, assigned in bulk.</dd></div>
-          <div><dt><svg><use href="#z-doc"/></svg>Finance</dt><dd>No posting without a person behind it, and a history for every change.</dd></div>
+          <div><dt><svg><use href="#z-person"/></svg>Analysts</dt><dd>Everything about a payment on one page, and a way to teach the AI that it remembers.</dd></div>
+          <div><dt><svg><use href="#z-users"/></svg>Team leads</dt><dd>One queue showing how long payments have waited, handed out in bulk.</dd></div>
+          <div><dt><svg><use href="#z-doc"/></svg>Finance</dt><dd>Nothing recorded without a person’s OK, and a history of every change.</dd></div>
         </dl>
       </div>
     </section>
@@ -2398,7 +2390,7 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       <div class="z-row reveal">
         <h3 class="z-row__label">Next steps</h3>
         <dl class="z-row__body z-who">
-          <div><dt>Time per exception</dt><dd>Measure how long each exception takes, not only how many payments clear on their own.</dd></div>
+          <div><dt>Time per exception</dt><dd>Measure how long each one takes to sort out, not only how many payments go through on their own.</dd></div>
         </dl>
       </div>
     </section>
@@ -2409,8 +2401,8 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       <header class="head reveal"><h2 id="s-reflect">What I learned</h2></header>
       <ol class="z-lessons reveal">
         <li><b>In finance, automation earns trust by showing its working.</b><span>And by leaving the last word to a person.</span></li>
-        <li><b>A missed field is cheaper to teach than to retype.</b><span>So the fix belongs where the mistake is seen.</span></li>
-        <li><b>The waiting states mattered as much as the screens.</b><span>The bots work in the background, so the screen has to say what they’re doing.</span></li>
+        <li><b>A missed detail is cheaper to teach than to retype.</b><span>So the fix belongs where the mistake is seen.</span></li>
+        <li><b>The waiting screens mattered as much as the main ones.</b><span>The bots work in the background, so the screen has to say what they’re doing.</span></li>
       </ol>
     </div>
   </section>
