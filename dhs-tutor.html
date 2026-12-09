@@ -1801,8 +1801,8 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
 <style>.ds-nb{white-space:nowrap;}</style>
 <style>
 /* DHS Tutor v3: what the shared design system styles don't cover */
-/* the audit-to-rules table: the rule numbers sit in the last column as a small label */
-.dhs-rules .dhs-ids{font:600 11.5px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);}
+/* the audit-to-rules table has two columns: the fix runs to the right edge */
+@media (min-width:901px){ .dhs-rules .z-table__row > :nth-child(2){grid-column:2 / 5;} }
 .dhs-rules + .cgroup{margin-top:72px;}
 /* the decisions table has four columns here: no trade-off column */
 .dhs-dtable .z-table__row{grid-template-columns:1.15fr 1fr 1.1fr 1.25fr;}
@@ -1988,8 +1988,8 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
   <section class="hero" id="top">
     <a class="back" href="/#work-dhs-tutor"><span aria-hidden="true">←</span><span>Back to work</span></a>
     <div class="hero__copy reveal">
-      <h1>DHS Tutor: an AI exam tutor that can only quote the book</h1>
-      <p class="summary">DHS Tutor is an AI tutor for Dental Hygiene Seminars students preparing for the NBDHE licensure exam. It knows each student, answers only from the DHS Review Book, shows the page behind every answer, and says so when the book has nothing. I built it as a working prototype for a sales pitch, and the client approved its UI and visual direction.</p>
+      <h1>DHS Tutor: an AI exam tutor that answers only from the course book</h1>
+      <p class="summary">DHS Tutor helps Dental Hygiene Seminars students prepare for the National Board Dental Hygiene Examination (NBDHE). It knows each student, answers only from the DHS Review Book, shows the page behind every answer, and says when the book has no answer. I built it as a working prototype for a sales proposal, and the client approved its UI and visual direction.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Product designer</dd></div>
         <div><dt>Team</dt><dd>Solo, design and front end</dd></div>
@@ -1999,7 +1999,7 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       </dl>
     </div>
     <figure class="z-hero-img reveal">
-      <img srcset="assets/dhs/banner-laptop-800w.webp 800w, assets/dhs/banner-laptop-1400w.webp 1400w, assets/dhs/banner-laptop.webp?v=2 1572w" sizes="(max-width: 900px) 100vw, 1300px" src="assets/dhs/banner-laptop.webp?v=2" width="1572" height="1001" fetchpriority="high" alt="DHS Tutor on a laptop: the student dashboard with the exam countdown, study metrics and focus areas">
+      <img srcset="assets/banners/dhs-800w.webp 800w, assets/banners/dhs-1400w.webp 1400w, assets/banners/dhs.webp?v=1 2400w" sizes="(max-width: 900px) 100vw, 1300px" src="assets/banners/dhs.webp?v=1" width="2400" height="1455" fetchpriority="high" alt="DHS Tutor in a browser window: the student dashboard with the exam countdown, study metrics and focus areas">
     </figure>
   </section>
 
@@ -2046,36 +2046,36 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       <h2 class="z-row__label" id="s-overview">At a glance</h2>
       <div class="z-row__body">
         <p class="z-lead">I designed and built an AI tutor that knows each student’s profile, answers only from the DHS Review Book, and shows the page every answer came from.</p>
-        <p class="z-lead z-lead--muted">A working prototype for a sales proposal, in two themes, running against a real API.</p>
+        <p class="z-lead z-lead--muted">A working prototype for a sales proposal, in light and dark, running on a real API rather than static screens.</p>
       </div>
     </div>
     <div class="z-story reveal">
       <a class="z-story__col" href="#identify">
         <span class="z-story__kick"><span class="z-ic"><svg><use href="#z-eyeoff"/></svg></span>01 · The problem</span>
-        <h3>Fluent answers no student can check</h3>
+        <h3>Answers students can’t check, on busy screens</h3>
         <ul class="z-ticks">
-          <li>A general assistant answers from data the student can’t see</li>
-          <li>Late-night revision memorises whatever sounds right</li>
-          <li>The generated screens used colour that meant nothing</li>
+          <li>General AI chat answers from sources students can’t see</li>
+          <li>A tired student memorises whatever sounds right</li>
+          <li>The AI-generated screens I started from used colour that meant nothing</li>
         </ul>
         <span class="z-go">Read the problem <svg><use href="#z-arrow"/></svg></span>
       </a>
       <a class="z-story__col" href="#design">
         <span class="z-story__kick"><span class="z-ic"><svg><use href="#z-layers"/></svg></span>02 · What I built</span>
-        <h3>An AI tutor that can only quote the book</h3>
+        <h3>An AI tutor that answers only from the book</h3>
         <ul class="z-jobs">
-          <li><b>AI tutor</b><span>Knows the student, answers from ranked passages</span></li>
-          <li><b>Reader</b><span>Notes, highlights and bookmarks against a page</span></li>
-          <li><b>System</b><span>Visual rules, one stylesheet, two brands</span></li>
+          <li><b>AI tutor</b><span>Knows the student, answers from the book’s pages</span></li>
+          <li><b>Reader</b><span>The book itself, with notes, highlights and bookmarks</span></li>
+          <li><b>System</b><span>Twelve visual rules, one stylesheet, two brand colours</span></li>
         </ul>
         <span class="z-go">See the design <svg><use href="#z-arrow"/></svg></span>
       </a>
       <a class="z-story__col" href="#impact">
         <span class="z-story__kick"><span class="z-ic"><svg><use href="#z-check"/></svg></span>03 · Where it stands</span>
-        <h3>UI and visual direction approved</h3>
+        <h3>The client approved the UI and visual direction</h3>
         <dl class="z-nums">
-          <div><dt>13</dt><dd>pages running against a real API</dd></div>
-          <div><dt>2</dt><dd>themes, with every screen in both</dd></div>
+          <div><dt>13</dt><dd>pages, working with real data</dd></div>
+          <div><dt>2</dt><dd>themes, light and dark, on every screen</dd></div>
         </dl>
         <span class="z-go">See the impact <svg><use href="#z-arrow"/></svg></span>
       </a>
@@ -2084,31 +2084,31 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
 
   <!-- 01 IDENTIFY -->
   <section class="act" id="identify" aria-labelledby="a-identify">
-    <header class="act__head reveal"><p class="act__label">01 · Identify</p><h2 class="act__title" id="a-identify">A study tool can’t afford to be fluent and wrong</h2></header>
+    <header class="act__head reveal"><p class="act__label">01 · Identify</p><h2 class="act__title" id="a-identify">Students need answers they can trust, and check</h2></header>
 
     <section class="sec" id="sides" aria-labelledby="s-sides">
       <header class="head col reveal">
-        <h2 id="s-sides">One book, three surfaces</h2>
-        <p>A general assistant answers any dental hygiene question from data the student can’t check. DHS Tutor builds every surface on the Review Book instead.</p>
+        <h2 id="s-sides">Everything comes from one book</h2>
+        <p>General AI chat answers dental hygiene questions from sources a student can’t check. DHS Tutor uses the DHS Review Book for everything: the tutor, the reader and the dashboard.</p>
       </header>
       <div class="ds-sides reveal">
         <div class="z-side">
           <span class="z-ic"><svg><use href="#z-spark"/></svg></span>
           <span class="z-side__kicker">The AI tutor</span>
-          <h3>Knows the student, quotes the book</h3>
-          <p class="ds-sides__line">Built around each profile, with the cited page beside every answer.</p>
+          <h3>Knows the student, answers from the book</h3>
+          <p class="ds-sides__line">Every answer shows the page it came from.</p>
         </div>
         <div class="z-side">
           <span class="z-ic"><svg><use href="#z-doc"/></svg></span>
           <span class="z-side__kicker">The reader</span>
-          <h3>The Review Book itself</h3>
-          <p class="ds-sides__line">With notes, highlights, bookmarks and in-book search.</p>
+          <h3>The Review Book, in the app</h3>
+          <p class="ds-sides__line">Students add notes, highlights and bookmarks, and search inside the book.</p>
         </div>
         <div class="z-side">
           <span class="z-ic"><svg><use href="#z-pulse"/></svg></span>
           <span class="z-side__kicker">The dashboard</span>
-          <h3>Where the weak chapters are</h3>
-          <p class="ds-sides__line">Readiness and accuracy by chapter, each a way back into the book.</p>
+          <h3>Shows what to study next</h3>
+          <p class="ds-sides__line">Readiness and accuracy for each chapter, with a link back into the book.</p>
         </div>
       </div>
     </section>
@@ -2117,167 +2117,167 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
       <div class="quote quote--card wide reveal">
         <div class="col">
           <span class="kicker">Why it mattered</span>
-          <h2 id="s-problem" class="quote__line">A student revising at eleven at night can’t tell a sentence from the book from one that only sounds like it.</h2>
-          <p class="quote__sub">They won’t catch it. They’ll memorise it, for a licensure exam set on that book.</p>
+          <h2 id="s-problem" class="quote__line">A tired student revising late at night can’t tell a line from the book from one that only sounds right.</h2>
+          <p class="quote__sub">If the AI is wrong, they learn the wrong answer for an exam based on that book.</p>
         </div>
       </div>
       <header class="head col reveal ds-problem__head">
-        <h2>It started as AI-generated screens</h2>
-        <p>44 with a restyled counterpart, 15 new ideas and 56 admin screens, every one filled with data and colour, with everything the business asked for on the page at once.</p>
+        <h2>I started from a pile of AI-generated screens</h2>
+        <p>There were 44 screens with a restyled version of each, 15 new ideas and 56 admin screens. Every one was packed with data and colour, with everything the business asked for on one page.</p>
       </header>
       <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/handoff-screen-800w.webp 800w, assets/dhs/handoff-screen-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/handoff-screen-1440w.webp" width="1440" height="900" loading="lazy" alt="One of the AI-generated screens: a timed quiz question with four lettered options in four colours, a green banner, a timer and a flag."></div><figcaption>One of the AI-generated screens: a green banner, a timer, a flag and four answer letters in four colours.</figcaption></figure>
       <div class="cgroup col reveal">
         <span class="kicker">The audit</span>
-        <h3>103 screens, twelve things wrong with them</h3>
-        <p>I reviewed every screen and wrote up each pattern, severity-rated. Colour carried no meaning on 27 screens, and lime did too many jobs on 45. Patterns at that frequency are a system fault, so the audit became the brief.</p>
+        <h3>103 screens, and the same 12 problems again and again</h3>
+        <p>I went through every screen and listed each problem, rated by how serious it was. On 27 screens colour meant nothing, and on 45 the same lime green did too many jobs. Problems that repeat this often come from missing rules, not one bad screen, so the list became my brief.</p>
       </div>
-      <figure class="console wide reveal"><div class="well"><img srcset="assets/dhs/bold-restyle-800w.webp 800w, assets/dhs/bold-restyle-1400w.webp 1400w, assets/dhs/bold-restyle-1856w.webp 1856w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/bold-restyle-1856w.webp" width="1856" height="541" loading="lazy" alt="Two cards from the restyled dashboard side by side, each a list of chapters with coloured progress bars, in different hues, shadows and heights."></div><figcaption>Two neighbouring cards from the restyle: five hues, two shadows, two heights.</figcaption></figure>
+      <figure class="console wide reveal"><div class="well"><img srcset="assets/dhs/bold-restyle-800w.webp 800w, assets/dhs/bold-restyle-1400w.webp 1400w, assets/dhs/bold-restyle-1856w.webp 1856w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/bold-restyle-1856w.webp" width="1856" height="541" loading="lazy" alt="Two cards from the restyled dashboard side by side, each a list of chapters with coloured progress bars, in different hues, shadows and heights."></div><figcaption>Two cards side by side from the restyle: five colours, two shadow styles, two heights.</figcaption></figure>
     </section>
 
     <section class="sec" id="process" aria-labelledby="s-process">
       <header class="head col reveal">
         <h2 id="s-process">How I worked</h2>
-        <p>From a pile of generated screens to a working front end, in four steps.</p>
+        <p>Four steps, from a pile of generated screens to a working front end.</p>
       </header>
       <ol class="z-steps5 ds-process reveal" aria-label="How I worked, in order">
-        <li><b>01</b><h3>Audit the screens</h3><p>I reviewed every generated screen and named the patterns that ran through them.</p></li>
-        <li><b>02</b><h3>Write the rules</h3><p>Visual rules defined by what they refuse, with the audit as the brief.</p></li>
-        <li><b>03</b><h3>Design the screens</h3><p>Only the data that matters at each point on screen, and the rest one step or one click away.</p></li>
-        <li><b>04</b><h3>Build it</h3><p>A working front end in Claude Code: seven shared components, one stylesheet and a real API.</p></li>
+        <li><b>01</b><h3>Check every screen</h3><p>I went through every generated screen and listed the problems that kept coming back.</p></li>
+        <li><b>02</b><h3>Write the rules</h3><p>Clear visual rules, most of them written to stop a problem the audit found.</p></li>
+        <li><b>03</b><h3>Design the screens</h3><p>Each screen shows only what the student needs at that moment, with the rest one click away.</p></li>
+        <li><b>04</b><h3>Build it</h3><p>A working front end in Claude Code, with seven shared components and one stylesheet, working with real data through an API.</p></li>
       </ol>
     </section>
   </section>
 
   <!-- 02 DESIGN -->
   <section class="act" id="design" aria-labelledby="a-design">
-    <header class="act__head reveal"><p class="act__label">02 · Design</p><h2 class="act__title" id="a-design">The book first, the page always, no guessing</h2></header>
+    <header class="act__head reveal"><p class="act__label">02 · Design</p><h2 class="act__title" id="a-design">Designed so students can always check the answer</h2></header>
 
     <section class="sec" id="rules" aria-labelledby="s-rules">
       <header class="head col reveal">
-        <h2 id="s-rules">Three product rules</h2>
-        <p>What the tutor may say and show. Everything in DHS Tutor follows from these, and the last column shows where each one appears.</p>
+        <h2 id="s-rules">Three rules for what the tutor can say</h2>
+        <p>Every feature in DHS Tutor follows these three rules. The last column shows where you can see each one in the app.</p>
       </header>
       <div class="z-table reveal" role="table" aria-label="The three product rules">
         <div class="z-table__row z-table__row--head" role="row"><span role="columnheader">Rule</span><span role="columnheader">What it means</span><span role="columnheader">Where you see it</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>01</b>Only the Review Book</span><span role="cell">Passages are ranked against the question first, and the model only ever sees those. No outside knowledge, however confident.</span><a role="cell" href="#flow">The AI tutor<span>Ask, and get the book back</span></a></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>02</b>Always show the page</span><span role="cell">Every answer, card and question carries its chapter and a page reference like P12.</span><a role="cell" href="#screens">Every screen<span>A page reference on each</span></a></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>03</b>Declining is an answer</span><span role="cell">When the book doesn’t cover a question, the tutor says so and points to the nearest topic it does cover.</span><a role="cell" href="#iterating">Decision 03<span>A designed refusal</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>01</b>Answer only from the Review Book</span><span role="cell">The app first finds the passages in the book that match the question, and the AI only ever sees those. Nothing from outside the book, however sure it sounds.</span><a role="cell" href="#flow">The AI tutor<span>Ask a question, see its page</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>02</b>Always show the page</span><span role="cell">Every answer, flashcard and question shows its chapter and page, like P12.</span><a role="cell" href="#screens">Every screen<span>A page number on each</span></a></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>03</b>Say when the book has no answer</span><span role="cell">When the book doesn’t cover a question, the tutor says so and points to the closest topic it does cover.</span><a role="cell" href="#iterating">Decision 03<span>A clear “not covered” reply</span></a></div>
       </div>
     </section>
 
     <section class="sec" id="flow" aria-labelledby="s-flow">
       <header class="head col reveal">
-        <h2 id="s-flow">From a question to the page it came from</h2>
-        <p>Three surfaces, one book underneath all of them.</p>
+        <h2 id="s-flow">How each part works for the student</h2>
+        <p>The tutor, the reader and the dashboard all lead back to the same book.</p>
       </header>
       <div class="cgroup col reveal">
         <span class="kicker">01 · AI tutor</span>
-        <h3>Ask, and get the book back</h3>
-        <p>The question goes to ranked passages before anything else. Each source names its chapter and page, and opening one puts the page beside the answer with the cited sentences highlighted.</p>
+        <h3>Ask a question, see the page it came from</h3>
+        <p>The app finds the matching passages in the book before the AI writes anything. Each passage it used is listed as a source with its chapter and page. Opening one shows that page beside the answer, with the quoted sentences highlighted.</p>
       </div>
-      <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/tutor-answer-800w.webp 800w, assets/dhs/tutor-answer-1400w.webp 1400w, assets/dhs/tutor-answer-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/tutor-answer-2240w.webp" width="2240" height="1050" loading="lazy" alt="The tutor chat with a source open: an answer with numbered markers beside the cited book page, the cited sentence highlighted."></div><figcaption>Source 2 open beside the answer, with the cited sentence highlighted on P15.</figcaption></figure>
+      <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/tutor-answer-800w.webp 800w, assets/dhs/tutor-answer-1400w.webp 1400w, assets/dhs/tutor-answer-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/tutor-answer-2240w.webp" width="2240" height="1050" loading="lazy" alt="The tutor chat with a source open: an answer with numbered markers beside the cited book page, the cited sentence highlighted."></div><figcaption>Source 2 open beside the answer, with the quoted sentence highlighted on page 15.</figcaption></figure>
       <div class="cgroup col reveal">
         <span class="kicker">02 · Reader</span>
-        <h3>Read the book, and mark it up</h3>
-        <p>The reader opens where the student left off. Notes, highlights and bookmarks live against a page, and Tutor and Practice sit in the same panel, so a question never means leaving the page.</p>
+        <h3>Read, highlight and take notes in one place</h3>
+        <p>The book opens where the student left off. Notes, highlights and bookmarks are saved to their page, and the tutor and practice questions share a panel beside the book, so asking a question never means leaving the page.</p>
       </div>
-      <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/reader-800w.webp 800w, assets/dhs/reader-1400w.webp 1400w, assets/dhs/reader-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/reader-2240w.webp" width="2240" height="1400" loading="lazy" alt="The reader: a contents list with page numbers, a book page with a highlighted sentence, and a study panel of notes sorted by page."></div><figcaption>Every note, highlight and bookmark leads with its page.</figcaption></figure>
+      <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/reader-800w.webp 800w, assets/dhs/reader-1400w.webp 1400w, assets/dhs/reader-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/reader-2240w.webp" width="2240" height="1400" loading="lazy" alt="The reader: a contents list with page numbers, a book page with a highlighted sentence, and a study panel of notes sorted by page."></div><figcaption>Every note, highlight and bookmark shows its page first.</figcaption></figure>
       <div class="cgroup col reveal">
         <span class="kicker">03 · Dashboard</span>
-        <h3>See where the weak chapters are</h3>
-        <p>The exam countdown first, then readiness, accuracy and flashcards, then every chapter scoring under 70%, in book order, each with a way straight back into the book.</p>
+        <h3>See which chapters need more work</h3>
+        <p>The exam countdown comes first, then readiness, quiz accuracy and flashcards mastered. Below that, every chapter scoring under 70% is listed in book order, each with a link back to that chapter in the book.</p>
       </div>
-      <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/dashboard-800w.webp 800w, assets/dhs/dashboard-1400w.webp 1400w, assets/dhs/dashboard-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/dashboard-2240w.webp" width="2240" height="1400" loading="lazy" alt="The dashboard's focus areas: a table of the weakest chapters with a score bar, quiz answers and flashcard counts."></div><figcaption>Only the score carries colour, because it is the only column anyone scans.</figcaption></figure>
+      <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/dashboard-800w.webp 800w, assets/dhs/dashboard-1400w.webp 1400w, assets/dhs/dashboard-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/dashboard-2240w.webp" width="2240" height="1400" loading="lazy" alt="The dashboard's focus areas: a table of the weakest chapters with a score bar, quiz answers and flashcard counts."></div><figcaption>Only the score is in colour, because it’s the one column people scan.</figcaption></figure>
     </section>
 
     <section class="sec" id="system" aria-labelledby="s-system">
       <header class="head col reveal">
-        <h2 id="s-system">Twelve visual rules, and a page that proves them</h2>
-        <p>How every screen looks, defined by what it refuses. Seven answer a pattern the audit named; the other five keep a one-person build from drifting.</p>
+        <h2 id="s-system">Twelve visual rules that keep every screen consistent</h2>
+        <p>Each rule says what a screen must not do. Seven fix a problem the audit found; the other five stop a one-person build from slowly drifting apart.</p>
       </header>
       <div class="z-table dhs-rules reveal" role="table" aria-label="What each rule answers">
-        <div class="z-table__row z-table__row--head" role="row"><span role="columnheader">What the audit found</span><span role="columnheader">The rules that answer it</span><span role="columnheader">Rules</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Uneven raised edges</span><span role="cell">No shadows on buttons in any state or theme. Cards, menus and modals use a border instead.</span><span role="cell" class="dhs-ids">R1 · R2</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Colour that meant nothing</span><span role="cell">Colours come only from tokens, and yellow means highlight, only on book pages.</span><span role="cell" class="dhs-ids">R4 · R11</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Icon tiles and loud heroes</span><span role="cell">No icon tiles on dashboard cards, and one gradient: the green wash behind the countdown and the flashcard.</span><span role="cell" class="dhs-ids">R7 · R8</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Unequal heights</span><span role="cell">Neighbours are equal height, and extra content scrolls inside.</span><span role="cell" class="dhs-ids">R9</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Drift in a one-person build</span><span role="cell">A pure white light theme, one select component, eyebrows that name their content, links that change colour instead of underlining, and one icon file.</span><span role="cell" class="dhs-ids">R3 · R5 · R6 · R10 · R12</span></div>
+        <div class="z-table__row z-table__row--head" role="row"><span role="columnheader">The problem</span><span role="columnheader">How the rules fix it</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Shadows that didn’t match</span><span role="cell">No shadows on buttons, in any state or theme. Cards, menus and pop-ups use a thin border instead.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Colour that meant nothing</span><span role="cell">Every colour comes from the design tokens, and yellow only ever means a highlight on a book page.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Decoration that fought for attention</span><span role="cell">No icon tiles on dashboard cards, and only one gradient: the green behind the exam countdown and the flashcard.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Cards of different heights</span><span role="cell">Cards side by side are the same height, and extra content scrolls inside them.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule">Small inconsistencies creeping in</span><span role="cell">A pure white light theme, one dropdown, small labels that say what’s below them, links that change colour instead of underlining, and one icon file.</span></div>
       </div>
       <div class="cgroup col reveal">
         <span class="kicker">The live page</span>
-        <h3>Generated from the source</h3>
-        <p>A written system describes components; it doesn’t demonstrate them. So the design system page is generated from the code, and its samples can’t show behaviour the code doesn’t have.</p>
+        <h3>The design system page is built from the real code</h3>
+        <p>A written guide can only describe components. Because that page is generated from the app’s own code, every sample on it is real and can’t show anything the app doesn’t do.</p>
       </div>
       <figure class="console ds-crop wide reveal"><div class="well"><img srcset="assets/dhs/design-system-800w.webp 800w, assets/dhs/design-system-1400w.webp 1400w, assets/dhs/design-system-2240w.webp 2240w" sizes="(max-width: 900px) 100vw, 916px" src="assets/dhs/design-system-2240w.webp" width="2240" height="1400" loading="lazy" alt="The live design system page: six principle cards above a numbered table of hard rules, with light and dark samples."></div><figcaption>Every sample on the page is the app’s real component, in both themes.</figcaption></figure>
     </section>
 
     <section class="sec" id="iterating" aria-labelledby="s-iter">
       <header class="head col reveal">
-        <h2 id="s-iter">Four decisions that keep the book in charge</h2>
-        <p>Each one protects the student’s ability to check an answer, or keeps the interface from competing with the page it is quoting.</p>
+        <h2 id="s-iter">Four choices that make answers easy to check</h2>
+        <p>Each one helps the student check an answer, or stops the screen from pulling attention away from the book page.</p>
       </header>
-      <div class="z-table ds-dtable dhs-dtable reveal" role="table" aria-label="Four decisions that keep the book in charge">
+      <div class="z-table ds-dtable dhs-dtable reveal" role="table" aria-label="Four choices that make answers easy to check">
         <div class="z-table__row z-table__row--head" role="row"><span role="columnheader">Decision</span><span role="columnheader">Instead of</span><span role="columnheader">Chose</span><span role="columnheader">Why</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>01</b>How does an answer stay in the book?</span><span role="cell" data-label="Instead of">A prompt asking the model to stick to the book.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">Passages ranked against the question first; the model only sees those.</span><span role="cell" data-label="Why">Grounding becomes structural, not a promise in a prompt.</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>02</b>Where does the source go?</span><span role="cell" data-label="Instead of">A footnote under the answer.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">The cited page opens beside the answer, with the sentences highlighted.</span><span role="cell" data-label="Why">Checking an answer costs nothing.</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>03</b>What happens when the book has nothing?</span><span role="cell" data-label="Instead of">An error message.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">A designed state that says so and names the nearest topic the book covers.</span><span role="cell" data-label="Why">Getting it wrong looks broken; getting it right makes the product trustworthy.</span></div>
-        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>04</b>How do surfaces separate?</span><span role="cell" data-label="Instead of">Shadows on cards, menus and buttons.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">A one-pixel border.</span><span role="cell" data-label="Why">The book page stays the only thing with depth.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>01</b>How does an answer stay in the book?</span><span role="cell" data-label="Instead of">Telling the AI, in its instructions, to stick to the book.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">Find the matching passages first, and let the AI see only those.</span><span role="cell" data-label="Why">The AI can’t stray from the book, because it never sees anything else.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>02</b>Where does the source go?</span><span role="cell" data-label="Instead of">A footnote under the answer.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">The page opens beside the answer, with the quoted sentences highlighted.</span><span role="cell" data-label="Why">Students can check an answer without leaving the chat.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>03</b>What if the book has no answer?</span><span role="cell" data-label="Instead of">An error message.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">A clear reply that says so and points to the closest topic the book does cover.</span><span role="cell" data-label="Why">Handled badly, it looks broken. Handled well, it shows the tutor can be trusted.</span></div>
+        <div class="z-table__row" role="row"><span role="cell" class="z-table__rule"><b>04</b>How do cards and panels stand apart?</span><span role="cell" data-label="Instead of">Shadows on cards, menus and buttons.</span><span role="cell" class="ds-dtable__chose" data-label="Chose">A thin one-pixel border.</span><span role="cell" data-label="Why">The book page stays the only thing that looks raised, so the eye goes to it.</span></div>
       </div>
     </section>
 
     <section class="sec" id="screens" aria-labelledby="s-screens">
       <header class="head col reveal">
-        <h2 id="s-screens">Twenty-five screens, and not one new component</h2>
-        <p>Every screen exists in both themes, and every page reference on it links back to the book.</p>
+        <h2 id="s-screens">25 screens, built from just seven components</h2>
+        <p>No screen needed a new one. Every screen comes in light and dark, and every page number on it links back to the book.</p>
       </header>
       <div class="console__row console__row--2 wide">
-        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-flashcard-answer-800w.webp 800w, assets/dhs/screens/light-flashcard-answer-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-flashcard-answer-1440w.webp" width="1440" height="900" loading="lazy" alt="A flashcard turned to its answer side on a green card, carrying P3 · Ch 1 Nutrition, with Again and Got it below."></div><figcaption>A flashcard carries its page and a way to open it.</figcaption></figure>
-        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-quiz-results-800w.webp 800w, assets/dhs/screens/light-quiz-results-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-quiz-results-1440w.webp" width="1440" height="900" loading="lazy" alt="Quiz results: a score ring, counts for correct, missed and unanswered, then a review list of missed questions."></div><figcaption>Missed questions lead the review, each with its page.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-flashcard-answer-800w.webp 800w, assets/dhs/screens/light-flashcard-answer-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-flashcard-answer-1440w.webp" width="1440" height="900" loading="lazy" alt="A flashcard turned to its answer side on a green card, carrying P3 · Ch 1 Nutrition, with Again and Got it below."></div><figcaption>Each flashcard shows its page, with a link to open it.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-quiz-results-800w.webp 800w, assets/dhs/screens/light-quiz-results-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-quiz-results-1440w.webp" width="1440" height="900" loading="lazy" alt="Quiz results: a score ring, counts for correct, missed and unanswered, then a review list of missed questions."></div><figcaption>The review starts with missed questions, each with its page.</figcaption></figure>
       </div>
       <div class="console__row console__row--2 wide">
-        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-case-study-800w.webp 800w, assets/dhs/screens/light-case-study-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-case-study-1440w.webp" width="1440" height="900" loading="lazy" alt="A case study: a scenario about a patient with type 2 diabetes, then numbered questions with lettered options."></div><figcaption>A case study explains every answer in place.</figcaption></figure>
-        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-questions-800w.webp 800w, assets/dhs/screens/light-questions-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-questions-1440w.webp" width="1440" height="900" loading="lazy" alt="The questions screen: every chapter as a card with the number of questions in it and how many have been answered."></div><figcaption>Questions count by chapter, the unit a page belongs to.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-case-study-800w.webp 800w, assets/dhs/screens/light-case-study-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-case-study-1440w.webp" width="1440" height="900" loading="lazy" alt="A case study: a scenario about a patient with type 2 diabetes, then numbered questions with lettered options."></div><figcaption>In a case study, every answer is explained right there.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/light-questions-800w.webp 800w, assets/dhs/screens/light-questions-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/light-questions-1440w.webp" width="1440" height="900" loading="lazy" alt="The questions screen: every chapter as a card with the number of questions in it and how many have been answered."></div><figcaption>Questions are counted by chapter, so each one maps back to the book.</figcaption></figure>
       </div>
       <div class="cgroup col reveal">
         <span class="kicker">Dark mode</span>
-        <h3>Dark everywhere except the book</h3>
-        <p>Only the token values change, with no second layout. The book page stays white in both themes, because it reproduces the printed page the student is examined on.</p>
+        <h3>Dark mode, with the book page kept white</h3>
+        <p>Dark mode only swaps the colours; the layout stays the same. The book page stays white in both themes, because it matches the printed page students are tested on.</p>
       </div>
       <div class="console__row console__row--2 wide">
         <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/dark-review-book-tutor-800w.webp 800w, assets/dhs/screens/dark-review-book-tutor-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/dark-review-book-tutor-1440w.webp" width="1440" height="900" loading="lazy" alt="The reader in the dark theme, with the chrome and both panels dark but the book page itself still white."></div><figcaption>The reader in dark, with the book page still white.</figcaption></figure>
-        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/dark-dashboard-800w.webp 800w, assets/dhs/screens/dark-dashboard-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/dark-dashboard-1440w.webp" width="1440" height="900" loading="lazy" alt="The dashboard in the dark theme: the countdown card keeps its green gradient, and the metric cards and focus areas sit on near-black."></div><figcaption>The dashboard in dark, the accent lifted to read on near-black.</figcaption></figure>
+        <figure class="reveal"><div class="well"><img srcset="assets/dhs/screens/dark-dashboard-800w.webp 800w, assets/dhs/screens/dark-dashboard-1440w.webp 1440w" sizes="(max-width: 900px) 100vw, 457px" src="assets/dhs/screens/dark-dashboard-1440w.webp" width="1440" height="900" loading="lazy" alt="The dashboard in the dark theme: the countdown card keeps its green gradient, and the metric cards and focus areas sit on near-black."></div><figcaption>The dashboard in dark, with the accent colour brightened to stay readable on near-black.</figcaption></figure>
       </div>
     </section>
   </section>
 
   <!-- 03 IMPACT -->
   <section class="act" id="impact" aria-labelledby="a-impact">
-    <header class="act__head reveal"><p class="act__label">03 · Impact</p><h2 class="act__title" id="a-impact">A working prototype, and an approved direction</h2></header>
+    <header class="act__head reveal"><p class="act__label">03 · Impact</p><h2 class="act__title" id="a-impact">A working prototype, with its UI approved by the client</h2></header>
 
     <section class="sec" id="stands" aria-labelledby="s-stands">
       <header class="head col reveal">
         <h2 id="s-stands">Where it stands</h2>
-        <p>Built for a sales proposal and shown to Dental Hygiene Seminars in a meeting. The client approved the UI and visual direction, and the UX gaps the meeting found were scheduled for a later iteration. It wasn’t released to students.</p>
+        <p>I built it for a sales proposal and showed it to Dental Hygiene Seminars in a meeting. They approved the UI and visual direction, and the UX gaps raised in that meeting were planned for the next round. It hasn’t been released to students.</p>
       </header>
       <div class="results results--4 wide reveal">
-        <article><strong>103</strong><h3>Generated screens audited</h3><p>The 44 originals beside their restyles, and the 15 new ones.</p></article>
-        <article><strong>12</strong><h3>Patterns, severity-rated</h3><p>Colour carried no meaning on 27 screens; lime did too many jobs on 45.</p></article>
+        <article><strong>103</strong><h3>AI-generated screens checked</h3><p>44 originals, their 44 restyles and 15 new ideas.</p></article>
+        <article><strong>12</strong><h3>Repeating problems, rated by severity</h3><p>Colour meant nothing on 27 screens, and lime green did too many jobs on 45.</p></article>
         <article><strong>25</strong><h3>Screens built</h3><p>Every one in light and dark.</p></article>
-        <article><strong>0</strong><h3>New components</h3><p>Every screen reuses the same seven shared components.</p></article>
+        <article><strong>7</strong><h3>Shared components</h3><p>All 25 screens are built from them, with no new ones added.</p></article>
       </div>
     </section>
 
     <section class="sec" id="delivery" aria-labelledby="s-delivery">
       <header class="head col reveal">
         <h2 id="s-delivery">What is delivered</h2>
-        <p>Not a click-through of frames: a working front end, written in Claude Code.</p>
+        <p>Not a clickable mockup but a working front end, built in Claude Code.</p>
       </header>
       <div class="z-row reveal">
         <h3 class="z-row__label">What was built</h3>
         <dl class="z-row__body z-who">
-          <div><dt>Front end</dt><dd>Thirteen pages over seven shared components and one stylesheet, running against a real API.</dd></div>
-          <div><dt>Two brands</dt><dd>One stylesheet carries the original purple and the Dental Hygiene Seminars green, without a second design.</dd></div>
-          <div><dt>Design system page</dt><dd>Generated from the source, in both themes.</dd></div>
+          <div><dt>Front end</dt><dd>Thirteen pages, built from seven shared components and one stylesheet, working with real data from an API, not static screens.</dd></div>
+          <div><dt>Two brands</dt><dd>The same stylesheet switches between the original purple and the Dental Hygiene Seminars green, with no second design.</dd></div>
+          <div><dt>Design system page</dt><dd>Built from the app’s own code, in light and dark.</dd></div>
         </dl>
       </div>
     </section>
@@ -2285,14 +2285,13 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
     <section class="sec" id="next" aria-labelledby="s-next-steps">
       <header class="head col reveal">
         <h2 id="s-next-steps">What’s next</h2>
-        <p>The UX gaps from the client meeting come first, then what the prototype doesn’t cover yet.</p>
+        <p>Two things the prototype doesn’t cover yet.</p>
       </header>
       <div class="z-row reveal">
         <h3 class="z-row__label">Still to do</h3>
         <dl class="z-row__body z-who">
-          <div><dt>UX gaps</dt><dd>Found in the client meeting, and scheduled for the next iteration.</dd></div>
-          <div><dt>Admin screens</dt><dd>The 56 admin screens were never restyled; the student side came first.</dd></div>
-          <div><dt>Student testing</dt><dd>The client approved the direction; it hasn’t been put in front of students yet.</dd></div>
+          <div><dt>Admin screens</dt><dd>The 56 admin screens haven’t been redesigned yet; the student side came first.</dd></div>
+          <div><dt>Student testing</dt><dd>The client approved the direction, but real students haven’t tried it yet.</dd></div>
         </dl>
       </div>
     </section>
@@ -2302,9 +2301,9 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
     <div class="col">
       <header class="head reveal"><h2 id="s-reflect">What I learned</h2></header>
       <ol class="z-lessons reveal">
-        <li><b>A missing rule looks like five faults.</b><span>I named the faults before writing a single rule. Drafting the system first would have found the repeats faster.</span></li>
-        <li><b>A refusal is a feature.</b><span>The hardest thing to design was what happens when the book has nothing to say.</span></li>
-        <li><b>Restraint is an argument.</b><span>The flat, white, single-accent system makes a page reference and a highlighted passage the loudest things on screen.</span></li>
+        <li><b>One missing rule looks like many problems.</b><span>I listed the problems before writing any rules. Starting the rules earlier would have shown that many problems had one cause.</span></li>
+        <li><b>Saying “the book doesn’t cover this” is a feature.</b><span>The hardest thing to design was what the tutor does when the book has no answer.</span></li>
+        <li><b>A quiet design lets what matters stand out.</b><span>With flat white screens and one accent colour, the page number and the highlighted passage are the most noticeable things on screen.</span></li>
       </ol>
     </div>
   </section>
@@ -2320,12 +2319,12 @@ main h4,.z-next h4{margin-top:0;margin-bottom:0;}
   </header>
   <div class="z-next__grid">
     <a class="z-next__card" href="/zbrain">
-      <div class="z-next__media"><img srcset="assets/admin/monitor-observatory-800w.webp 800w, assets/admin/monitor-observatory-1400w.webp 1400w, assets/admin/monitor-observatory.webp?v=2 2400w" sizes="(max-width: 900px) 100vw, 651px" src="assets/admin/monitor-observatory.webp?v=2" width="2400" height="1570" alt="ZBrain Admin Console on a desktop monitor, open on the Observatory with cost, runs, agents at risk, governance events and agent health" loading="lazy"></div>
+      <div class="z-next__media"><img srcset="assets/banners/zbrain-800w.webp 800w, assets/banners/zbrain-1400w.webp 1400w, assets/banners/zbrain.webp?v=1 2400w" sizes="(max-width: 900px) 100vw, 651px" src="assets/banners/zbrain.webp?v=1" width="2400" height="1455" alt="ZBrain Admin Console in a browser window, open on the Observatory with cost, runs, agents at risk and governance events" loading="lazy"></div>
       <h3>ZBrain Admin Console: designed with governance at its core</h3>
       <ul class="z-next__tags"><li>Agentic AI</li><li>Admin console</li><li>Governance</li><li>Product design</li></ul>
     </a>
     <a class="z-next__card" href="/ce-copilot">
-      <div class="z-next__media"><img srcset="assets/cecopilot/banner-devices-800w.webp 800w, assets/cecopilot/banner-devices-1400w.webp 1400w, assets/cecopilot/banner-devices.webp?v=1 1760w" sizes="(max-width: 900px) 100vw, 651px" src="assets/cecopilot/banner-devices.webp?v=1" width="1760" height="1067" alt="CE CoPilot on a tablet and a phone: the admin console overview beside the engineer app’s opening chat" loading="lazy"></div>
+      <div class="z-next__media"><img srcset="assets/banners/copilot-800w.webp 800w, assets/banners/copilot-1400w.webp 1400w, assets/banners/copilot.webp?v=1 2400w" sizes="(max-width: 900px) 100vw, 651px" src="assets/banners/copilot.webp?v=1" width="2400" height="1455" alt="CE CoPilot’s admin console in a browser window: the overview with the activity heatmap and adoption, conversation and resolution figures" loading="lazy"></div>
       <h3>CE CoPilot: an AI assistant and its admin console</h3>
       <ul class="z-next__tags"><li>AI assistant</li><li>Mobile + web</li><li>Admin console</li><li>Product design</li></ul>
     </a>
